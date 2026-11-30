@@ -14,7 +14,13 @@ permissions:
 
 jobs:
   design-drift-check:
-    runs-on: blacksmith-4vcpu-ubuntu-2404
+    # Self-hosted runners, key qbit-design-check-design-drift-check (AGENTS.md,
+    # "CI runners")
+    runs-on: ${{ (vars.CI_POOL_OFF == 'all' || contains(format(',{0},', vars.CI_POOL_OFF), ',qbit-design-check-design-drift-check,')
+      || !contains(fromJSON('["push","pull_request","schedule","workflow_dispatch","merge_group"]'), github.event_name)
+      || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository))
+      && 'blacksmith-4vcpu-ubuntu-2404' || fromJSON('["self-hosted","linux","x64","qbit-trusted-ci"]') }}
+    timeout-minutes: 15
     name: Vendored qbit.org design contract drift check
     steps:
       - name: Checkout
