@@ -245,14 +245,17 @@ which fails when it finds none.
 
 On pushes, and on pull requests from branches of this repository, the jobs
 below run on the organization's self-hosted runners
-(`[self-hosted, linux, x64, qbit-trusted-ci]`). There each job gets a fresh
-container with its own Docker daemon, its steps run as root without sudo, and
-every tool a job needs is installed by its steps. Pull requests from forks,
-and every other event, run them on the Blacksmith runner
+(`[self-hosted, linux, x64, qbit-trusted-ci]`); so would schedules, manual
+runs and merge queue runs, which these workflows don't have. There each job
+gets a fresh container with its own Docker daemon, and its steps run as root
+without sudo. The image has git, jq, curl, Python and Docker, and the steps
+install the rest, Node and Rust included. Pull requests from forks, and any
+other event, run the jobs on the Blacksmith runner
 `blacksmith-4vcpu-ubuntu-2404`. Fork pull requests also wait for a
-maintainer's approval (the repository's fork pull request approval setting),
-which is what stops one from changing that rule in its own copy of a
-workflow. `signed-landing` stays on GitHub's `ubuntu-24.04`.
+maintainer's approval, which is what stops one from changing that rule in its
+own copy of a workflow: the repository's fork pull request approval setting
+must stay at requiring approval for all external contributors.
+`signed-landing` stays on GitHub's `ubuntu-24.04`.
 
 | Key | Workflow | Job |
 | --- | --- | --- |
@@ -276,10 +279,11 @@ keeps waiting: cancel it and re-run it. Take a key out of the variable, or
 delete the variable, to send those jobs to the self-hosted runners again.
 
 A self-hosted runner's job sees every core of a machine that other jobs use
-too, so each moved job's first step, `Runner`, caps what starts one worker per
-core at 8 there (`CARGO_BUILD_JOBS`, `RUST_TEST_THREADS`, `GOMAXPROCS`; jest
-gets `--maxWorkers=8` and the Docker image builder 8 cores' CPU time). Steps
-that differ between the two runners test `steps.runner.outputs.pool`. As root,
+too, so every moved job but Repository checks and the design contract check
+starts with a `Runner` step, which caps what starts one worker per core at 8
+there (`CARGO_BUILD_JOBS`, `RUST_TEST_THREADS`, `GOMAXPROCS`; jest gets
+`--maxWorkers=8` and the Docker image builder 8 cores' CPU time). Steps that
+differ between the two runners test `steps.runner.outputs.pool`. As root,
 `rpc-cookie.test.ts` skips its unreadable-cookie test there. Blacksmith keeps
 its own `actions/cache` store, so caches made on one runner aren't found on
 the other. The Blacksmith GitHub App must keep access to this repository, or

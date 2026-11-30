@@ -211,17 +211,6 @@ jobs:
           path: qbit-electrs/target/release/electrs
           key: ${{ steps.electrs-cache.outputs.cache-primary-key }}
 
-      # The harness, and start-server-and-test below, look processes up with
-      # ps, which the self-hosted runners' image may lack
-      - name: Install procps
-        if: steps.runner.outputs.pool == 'true'
-        run: |
-          if ! command -v ps >/dev/null; then
-            apt-get update
-            apt-get install -y --no-install-recommends procps
-          fi
-          ps --version
-
       - name: Start the regtest stack
         timeout-minutes: 15
         run: backend/scripts/qbit-regtest-harness.sh up
