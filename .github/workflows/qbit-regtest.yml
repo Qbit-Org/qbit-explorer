@@ -31,7 +31,11 @@ jobs:
   regtest-smoke:
     if: "(github.event_name == 'pull_request' && !contains(github.event.pull_request.labels.*.name, 'ops') && !contains(github.head_ref, 'ops/')) || github.event_name == 'push'"
     name: qbit regtest smoke (qbitd, qbit-electrs, MariaDB)
-    runs-on: blacksmith-4vcpu-ubuntu-2404
+    # Self-hosted runners, key qbit-regtest-regtest-smoke (AGENTS.md, "CI runners")
+    runs-on: ${{ (vars.CI_POOL_OFF == 'all' || contains(format(',{0},', vars.CI_POOL_OFF), ',qbit-regtest-regtest-smoke,')
+      || !contains(fromJSON('["push","pull_request","schedule","workflow_dispatch","merge_group"]'), github.event_name)
+      || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository))
+      && 'blacksmith-4vcpu-ubuntu-2404' || fromJSON('["self-hosted","linux","x64","qbit-trusted-ci"]') }}
     # A cold qbit-electrs build takes most of an hour; a cached one takes minutes.
     # The rest leaves room for the stack, the smoke checks and the browser tests.
     timeout-minutes: 90
@@ -64,6 +68,20 @@ jobs:
         shell: bash
 
     steps:
+      # On self-hosted runners a job sees every core of a machine that other
+      # jobs use too: tools that start one worker per core get 8 there.
+      - name: Runner
+        id: runner
+        run: |
+          if [ "${QBIT_RUNNER_ISOLATED:-}" = 1 ]; then
+            echo "pool=true" >> "$GITHUB_OUTPUT"
+            echo "CARGO_BUILD_JOBS=8" >> "$GITHUB_ENV"
+            echo "RUST_TEST_THREADS=8" >> "$GITHUB_ENV"
+            echo "GOMAXPROCS=8" >> "$GITHUB_ENV"
+          else
+            echo "pool=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Checkout
         uses: actions/checkout@v4
         with:
@@ -163,10 +181,17 @@ jobs:
 
       # qbit-electrs's README and Dockerfile: clang and cmake build RocksDB.
       - name: Install qbit-electrs build dependencies
-        if: steps.electrs-cache.outputs.cache-hit != 'true'
+        if: steps.electrs-cache.outputs.cache-hit != 'true' && steps.runner.outputs.pool != 'true'
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends clang cmake
+
+      # Steps on self-hosted runners run as root, without sudo
+      - name: Install qbit-electrs build dependencies
+        if: steps.electrs-cache.outputs.cache-hit != 'true' && steps.runner.outputs.pool == 'true'
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends clang cmake
 
       - name: Install ${{ steps.gettoolchain.outputs.electrs }} Rust toolchain for qbit-electrs
         if: steps.electrs-cache.outputs.cache-hit != 'true'
@@ -185,6 +210,17 @@ jobs:
         with:
           path: qbit-electrs/target/release/electrs
           key: ${{ steps.electrs-cache.outputs.cache-primary-key }}
+
+      # The harness, and start-server-and-test below, look processes up with
+      # ps, which the self-hosted runners' image may lack
+      - name: Install procps
+        if: steps.runner.outputs.pool == 'true'
+        run: |
+          if ! command -v ps >/dev/null; then
+            apt-get update
+            apt-get install -y --no-install-recommends procps
+          fi
+          ps --version
 
       - name: Start the regtest stack
         timeout-minutes: 15
@@ -216,9 +252,17 @@ jobs:
 
       # What Cypress's docs list for Ubuntu 24.04
       - name: Install browser test dependencies
+        if: steps.runner.outputs.pool != 'true'
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends libgtk-3-0t64 libgbm1 libnotify4 libnss3 libxss1 libasound2t64 libxtst6 xauth xvfb
+
+      # Steps on self-hosted runners run as root, without sudo
+      - name: Install browser test dependencies
+        if: steps.runner.outputs.pool == 'true'
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends libgtk-3-0t64 libgbm1 libnotify4 libnss3 libxss1 libasound2t64 libxtst6 xauth xvfb
 
       - name: Install frontend dependencies
         run: npm ci

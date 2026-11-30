@@ -21,10 +21,29 @@ jobs:
         node: ["26.13.1"]
         flavor: ["dev", "prod"]
       fail-fast: false
-    runs-on: blacksmith-4vcpu-ubuntu-2404
+    # Self-hosted runners, key ci-backend (AGENTS.md, "CI runners")
+    runs-on: ${{ (vars.CI_POOL_OFF == 'all' || contains(format(',{0},', vars.CI_POOL_OFF), ',ci-backend,')
+      || !contains(fromJSON('["push","pull_request","schedule","workflow_dispatch","merge_group"]'), github.event_name)
+      || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository))
+      && 'blacksmith-4vcpu-ubuntu-2404' || fromJSON('["self-hosted","linux","x64","qbit-trusted-ci"]') }}
+    timeout-minutes: 15
 
     name: Backend (${{ matrix.flavor }}) - node ${{ matrix.node }}
     steps:
+      # On self-hosted runners a job sees every core of a machine that other
+      # jobs use too: tools that start one worker per core get 8 there.
+      - name: Runner
+        id: runner
+        run: |
+          if [ "${QBIT_RUNNER_ISOLATED:-}" = 1 ]; then
+            echo "pool=true" >> "$GITHUB_OUTPUT"
+            echo "CARGO_BUILD_JOBS=8" >> "$GITHUB_ENV"
+            echo "RUST_TEST_THREADS=8" >> "$GITHUB_ENV"
+            echo "GOMAXPROCS=8" >> "$GITHUB_ENV"
+          else
+            echo "pool=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Checkout
         uses: actions/checkout@v4
         with:
@@ -93,8 +112,14 @@ jobs:
         working-directory: ${{ matrix.node }}/${{ matrix.flavor }}/backend
 
       - name: Unit Tests
-        if: ${{ matrix.flavor == 'dev'}}
+        if: ${{ matrix.flavor == 'dev' && steps.runner.outputs.pool != 'true' }}
         run: npm run test:ci
+        working-directory: ${{ matrix.node }}/${{ matrix.flavor }}/backend
+
+      # jest starts one worker per core: 8 on self-hosted runners
+      - name: Unit Tests
+        if: ${{ matrix.flavor == 'dev' && steps.runner.outputs.pool == 'true' }}
+        run: npm run test:ci -- --maxWorkers=8
         working-directory: ${{ matrix.node }}/${{ matrix.flavor }}/backend
 
       - name: Build
@@ -105,7 +130,11 @@ jobs:
   # crates it locks.
   rust_gbt:
     if: "(github.event_name == 'pull_request' && !contains(github.event.pull_request.labels.*.name, 'ops') && !contains(github.head_ref, 'ops/')) || github.event_name == 'push'"
-    runs-on: blacksmith-4vcpu-ubuntu-2404
+    # Self-hosted runners, key ci-rust_gbt (AGENTS.md, "CI runners")
+    runs-on: ${{ (vars.CI_POOL_OFF == 'all' || contains(format(',{0},', vars.CI_POOL_OFF), ',ci-rust_gbt,')
+      || !contains(fromJSON('["push","pull_request","schedule","workflow_dispatch","merge_group"]'), github.event_name)
+      || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository))
+      && 'blacksmith-4vcpu-ubuntu-2404' || fromJSON('["self-hosted","linux","x64","qbit-trusted-ci"]') }}
     timeout-minutes: 20
     name: Rust GBT tests and RustSec audit
     env:
@@ -115,6 +144,20 @@ jobs:
       CARGO_AUDIT_VERSION: "0.22.2"
       CARGO_AUDIT_SHA256: 7fb9497f8594b389e5fce5ef9b92db08432996895b2e0c5a0167a69ed445c428
     steps:
+      # On self-hosted runners a job sees every core of a machine that other
+      # jobs use too: tools that start one worker per core get 8 there.
+      - name: Runner
+        id: runner
+        run: |
+          if [ "${QBIT_RUNNER_ISOLATED:-}" = 1 ]; then
+            echo "pool=true" >> "$GITHUB_OUTPUT"
+            echo "CARGO_BUILD_JOBS=8" >> "$GITHUB_ENV"
+            echo "RUST_TEST_THREADS=8" >> "$GITHUB_ENV"
+            echo "GOMAXPROCS=8" >> "$GITHUB_ENV"
+          else
+            echo "pool=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Checkout
         uses: actions/checkout@v4
         with:
@@ -179,10 +222,29 @@ jobs:
         node: ["26.13.1"]
         flavor: ["dev", "prod"]
       fail-fast: false
-    runs-on: blacksmith-4vcpu-ubuntu-2404
+    # Self-hosted runners, key ci-frontend (AGENTS.md, "CI runners")
+    runs-on: ${{ (vars.CI_POOL_OFF == 'all' || contains(format(',{0},', vars.CI_POOL_OFF), ',ci-frontend,')
+      || !contains(fromJSON('["push","pull_request","schedule","workflow_dispatch","merge_group"]'), github.event_name)
+      || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository))
+      && 'blacksmith-4vcpu-ubuntu-2404' || fromJSON('["self-hosted","linux","x64","qbit-trusted-ci"]') }}
+    timeout-minutes: 15
 
     name: Frontend (${{ matrix.flavor }}) - node ${{ matrix.node }}
     steps:
+      # On self-hosted runners a job sees every core of a machine that other
+      # jobs use too: tools that start one worker per core get 8 there.
+      - name: Runner
+        id: runner
+        run: |
+          if [ "${QBIT_RUNNER_ISOLATED:-}" = 1 ]; then
+            echo "pool=true" >> "$GITHUB_OUTPUT"
+            echo "CARGO_BUILD_JOBS=8" >> "$GITHUB_ENV"
+            echo "RUST_TEST_THREADS=8" >> "$GITHUB_ENV"
+            echo "GOMAXPROCS=8" >> "$GITHUB_ENV"
+          else
+            echo "pool=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Checkout
         uses: actions/checkout@v4
         with:
@@ -272,17 +334,38 @@ jobs:
 
   validate_docker_json:
     if: "(github.event_name == 'pull_request' && !contains(github.event.pull_request.labels.*.name, 'ops') && !contains(github.head_ref, 'ops/')) || github.event_name == 'push'"
-    runs-on: blacksmith-4vcpu-ubuntu-2404
+    # Self-hosted runners, key ci-validate_docker_json (AGENTS.md, "CI runners")
+    runs-on: ${{ (vars.CI_POOL_OFF == 'all' || contains(format(',{0},', vars.CI_POOL_OFF), ',ci-validate_docker_json,')
+      || !contains(fromJSON('["push","pull_request","schedule","workflow_dispatch","merge_group"]'), github.event_name)
+      || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository))
+      && 'blacksmith-4vcpu-ubuntu-2404' || fromJSON('["self-hosted","linux","x64","qbit-trusted-ci"]') }}
+    timeout-minutes: 15
     name: Validate generated backend Docker JSON
 
-    steps: 
+    steps:
+      # On self-hosted runners a job sees every core of a machine that other
+      # jobs use too: tools that start one worker per core get 8 there.
+      - name: Runner
+        id: runner
+        run: |
+          if [ "${QBIT_RUNNER_ISOLATED:-}" = 1 ]; then
+            echo "pool=true" >> "$GITHUB_OUTPUT"
+            echo "CARGO_BUILD_JOBS=8" >> "$GITHUB_ENV"
+            echo "RUST_TEST_THREADS=8" >> "$GITHUB_ENV"
+            echo "GOMAXPROCS=8" >> "$GITHUB_ENV"
+          else
+            echo "pool=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Checkout
         uses: actions/checkout@v4
         with:
           path: docker
           persist-credentials: false
 
+      # The self-hosted runners' image comes with jq
       - name: Install jq
+        if: steps.runner.outputs.pool != 'true'
         run: sudo apt-get install jq -y
 
       - name: Create new start script to run on CI
@@ -304,7 +387,11 @@ jobs:
   # ops pull requests too: it takes seconds, and any pull request can carry an
   # upstream cherry-pick.
   repository_checks:
-    runs-on: blacksmith-4vcpu-ubuntu-2404
+    # Self-hosted runners, key ci-repository_checks (AGENTS.md, "CI runners")
+    runs-on: ${{ (vars.CI_POOL_OFF == 'all' || contains(format(',{0},', vars.CI_POOL_OFF), ',ci-repository_checks,')
+      || !contains(fromJSON('["push","pull_request","schedule","workflow_dispatch","merge_group"]'), github.event_name)
+      || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository))
+      && 'blacksmith-4vcpu-ubuntu-2404' || fromJSON('["self-hosted","linux","x64","qbit-trusted-ci"]') }}
     timeout-minutes: 5
     name: Repository checks
     steps:

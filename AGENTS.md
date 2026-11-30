@@ -241,12 +241,50 @@ mempool's versions), checked with a full-tree audit of both lockfiles
 and the npm build read its channel with `rust/gbt/scripts/toolchain-channel.sh`,
 which fails when it finds none.
 
-Every checked-in GitHub Actions job except `signed-landing` runs on the pinned
-Blacksmith Ubuntu 24.04 runner `blacksmith-4vcpu-ubuntu-2404`. The Blacksmith GitHub App must retain
-access to this repository or jobs using that label will remain queued.
-Dependency cache actions work unchanged on Blacksmith; keep the existing
-Docker Buildx/QEMU pipeline until a separately validated native
-multi-architecture migration.
+### CI runners
+
+On pushes, and on pull requests from branches of this repository, the jobs
+below run on the organization's self-hosted runners
+(`[self-hosted, linux, x64, qbit-trusted-ci]`). There each job gets a fresh
+container with its own Docker daemon, its steps run as root without sudo, and
+every tool a job needs is installed by its steps. Pull requests from forks,
+and every other event, run them on the Blacksmith runner
+`blacksmith-4vcpu-ubuntu-2404`. Fork pull requests also wait for a
+maintainer's approval (the repository's fork pull request approval setting),
+which is what stops one from changing that rule in its own copy of a
+workflow. `signed-landing` stays on GitHub's `ubuntu-24.04`.
+
+| Key | Workflow | Job |
+| --- | --- | --- |
+| `ci-backend` | `ci.yml` | Backend (dev and prod) |
+| `ci-rust_gbt` | `ci.yml` | Rust GBT tests and RustSec audit |
+| `ci-frontend` | `ci.yml` | Frontend (dev and prod) |
+| `ci-validate_docker_json` | `ci.yml` | Validate generated backend Docker JSON |
+| `ci-repository_checks` | `ci.yml` | Repository checks |
+| `backend-integration-backend-integration` | `backend-integration.yml` | Backend Integration Tests |
+| `docker-test-images` | `docker.yml` | Test built Docker images |
+| `qbit-design-check-design-drift-check` | `qbit-design-check.yml` | Vendored qbit.org design contract drift check |
+| `qbit-regtest-regtest-smoke` | `qbit-regtest.yml` | qbit regtest smoke |
+
+To send jobs back to Blacksmith without a commit, set the Actions variable
+`CI_POOL_OFF` to `all`, or to a comma-separated list of keys with no spaces:
+`gh variable set CI_POOL_OFF --repo Qbit-Org/qbit-explorer --body
+'ci-frontend,docker-test-images'`. It can be an organization variable too; a
+repository variable of the same name takes precedence over it. Runs that start
+afterwards follow it, while a job already waiting for a self-hosted runner
+keeps waiting: cancel it and re-run it. Take a key out of the variable, or
+delete the variable, to send those jobs to the self-hosted runners again.
+
+A self-hosted runner's job sees every core of a machine that other jobs use
+too, so each moved job's first step, `Runner`, caps what starts one worker per
+core at 8 there (`CARGO_BUILD_JOBS`, `RUST_TEST_THREADS`, `GOMAXPROCS`; jest
+gets `--maxWorkers=8` and the Docker image builder 8 cores' CPU time). Steps
+that differ between the two runners test `steps.runner.outputs.pool`. As root,
+`rpc-cookie.test.ts` skips its unreadable-cookie test there. Blacksmith keeps
+its own `actions/cache` store, so caches made on one runner aren't found on
+the other. The Blacksmith GitHub App must keep access to this repository, or
+jobs sent back will stay queued. Keep the existing Docker Buildx/QEMU pipeline
+until a separately validated native multi-architecture migration.
 
 Continue to use local backend/frontend gates and record manual testnet4
 validation separately; of the qbit networks, only regtest runs in these
