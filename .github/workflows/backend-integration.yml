@@ -19,7 +19,13 @@ jobs:
       matrix:
         node: ["26.13.1"]
       fail-fast: false
-    runs-on: blacksmith-4vcpu-ubuntu-2404
+    # Self-hosted runners, key backend-integration-backend-integration (AGENTS.md,
+    # "CI runners")
+    runs-on: ${{ (vars.CI_POOL_OFF == 'all' || contains(format(',{0},', vars.CI_POOL_OFF), ',backend-integration-backend-integration,')
+      || !contains(fromJSON('["push","pull_request","schedule","workflow_dispatch","merge_group"]'), github.event_name)
+      || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository))
+      && 'blacksmith-4vcpu-ubuntu-2404' || fromJSON('["self-hosted","linux","x64","qbit-trusted-ci"]') }}
+    timeout-minutes: 15
     env:
       # backend/docker-compose.test.yml publishes MariaDB on this host port,
       # 33306 by default. 33306 was sometimes already taken on the runner
@@ -34,6 +40,20 @@ jobs:
     name: Backend Integration Tests - node ${{ matrix.node }}
 
     steps:
+      # On self-hosted runners a job sees every core of a machine that other
+      # jobs use too: tools that start one worker per core get 8 there.
+      - name: Runner
+        id: runner
+        run: |
+          if [ "${QBIT_RUNNER_ISOLATED:-}" = 1 ]; then
+            echo "pool=true" >> "$GITHUB_OUTPUT"
+            echo "CARGO_BUILD_JOBS=8" >> "$GITHUB_ENV"
+            echo "RUST_TEST_THREADS=8" >> "$GITHUB_ENV"
+            echo "GOMAXPROCS=8" >> "$GITHUB_ENV"
+          else
+            echo "pool=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Checkout
         uses: actions/checkout@v4
         with:
