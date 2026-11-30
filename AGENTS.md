@@ -46,6 +46,22 @@ cd backend && npm ci
 cd ../frontend && npm ci
 ```
 
+For frontend-only work, run the frontend against the public explorers with
+one command; it reloads the page as you edit components, `src/styles.scss` and
+the `src/theme-*.scss` themes:
+
+```bash
+cd frontend
+npm run dev        # http://127.0.0.1:4200/; HOST and PORT override
+```
+
+It uses the checked-in `frontend/mempool-frontend-config.dev.json` (mainnet
+and testnet4, both served locally) and leaves `mempool-frontend-config.json`
+alone. To view it from another machine, set `HOST` to an address that machine
+can reach. The data is live: the broadcast page (`/tx/push`) submits to the
+real qbit mainnet, so never submit test transactions there.
+`frontend/README.md` has the details.
+
 For a qbit local stack, use `docs/qbit-local-dev.md`. The short version is:
 
 ```bash
