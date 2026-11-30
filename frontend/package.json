@@ -22,6 +22,7 @@
     "ng": "./node_modules/@angular/cli/bin/ng.js",
     "tsc": "./node_modules/typescript/bin/tsc",
     "i18n-extract-from-source": "npm run ng -- extract-i18n --out-file ./src/locale/messages.xlf",
+    "dev": "node scripts/dev.js",
     "serve": "npm run generate-themes && npm run generate-config && npm run ng -- serve -c local",
     "serve:local-prod": "npm run generate-themes && npm run generate-config && npm run ng -- serve -c local-prod",
     "serve:parameterized": "npm run generate-themes && npm run generate-config && npm run ng -- serve -c parameterized",
