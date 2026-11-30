@@ -1,7 +1,9 @@
 var fs = require('fs');
 const { spawnSync } = require('child_process');
 
-const CONFIG_FILE_NAME = 'mempool-frontend-config.json';
+// MEMPOOL_FRONTEND_CONFIG_FILE reads another config file instead, such as the
+// dev profile that `npm run dev` passes; that file must exist
+const CONFIG_FILE_NAME = process.env.MEMPOOL_FRONTEND_CONFIG_FILE || 'mempool-frontend-config.json';
 const GENERATED_CONFIG_FILE_NAME = 'src/resources/config.js';
 const GENERATED_TEMPLATE_CONFIG_FILE_NAME = 'src/resources/config.template.js';
 const GENERATED_CUSTOMIZATION_FILE_NAME = 'src/resources/customize.js';
@@ -20,6 +22,8 @@ try {
 } catch (e) {
   if (e.code !== 'ENOENT') {
     throw new Error(e);
+  } else if (process.env.MEMPOOL_FRONTEND_CONFIG_FILE) {
+    throw new Error(`MEMPOOL_FRONTEND_CONFIG_FILE is set, but ${CONFIG_FILE_NAME} does not exist`);
   } else {
     console.log(`${CONFIG_FILE_NAME} file not found, using default config`);
   }
@@ -52,7 +56,23 @@ try {
   const themeManifest = fs.readFileSync(THEME_MANIFEST_FILE, 'utf-8');
   const themeFiles = JSON.parse(themeManifest);
   let indexHtml = fs.readFileSync('src/index.html', 'utf-8');
-  const script = `  <script>window.__env=window.__env||{};window.__env.THEME_FILES=${JSON.stringify(themeFiles)};</script>`;
+  let script = `  <script>window.__env=window.__env||{};window.__env.THEME_FILES=${JSON.stringify(themeFiles)};</script>`;
+  if (process.env.MEMPOOL_DEV_THEME_RELOAD) {
+    // `npm run dev` only. The dev server rebuilds when the theme watcher
+    // rewrites a theme, but a changed asset alone leaves the build hash as it
+    // was, so its client does not reload the page. After each rebuild it
+    // posts webpackOk or webpackStillOk to the page, or webpackWarnings when
+    // the build has warnings: reload when a theme file has changed. A build
+    // with errors posts webpackWarnings too when it also has warnings, but
+    // Angular emits nothing for it, so the theme files it serves are unchanged.
+    script += `\n  <script>(function(){var f=Object.values(window.__env.THEME_FILES),s={};`
+      + `function g(n){return fetch(n,{cache:'no-store'}).then(function(r){return r.ok?r.text():null},function(){return null})}`
+      + `f.forEach(function(n){g(n).then(function(t){s[n]=t})});`
+      + `window.addEventListener('message',function(e){var d=e.data;if(e.source!==window||!d||['webpackOk','webpackStillOk','webpackWarnings'].indexOf(d.type)<0){return}`
+      + `Promise.all(f.map(function(n){return g(n).then(function(t){return t!==null&&typeof s[n]==='string'&&t!==s[n]})}))`
+      + `.then(function(c){if(c.indexOf(true)>=0){location.reload()}})})})();</script>`;
+    console.log('Injected the theme reload script into src/index.html');
+  }
   indexHtml = indexHtml.replace('</head>', `${script}\n</head>`);
   fs.writeFileSync('src/index.html', indexHtml);
   console.log('Injected theme manifest into src/index.html:', themeFiles);

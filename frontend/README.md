@@ -9,47 +9,58 @@ Jump to a section in this doc:
 
 ## Quick Setup for Frontend Development
 
-If you want to quickly improve the UI, fix typos, or make other updates that don't require any backend changes, you don't need to set up an entire backend—you can simply run the frontend locally and proxy to the mempool.qbit.org backend.
+If you want to quickly improve the UI, fix typos, or make other updates that don't require any backend changes, you don't need to set up an entire backend. `npm run dev` runs the frontend locally against the public qbit explorers and reloads the page as you edit.
 
-### 1. Clone the Repository
-
-Get the latest explorer code:
-
-```
-git clone https://github.com/Qbit-Org/qbit-explorer
-cd qbit-explorer/frontend
-```
-
-### 2. Configure qbit Defaults
-
-Configure the frontend for the qbit mempool profile:
-
-```
-$ npm run config:defaults:mempool
-```
-
-### 3. Run the Frontend
+### 1. Install
 
 _Use the Node.js version in the repository's `.nvmrc` and the npm that ships with it._
 
-Install project dependencies and run the frontend server:
+```
+git clone https://github.com/Qbit-Org/qbit-explorer
+cd qbit-explorer
+nvm use
+cd frontend
+npm ci
+```
+
+### 2. Run the Dev Loop
 
 ```
-$ npm ci
-$ MEMPOOL_HOSTNAME=mempool.qbit.org npm run serve:parameterized
+npm run dev
 ```
 
-The frontend will be available at http://localhost:4200/ and all API requests will be proxied to https://mempool.qbit.org.
+Open http://127.0.0.1:4200/. Mainnet requests, including the WebSocket, go to https://mempool.qbit.org, and testnet4 requests (`/testnet4/...`) to https://mempool-testnet.qbit.org. `/qbit-design/` is proxied to the published design contract at https://qbit.org/design/, as nginx does in production. The network menu offers mainnet and testnet4, and both stay on your local server.
 
-### 4. Test
+Edits reload the open page by themselves, usually within a few seconds:
 
-After making your changes, run the frontend checks that CI runs:
+- component templates, styles and code, and `src/styles.scss`, through the Angular dev server;
+- the themes, `src/theme-*.scss`, through a theme watcher that runs alongside it. If an edit breaks a theme while the dev loop runs, the watcher prints the error and the page keeps the theme's last good CSS until a save compiles again. Creating a file that a theme already `@use`s is not seen as a save: save the theme once more. A theme that does not compile when `npm run dev` starts stops it with the error, as there is no CSS yet to fall back to.
+
+Ctrl-C stops the dev server and the theme watcher together, and so does a plain `kill` (SIGTERM) of the `npm` process.
+
+`HOST` and `PORT` set where the dev server listens; they default to `127.0.0.1` and `4200`. `HOST` takes an IP address or a hostname, and `PORT` a number from 1 to 65535:
 
 ```
-$ npm run lint
-$ npm run smoke:qbit-scripts
-$ npm run smoke:qbit-weight
-$ npm run build
+PORT=4300 npm run dev
+```
+
+To open the page from another machine, set `HOST` to an address that machine can reach. `MEMPOOL_HOSTNAME` and `MEMPOOL_TESTNET4_HOSTNAME` point the proxy at another deployment, as for `npm run serve:parameterized` (see `proxy.conf.parameterized.js`).
+
+`npm run dev` uses the checked-in dev profile, `mempool-frontend-config.dev.json`: the production settings with testnet4 enabled locally. It does not read or change your own `mempool-frontend-config.json`.
+
+**The data is live.** The broadcast page (`/tx/push`) sends what you submit to the real qbit mainnet (`/testnet4/tx/push` to testnet4), so a signed transaction submitted there is broadcast for real.
+
+### 3. Test
+
+After making your changes, stop `npm run dev` (the build rewrites the theme and config files it serves) and run the frontend checks that CI runs:
+
+```
+npm run lint
+npm run smoke:qbit-scripts
+npm run smoke:qbit-weight
+npm run smoke:qbit-block-target
+npm run smoke:qbit-reorg
+npm run build
 ```
 
 If all checks pass, submit your PR (see [`CONTRIBUTING.md`](../CONTRIBUTING.md)).
