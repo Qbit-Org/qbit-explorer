@@ -4,8 +4,8 @@
   width: 100%;
   height: 60px;
   // the brand's bar: paper under a top hairline, no shadow
-  background-color: var(--qbit-paper, #101412);
-  border-top: 1px solid var(--qbit-line, #2c3530);
+  background-color: var(--qbit-paper, var(--bg));
+  border-top: 1px solid var(--qbit-line, var(--secondary));
   z-index: 10;
 
   &.inline-footer {
@@ -19,7 +19,7 @@
 .txPerSecond,
 .unconfirmedTx,
 .mempoolSize {
-  font-family: var(--qbit-font-mono);
+  font-family: var(--qbit-font-mono, ui-monospace, monospace);
   font-size: 11px;
   font-weight: 500;
   letter-spacing: 0.16em;
@@ -29,7 +29,7 @@
 
 .sub-text {
   display: block;
-  font-family: var(--qbit-font-mono);
+  font-family: var(--qbit-font-mono, ui-monospace, monospace);
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
@@ -67,7 +67,7 @@
   background-color: var(--track, #26312b);
   border-radius: 0;
   height: 1.1rem;
-  font-family: var(--qbit-font-mono);
+  font-family: var(--qbit-font-mono, ui-monospace, monospace);
 }
 
 .progress-bar {

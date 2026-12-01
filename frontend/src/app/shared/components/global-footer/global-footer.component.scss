@@ -20,7 +20,7 @@ $panel: var(--panel, #141a16);
 $surface: var(--surface, #131916);
 $ink-2: var(--ink-2, #cdd6d0);
 $soft: var(--soft, #7d8a82);
-$accent-ink: var(--accent-ink, #3ddc7a);
+$accent-ink: var(--accent-ink, var(--qbit-link));
 $mark: #18201b; // qbit.org's dark --chrome-mark, a step above paper
 
 // no transparent top margin: it would show the shell's body between page

@@ -38,7 +38,7 @@ h2 {
 
     &:hover,
     &:focus {
-      color: var(--accent-ink, #3ddc7a);
+      color: var(--accent-ink, var(--qbit-link));
       border-bottom-color: transparent;
     }
 

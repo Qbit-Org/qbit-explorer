@@ -14,7 +14,7 @@ $subnav-height: 52px; // explorer-owned section bar (qbit.org's sub-nav row); no
 $panel: var(--panel, #141a16);
 $ink-2: var(--ink-2, #cdd6d0);
 $soft: var(--soft, #7d8a82);
-$accent-ink: var(--accent-ink, #3ddc7a);
+$accent-ink: var(--accent-ink, var(--qbit-link));
 $green-wash: var(--green-wash, #152a1c);
 $warn: var(--warn, #ffb45a);
 $shadow-menu: 0 18px 44px #00000080;

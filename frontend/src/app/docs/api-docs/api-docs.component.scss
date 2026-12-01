@@ -233,7 +233,7 @@ h3 {
 }
 .endpoint-container .section-header:hover {
   text-decoration: none;
-  color: var(--accent-ink, #3ddc7a);
+  color: var(--accent-ink, var(--qbit-link));
   border-color: var(--qbit-accent);
 }
 
@@ -480,7 +480,7 @@ dt {
   font-family: var(--qbit-font-mono);
   font-size: 14px;
   font-weight: 600;
-  color: var(--accent-ink, #3ddc7a);
+  color: var(--accent-ink, var(--qbit-link));
   padding: 5px 0;
 }
 

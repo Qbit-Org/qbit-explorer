@@ -52,7 +52,7 @@ li.nav-item {
 
     &:hover,
     &:focus {
-      color: var(--accent-ink, #3ddc7a);
+      color: var(--accent-ink, var(--qbit-link));
     }
 
     &:focus-visible {
