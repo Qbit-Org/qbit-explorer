@@ -1,30 +1,68 @@
+// qbit.org's dropdown panel: panel bg, hairline border, the menu shadow,
+// square; group labels as the brand's panel labels, rows as its panel links
 .card-title {
-  color: var(--title-fg);
-  font-size: 10px;
-  margin-bottom: 4px;
-  font-size: 1rem;
-
-  margin-left: 10px;
+  margin: 0;
+  padding: 8.8px 11.2px 5.6px;
+  font-family: var(--qbit-font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  line-height: 1.6;
+  text-transform: uppercase;
+  color: var(--soft, #7d8a82);
 }
 
 .danger {
-  color: var(--red);
+  color: var(--danger, #ff7a6b);
 }
 
 .dropdown-menu {
   position: absolute;
-  top: 42px;
+  top: calc(100% + 4px);
   left: 0px;
-  box-shadow: 0.125rem 0.125rem 0.25rem rgba(0,0,0,0.075);
   width: 100%;
+  margin: 0;
+  padding: 6.4px;
+  border: 1px solid var(--qbit-line);
+  border-radius: 0;
+  background: var(--panel, #141a16);
+  box-shadow: 0 18px 44px #00000080;
+}
+
+.dropdown-item {
+  padding: 6.4px 11.2px 6.4px 9.2px;
+  border-left: 2px solid transparent;
+  color: var(--qbit-ink);
+  font-family: var(--qbit-font-mono);
+  font-size: 14px;
+  transition: background-color 0.12s ease, border-color 0.12s ease;
+
+  &:hover,
+  &:focus {
+    background: var(--green-wash, #152a1c);
+    border-left-color: var(--qbit-accent);
+    color: var(--qbit-ink);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--qbit-accent);
+    outline-offset: -2px;
+  }
+
+  // the matched part of a suggestion
+  ::ng-deep .ngb-highlight {
+    color: var(--accent-ink, #3ddc7a);
+    font-weight: 600;
+  }
 }
 
 .inactive {
-  opacity: 0.2;
+  opacity: 0.4;
 }
 
 .active {
-  background-color: var(--active-bg);
+  background: var(--green-wash, #152a1c);
+  border-left-color: var(--qbit-accent);
 }
 
 .pool-logo {
