@@ -43,6 +43,12 @@ tr, td, th {
 .container-xl:not(.widget) .table {
   background-color: var(--panel);
   border: 1px solid var(--line);
+  // the narrow layout runs past the viewport edge (upstream padding), so
+  // the panel bleeds out instead of showing a clipped side border
+  @media (max-width: 575.98px) {
+    border-left: 0;
+    border-right: 0;
+  }
 }
 
 th {
