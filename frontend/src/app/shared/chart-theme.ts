@@ -47,7 +47,6 @@ export const seriesColors = {
   amber: '#c9821a',
   pink: '#e3608f',
   coral: '#ff7a6b',
-  sky: '#4f8ff0',
 } as const;
 
 /** Area fill opacity under a single line, and for stacked areas. */
@@ -64,6 +63,8 @@ const axis = {
 
 /** The tooltip card: 1px line border, panel at 95%, square, mono, no shadow. */
 export const chartTooltip = {
+  // keep the card inside the chart, so it is not cut off on narrow screens
+  confine: true,
   backgroundColor: chartVars.tooltipBg,
   borderColor: chartVars.line,
   borderWidth: 1,
@@ -98,7 +99,8 @@ export const qbitChartTheme = {
     itemWidth: 9,
     itemHeight: 9,
     itemGap: 16,
-    inactiveColor: chartVars.line,
+    // hidden series: dimmed but still readable
+    inactiveColor: chartVars.ref,
     textStyle: { color: chartVars.muted, fontFamily: CHART_FONT, fontSize: 11 },
     pageTextStyle: { color: chartVars.text, fontFamily: CHART_FONT },
     pageIconColor: chartVars.muted,

@@ -267,7 +267,7 @@
                           <td class="merkle" [style.background-color]="branch ? '#' + branch.slice(0, 6) : ''">
                             @if ($index === 0 && branch) {
                               <a [routerLink]="['/tx' | relativeUrl, reverseHash(branch)]" class="cell-link">
-                                <fa-icon [icon]="['fas', 'external-link-alt']" [fixedWidth]="true" style="vertical-align: text-top; font-size: 14px; color: white"></fa-icon>
+                                <fa-icon [icon]="['fas', 'external-link-alt']" [fixedWidth]="true" style="vertical-align: text-top; font-size: 14px; color: var(--ink)"></fa-icon>
                               </a>
                             }
                           </td>
