@@ -1,5 +1,6 @@
-// qbit.org's dropdown panel: panel bg, hairline border, the menu shadow,
-// square; group labels as the brand's panel labels, rows as its panel links
+// the global dropdown panel (panel bg, hairline, menu shadow, square) and
+// rows (green-wash hover with a 2px accent bar); group labels as the brand's
+// panel labels, rows in its mono
 .card-title {
   margin: 0;
   padding: 8.8px 11.2px 5.6px;
@@ -23,29 +24,14 @@
   width: 100%;
   margin: 0;
   padding: 6.4px;
-  border: 1px solid var(--qbit-line);
-  border-radius: 0;
-  background: var(--panel, #141a16);
-  box-shadow: 0 18px 44px #00000080;
 }
 
 .dropdown-item {
-  padding: 6.4px 11.2px 6.4px 9.2px;
-  border-left: 2px solid transparent;
-  color: var(--qbit-ink);
+  padding: 6.4px 11.2px;
   font-family: var(--qbit-font-mono);
   font-size: 14px;
-  transition: background-color 0.12s ease, border-color 0.12s ease;
-
-  &:hover,
-  &:focus {
-    background: var(--green-wash, #152a1c);
-    border-left-color: var(--qbit-accent);
-    color: var(--qbit-ink);
-  }
 
   &:focus-visible {
-    outline: 2px solid var(--qbit-accent);
     outline-offset: -2px;
   }
 
@@ -62,7 +48,7 @@
 
 .active {
   background: var(--green-wash, #152a1c);
-  border-left-color: var(--qbit-accent);
+  box-shadow: inset 2px 0 0 var(--qbit-accent);
 }
 
 .pool-logo {

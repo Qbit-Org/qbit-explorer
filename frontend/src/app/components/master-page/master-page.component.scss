@@ -86,8 +86,11 @@ $ease: cubic-bezier(0.2, 0, 0, 1);
     background: var(--qbit-accent-hover);
   }
 
+  // the global accent ring would vanish on the accent banner: white, inset
+  // (the banner is the top edge of the page). !important to beat the
+  // global :focus-visible ring's
   &:focus-visible {
-    outline: 2px solid #fff;
+    outline-color: #fff !important;
     outline-offset: -4px;
   }
 
@@ -145,11 +148,6 @@ $ease: cubic-bezier(0.2, 0, 0, 1);
       height: 26px;
     }
   }
-
-  &:focus-visible {
-    outline: 2px solid var(--qbit-accent);
-    outline-offset: 2px;
-  }
 }
 
 .qbit-links {
@@ -191,11 +189,6 @@ $ease: cubic-bezier(0.2, 0, 0, 1);
   &[aria-expanded='true'] {
     color: $accent-ink;
     text-decoration: none;
-  }
-
-  &:focus-visible {
-    outline: 2px solid var(--qbit-accent);
-    outline-offset: 2px;
   }
 
   &.active,
@@ -301,7 +294,6 @@ $ease: cubic-bezier(0.2, 0, 0, 1);
   }
 
   &:focus-visible {
-    outline: 2px solid var(--qbit-accent);
     outline-offset: -2px;
   }
 
@@ -341,8 +333,9 @@ $ease: cubic-bezier(0.2, 0, 0, 1);
 }
 
 // qbit theming shared by the subnav search and the mobile panel search: the
-// brand's text field (square hairline, panel well, mono) with the solid
-// accent button beside it
+// global field (square hairline, mono) and search button (solid accent), at
+// the brand's heights and on the panel rather than the well, which would
+// sink into the paper chrome
 .qbit-subnav-search,
 .qbit-mobile-search {
   ::ng-deep {
@@ -357,52 +350,20 @@ $ease: cubic-bezier(0.2, 0, 0, 1);
     .form-control {
       height: 46px;
       padding: 0 14px;
-      background: $panel;
-      color: var(--qbit-ink);
-      border: 1px solid var(--qbit-line);
-      border-radius: 0; // qbit contract: square corners
-      font-family: var(--qbit-font-mono);
-      font-size: 15px;
       text-overflow: ellipsis;
 
-      &::placeholder {
-        color: $soft;
-        opacity: 1;
-        text-overflow: ellipsis;
-      }
-
+      &,
       &:focus {
         background: $panel;
-        color: var(--qbit-ink);
-        border-color: var(--qbit-line);
-        box-shadow: none;
-        outline: 2px solid var(--qbit-accent);
-        outline-offset: 2px;
+      }
+
+      &::placeholder {
+        text-overflow: ellipsis;
       }
     }
 
     .btn-purple {
       height: 46px;
-      background-color: var(--qbit-accent);
-      border-color: var(--qbit-accent);
-      border-radius: 0; // qbit contract: square corners
-      color: #fff;
-      transition: background-color 0.15s ease, border-color 0.15s ease;
-
-      &:hover,
-      &:focus,
-      &.focus,
-      &:not(:disabled):not(.disabled):active {
-        background-color: var(--qbit-accent-hover);
-        border-color: var(--qbit-accent-hover);
-        color: #fff;
-        box-shadow: none;
-      }
-
-      &:focus-visible {
-        outline: 2px solid var(--qbit-accent);
-        outline-offset: 2px;
-      }
 
       &:disabled {
         opacity: 0.4;
@@ -428,11 +389,6 @@ $ease: cubic-bezier(0.2, 0, 0, 1);
     &:hover,
     &:focus {
       color: $accent-ink;
-    }
-
-    &:focus-visible {
-      outline: 2px solid var(--qbit-accent);
-      outline-offset: 2px;
     }
   }
 
@@ -502,11 +458,6 @@ $ease: cubic-bezier(0.2, 0, 0, 1);
     color: $accent-ink;
   }
 
-  &:focus-visible {
-    outline: 2px solid var(--qbit-accent);
-    outline-offset: 2px;
-  }
-
   @media (max-width: $mobile-breakpoint) {
     display: block;
   }
@@ -571,7 +522,6 @@ $ease: cubic-bezier(0.2, 0, 0, 1);
   }
 
   &:focus-visible {
-    outline: 2px solid var(--qbit-accent);
     outline-offset: -2px;
   }
 
@@ -629,7 +579,6 @@ $ease: cubic-bezier(0.2, 0, 0, 1);
     }
 
     &:focus-visible {
-      outline: 2px solid var(--qbit-accent);
       outline-offset: -2px;
     }
 
@@ -756,8 +705,8 @@ $ease: cubic-bezier(0.2, 0, 0, 1);
   }
 
   &:focus-visible {
-    // inset so the pannable strip (overflow-x: auto) never clips it
-    outline: 2px solid var(--qbit-accent);
+    // the global ring, inset so the pannable strip (overflow-x: auto)
+    // never clips it
     outline-offset: -2px;
   }
 
@@ -821,44 +770,27 @@ $ease: cubic-bezier(0.2, 0, 0, 1);
       color: $accent-ink;
       box-shadow: none;
     }
-
-    &:focus-visible {
-      outline: 2px solid var(--qbit-accent);
-      outline-offset: 2px;
-    }
   }
 
+  // the global menu panel and rows (green-wash hover with its 2px accent
+  // bar); the current network keeps the bar, on the pressed accent-soft
   .dropdown-menu {
     margin-top: 9px; // flush under the section bar's hairline
     padding: 6.4px;
-    border: 1px solid var(--qbit-line);
-    border-radius: 0;
-    background: $panel;
-    box-shadow: $shadow-menu;
   }
 
   .dropdown-item {
     display: flex;
     align-items: center;
-    padding: 6.4px 11.2px 6.4px 9.2px;
-    border-left: 2px solid transparent;
-    color: var(--qbit-ink);
+    padding: 6.4px 11.2px;
     font-family: var(--qbit-font-mono);
     font-size: 14px;
     font-weight: 600;
-    transition: background-color 0.12s ease, border-color 0.12s ease;
-
-    &:hover,
-    &:focus {
-      background: $green-wash;
-      border-left-color: var(--qbit-accent);
-      color: var(--qbit-ink);
-    }
 
     &.active,
     &:active {
       background: var(--accent-soft, rgb(26 181 83 / 20%));
-      border-left-color: var(--qbit-accent);
+      box-shadow: inset 2px 0 0 var(--qbit-accent);
       color: $accent-ink;
     }
   }
@@ -920,6 +852,11 @@ $ease: cubic-bezier(0.2, 0, 0, 1);
     padding: 0;
     background: rgb(7 17 11 / 55%);
     cursor: default;
+  }
+
+  // it fills the viewport: inset the global ring, which would sit off-screen
+  &:focus-visible {
+    outline-offset: -2px;
   }
 }
 
