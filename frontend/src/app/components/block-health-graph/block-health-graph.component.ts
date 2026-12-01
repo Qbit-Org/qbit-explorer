@@ -113,10 +113,6 @@ export class BlockHealthGraphComponent implements OnInit {
     let title: object;
     if (data.length === 0) {
       title = {
-        textStyle: {
-          color: 'grey',
-          fontSize: 15
-        },
         text: $localize`No data to display yet. Try again later.`,
         left: 'center',
         top: 'center'
@@ -138,16 +134,11 @@ export class BlockHealthGraphComponent implements OnInit {
         axisPointer: {
           type: 'line'
         },
-        backgroundColor: 'rgba(17, 19, 31, 1)',
-        borderRadius: 4,
-        shadowColor: 'rgba(0, 0, 0, 0.5)',
         textStyle: {
-          color: 'var(--tooltip-grey)',
           align: 'left',
         },
-        borderColor: '#000',
         formatter: (ticks) => {
-          let tooltip = `<b style="color: white; margin-left: 2px">${formatterXAxis(this.locale, this.timespan, parseInt(ticks[0].axisValue, 10) * 1000)}</b><br>`;
+          let tooltip = `<b style="color: var(--ink); margin-left: 2px">${formatterXAxis(this.locale, this.timespan, parseInt(ticks[0].axisValue, 10) * 1000)}</b><br>`;
           tooltip += `${ticks[0].marker} ${ticks[0].seriesName}: ${formatNumber(ticks[0].data.value, this.locale, '1.2-2')}%<br>`;
 
           if (['24h', '3d'].includes(this.timespan)) {
@@ -181,16 +172,8 @@ export class BlockHealthGraphComponent implements OnInit {
         {
           type: 'value',
           axisLabel: {
-            color: 'rgb(110, 112, 121)',
             formatter: (val) => {
               return `${val}%`;
-            }
-          },
-          splitLine: {
-            lineStyle: {
-              type: 'dotted',
-              color: 'var(--transparent-fg)',
-              opacity: 0.25,
             }
           },
         },
@@ -226,15 +209,6 @@ export class BlockHealthGraphComponent implements OnInit {
         realtime: true,
         left: 20,
         right: 15,
-        selectedDataBackground: {
-          lineStyle: {
-            color: '#fff',
-            opacity: 0.45,
-          },
-          areaStyle: {
-            opacity: 0,
-          }
-        },
       }],
     };
   }
@@ -301,7 +275,7 @@ export class BlockHealthGraphComponent implements OnInit {
     const now = new Date();
     // @ts-ignore
     this.chartOptions.grid.bottom = 40;
-    this.chartOptions.backgroundColor = 'var(--active-bg)';
+    this.chartOptions.backgroundColor = 'var(--paper)';
     this.chartInstance.setOption(this.chartOptions);
     download(this.chartInstance.getDataURL({
       pixelRatio: 2,

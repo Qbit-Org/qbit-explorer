@@ -13,6 +13,7 @@ import { RelativeUrlPipe } from '@app/shared/pipes/relative-url/relative-url.pip
 import { download } from '@app/shared/graphs.utils';
 import { isMobile } from '@app/shared/common.utils';
 import { expectedBlocksForTimespan as getExpectedBlocksForTimespan } from '@app/shared/block-target.utils';
+import { chartVars } from '@app/shared/chart-theme';
 
 @Component({
   selector: 'app-pool-ranking',
@@ -166,30 +167,23 @@ export class PoolRankingComponent implements OnInit {
         name: pool.name + ((isMobile() || this.widget) ? `` : ` (${pool.share}%)`),
         label: {
           overflow: 'none',
-          color: 'var(--tooltip-grey)',
+          color: chartVars.muted,
           alignTo: 'edge',
           edgeDistance: edgeDistance,
         },
         tooltip: {
           show: !isMobile() || !this.widget,
-          backgroundColor: 'rgba(17, 19, 31, 1)',
-          borderRadius: 4,
-          shadowColor: 'rgba(0, 0, 0, 0.5)',
-          textStyle: {
-            color: 'var(--tooltip-grey)',
-          },
-          borderColor: '#000',
           formatter: () => {
             const i = pool.blockCount.toString();
             if (['24h', '3d', '1w'].includes(this.miningWindowPreference)) {
               let hashrate = pool.lastEstimatedHashrate;
               if ('3d' === this.miningWindowPreference) { hashrate = pool.lastEstimatedHashrate3d; }
               if ('1w' === this.miningWindowPreference) { hashrate = pool.lastEstimatedHashrate1w; }
-              return `<b style="color: white">${pool.name} (${pool.share}%)</b><br>` +
+              return `<b style="color: var(--ink)">${pool.name} (${pool.share}%)</b><br>` +
                 hashrate.toFixed(2) + ' ' + miningStats.miningUnits.hashrateUnit +
                 `<br>` + $localize`${ i }:INTERPOLATION: blocks`;
             } else {
-              return `<b style="color: white">${pool.name} (${pool.share}%)</b><br>` +
+              return `<b style="color: var(--ink)">${pool.name} (${pool.share}%)</b><br>` +
                 $localize`${ i }:INTERPOLATION: blocks`;
             }
           }
@@ -203,30 +197,23 @@ export class PoolRankingComponent implements OnInit {
     // 'Other'
     data.push({
       itemStyle: {
-        color: '#6b6b6b',
+        color: '#5f6e66', // neutral, apart from the pool palette
       },
       value: totalShareOther,
       name:  $localize`Other (${percentage})`,
       label: {
         overflow: 'none',
-        color: 'var(--tooltip-grey)',
+        color: chartVars.muted,
         alignTo: 'edge',
         edgeDistance: edgeDistance
       },
       tooltip: {
-        backgroundColor: 'rgba(17, 19, 31, 1)',
-        borderRadius: 4,
-        shadowColor: 'rgba(0, 0, 0, 0.5)',
-        textStyle: {
-          color: 'var(--tooltip-grey)',
-        },
-        borderColor: '#000',
         formatter: () => {
           const i = totalBlockOther.toString();
           if (['24h', '3d', '1w'].includes(this.miningWindowPreference)) {
-            return `<b style="color: white">` + $localize`Other (${percentage})` + `</b><br>` + totalEstimatedHashrateOther.toFixed(2) + ' ' + miningStats.miningUnits.hashrateUnit + `<br>` + $localize`${ i }:INTERPOLATION: blocks`;
+            return `<b style="color: var(--ink)">` + $localize`Other (${percentage})` + `</b><br>` + totalEstimatedHashrateOther.toFixed(2) + ' ' + miningStats.miningUnits.hashrateUnit + `<br>` + $localize`${ i }:INTERPOLATION: blocks`;
           } else {
-            return `<b style="color: white">` + $localize`Other (${percentage})` + `</b><br>` + $localize`${ i }:INTERPOLATION: blocks`;
+            return `<b style="color: var(--ink)">` + $localize`Other (${percentage})` + `</b><br>` + $localize`${ i }:INTERPOLATION: blocks`;
           }
         }
       },
@@ -244,7 +231,7 @@ export class PoolRankingComponent implements OnInit {
 
     this.chartOptions = {
       animation: false,
-      color: chartColors.filter(color => color !== '#FDD835'),
+      color: chartColors.filter(color => color !== poolsColor.unknown),
       tooltip: {
         trigger: 'item',
         textStyle: {
@@ -265,19 +252,15 @@ export class PoolRankingComponent implements OnInit {
             },
           },
           label: {
-            fontSize: 14,
+            fontSize: 12,
             formatter: (serie) => `${serie.name === 'Binance Pool' ? 'Binance\nPool' : serie.name}`,
           },
           itemStyle: {
-            borderRadius: 1,
+            borderRadius: 0,
             borderWidth: 1,
-            borderColor: '#000',
+            borderColor: chartVars.paper,
           },
           emphasis: {
-            itemStyle: {
-              shadowBlur: 40,
-              shadowColor: 'rgba(0, 0, 0, 0.75)',
-            },
             labelLine: {
               lineStyle: {
                 width: 3,
@@ -328,7 +311,7 @@ export class PoolRankingComponent implements OnInit {
 
   onSaveChart() {
     const now = new Date();
-    this.chartOptions.backgroundColor = 'var(--active-bg)';
+    this.chartOptions.backgroundColor = 'var(--paper)';
     this.chartInstance.setOption(this.chartOptions);
     download(this.chartInstance.getDataURL({
       pixelRatio: 2,
