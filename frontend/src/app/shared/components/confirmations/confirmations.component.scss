@@ -3,8 +3,39 @@
   pointer-events: none;
 }
 
+/* qbit.org tag: square, hairline, mono 11px/600 uppercase; the state sets
+   the wash (confirmed green, replaced/removed orange, unconfirmed danger) */
+.btn.no-cursor {
+  padding: 3.2px 8px;
+  border: 1px solid var(--line);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.btn-success.no-cursor {
+  color: var(--accent-ink);
+  background-color: var(--green-wash);
+  border-color: color-mix(in srgb, var(--accent) 18%, transparent);
+}
+
+.btn-warning.no-cursor {
+  color: var(--warn);
+  background-color: var(--warn-wash);
+  border-color: color-mix(in srgb, var(--warn) 30%, transparent);
+}
+
+.btn-danger.no-cursor {
+  color: var(--danger);
+  background-color: var(--danger-wash);
+  border-color: color-mix(in srgb, var(--danger) 30%, transparent);
+}
+
 @media (max-width: 430px) {
   .confirmation-compact {
-    font-size: 12px;
+    font-size: 11px;
   }
 }
