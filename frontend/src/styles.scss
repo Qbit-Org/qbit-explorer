@@ -493,11 +493,43 @@ main {
   border-radius: 0;
 }
 
+/* Input groups (calculator, multiselect search): one row of square mono
+   cells on 1px hairlines, 46px tall when large; the label is a panel cell,
+   the field a well, an attached copy button a panel cell. The themes' own
+   `.input-group-text` fill (with !important) still wins for the label. */
 .input-group-text {
   border-radius: 0;
   color: var(--muted);
+  background-color: var(--panel);
+  border: 1px solid var(--line);
   font-family: var(--font-mono);
   font-size: 13px;
+  font-weight: 600;
+}
+
+.input-group-lg > .input-group-prepend > .input-group-text,
+.input-group-lg > .input-group-append > .input-group-text {
+  padding: 0 14px;
+  font-size: 13px;
+}
+
+.input-group-lg > .form-control:not(textarea) {
+  height: 46px;
+  padding: 0 14px;
+}
+
+.input-group > app-clipboard {
+  display: flex;
+}
+
+.input-group > app-clipboard > .btn {
+  color: var(--muted);
+  background-color: var(--panel);
+  border-color: var(--line);
+  &:hover {
+    color: var(--accent-ink);
+    border-color: var(--accent);
+  }
 }
 
 .form-check-input {
