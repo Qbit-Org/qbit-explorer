@@ -22,49 +22,22 @@ li.nav-item {
   }
 }
 
-// the brand's tabs: mono uppercase labels over one hairline, the current
-// one ink over a 2px accent underline
+// the global tabs (mono muted labels over one hairline, the current one ink
+// over a 2px accent underline), uppercase like the page's tabs
 .nav-tabs {
   gap: 2.4px;
-  border-bottom: 1px solid var(--qbit-line);
-
-  .nav-item {
-    margin-bottom: -1px;
-  }
 
   .nav-link {
     display: inline-flex;
     align-items: center;
     height: 40px;
     padding: 0 11.2px;
-    border: 0;
-    border-bottom: 2px solid transparent;
-    border-radius: 0;
-    background: transparent;
-    color: var(--qbit-muted);
-    font-family: var(--qbit-font-mono);
-    font-size: 13px;
-    font-weight: 450;
     letter-spacing: 0.02em;
     text-transform: uppercase;
     cursor: pointer;
-    transition: color 0.15s ease;
-
-    &:hover,
-    &:focus {
-      color: var(--accent-ink, var(--qbit-link));
-    }
 
     &:focus-visible {
-      outline: 2px solid var(--qbit-accent);
       outline-offset: -2px;
-    }
-
-    &.active,
-    &.active:hover {
-      background: transparent;
-      color: var(--qbit-ink);
-      border-bottom-color: var(--qbit-accent);
     }
   }
 }

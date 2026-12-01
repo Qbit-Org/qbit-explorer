@@ -81,11 +81,6 @@ $mark: #18201b; // qbit.org's dark --chrome-mark, a step above paper
       color: $accent-ink;
       text-decoration: none;
     }
-
-    &:focus-visible {
-      outline: 2px solid var(--qbit-accent);
-      outline-offset: 2px;
-    }
   }
 }
 
@@ -100,8 +95,9 @@ $mark: #18201b; // qbit.org's dark --chrome-mark, a step above paper
   color: var(--qbit-ink);
 }
 
-// the brand's select: a square hairline control on the panel well, mono
-// 13px/600, 36px tall, with an accent focus ring
+// the global select (square hairline control on the panel, mono 13px/600)
+// at the brand's 36px with a muted chevron; keyboard focus shows the global
+// accent ring
 .qbit-footer-selectors {
   display: flex;
   flex-direction: column;
@@ -117,32 +113,11 @@ $mark: #18201b; // qbit.org's dark --chrome-mark, a step above paper
     max-width: 100%;
     height: 36px;
     padding: 0 1.75rem 0 0.75rem;
-    font-family: var(--qbit-font-mono);
-    font-size: 13px;
-    font-weight: 600;
-    background-color: $panel;
     // the chevron in --qbit-muted (#a7b3ab)
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0%200%2012%208'%3E%3Cpath d='M1%201.5%206%206.5%2011%201.5' fill='none' stroke='%23a7b3ab' stroke-width='1.5' stroke-linecap='square'/%3E%3C/svg%3E");
     background-position: right 0.75rem center;
     background-repeat: no-repeat;
     background-size: 0.6rem 0.4rem;
-    border: 1px solid var(--qbit-line);
-    border-radius: 0; // qbit.org square corners
-    color: var(--qbit-ink);
-    transition: border-color 0.15s ease;
-
-    &:hover {
-      border-color: var(--qbit-accent);
-    }
-
-    &:focus {
-      border-color: var(--qbit-line);
-      box-shadow: none;
-      background-color: $panel;
-      color: var(--qbit-ink);
-      outline: 2px solid var(--qbit-accent);
-      outline-offset: 2px;
-    }
 
     option {
       background: $panel;
@@ -244,11 +219,6 @@ $mark: #18201b; // qbit.org's dark --chrome-mark, a step above paper
     height: 34px;
     width: auto;
   }
-
-  &:focus-visible {
-    outline: 2px solid var(--qbit-accent);
-    outline-offset: 2px;
-  }
 }
 
 .qbit-footer-links {
@@ -304,11 +274,6 @@ $mark: #18201b; // qbit.org's dark --chrome-mark, a step above paper
     &:focus {
       color: $accent-ink;
       text-decoration: none;
-    }
-
-    &:focus-visible {
-      outline: 2px solid var(--qbit-accent);
-      outline-offset: 2px;
     }
   }
 }
@@ -381,11 +346,6 @@ $mark: #18201b; // qbit.org's dark --chrome-mark, a step above paper
     &:hover,
     &:focus {
       color: $accent-ink;
-    }
-
-    &:focus-visible {
-      outline: 2px solid var(--qbit-accent);
-      outline-offset: 2px;
     }
   }
 
