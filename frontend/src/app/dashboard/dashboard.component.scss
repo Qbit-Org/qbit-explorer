@@ -47,8 +47,11 @@ a.qbit-card-head:hover {
   padding: 0 calc(22.4px - 0.75rem) 4px;
   tbody td {
     font-family: var(--font-mono);
-    font-size: 14px;
+    font-size: 13px;
     vertical-align: middle;
+    @media (min-width: 576px) {
+      font-size: 14px;
+    }
   }
 }
 
