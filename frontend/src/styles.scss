@@ -911,6 +911,20 @@ main {
   table-layout: fixed;
 }
 
+/* The full blocks list at phone width: its mono figures and lane tags set the
+   column widths (the headers do not), so the cells pack 8px side padding to
+   keep the table inside the viewport; Reward keeps the list's own 30px right
+   padding. */
+@media (max-width: 575.98px) {
+  app-blocks-list .container-xl:not(.widget) .table th,
+  app-blocks-list .container-xl:not(.widget) .table td {
+    padding-left: 8px;
+    &:not(.reward) {
+      padding-right: 8px;
+    }
+  }
+}
+
 .close {
   color: var(--ink);
   text-shadow: none;
