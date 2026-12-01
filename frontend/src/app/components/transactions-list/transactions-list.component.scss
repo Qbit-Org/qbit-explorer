@@ -85,17 +85,18 @@
 	&.sighash-1 {
 		--sigColor: var(--green);
 	}
+	// one distinct palette colour per sighash flag (data encoding)
 	&.sighash-2 {
-		--sigColor: gold;
+		--sigColor: var(--yellow);
 	}
 	&.sighash-3 {
-		--sigColor: cornflowerblue;
+		--sigColor: var(--info-blue);
 	}
 	&.sighash-129 {
-		--sigColor: darkviolet;
+		--sigColor: #94a3b8;
 	}
 	&.sighash-130 {
-		--sigColor: darkorange;
+		--sigColor: var(--btc);
 	}
 	&.sighash-131 {
 		--sigColor: var(--pink);
@@ -109,7 +110,7 @@
 		@for $i from 1 through 8 {
 			&:nth-child(#{$i}) {
 				transform: translate(#{($i - 1) * 3}px, #{($i - 1) * 3}px);
-				color: color-mix(in srgb, var(--sigColor) #{100 - ($i - 1) * 10} + '%', black);
+				color: color-mix(in srgb, var(--sigColor) #{100 - ($i - 1) * 10} + '%', var(--paper));
 				z-index: #{10 - $i};
 			}
 		}
@@ -121,7 +122,7 @@
 	}
 
 	&:hover, &.hovered {
-		color: color-mix(in srgb, var(--sigColor) 80%, white);
+		color: color-mix(in srgb, var(--sigColor) 80%, var(--ink));
 	}
 
 	::ng-deep svg path {
@@ -145,8 +146,8 @@
 
 .sig-overflow {
 	// background-color: var(--tertiary);
-	color: white;
-	border-radius: 50%;
+	color: var(--ink);
+	border-radius: 0;
 	font-size: 10px;
 	font-weight: bold;
 	padding: 5px;
@@ -186,6 +187,8 @@
 }
 
 td.amount {
+	font-family: var(--font-mono);
+	font-variant-numeric: tabular-nums;
 	width: 36%;
 	@media (max-width: 576px) {
 		width: 50%;
@@ -209,7 +212,7 @@ td.amount.large {
 		text-align: right;
 	}
 	.sats {
-		color: var(--transparent-fg);
+		color: var(--muted);
 		font-size: 11px;
 	}
 }
@@ -234,6 +237,8 @@ td.amount.large {
 }
 
 .tx-page-container {
+	font-family: var(--font-mono);
+	font-variant-numeric: tabular-nums;
 	display: flex;
 	flex-direction: row;
 	align-items: baseline;
@@ -249,18 +254,29 @@ td.amount.large {
 
 .details-container {
 	padding: 0px;
+	// script / witness panes: code on the well
+	.details-table {
+		background-color: var(--well);
+		border: 1px solid var(--line);
+	}
 	tr td {
 		padding: 0.75rem;
 		font-size: 12px;
 		&:first-child {
-			color: var(--transparent-fg);
+			color: var(--muted);
+			font-family: var(--font-mono);
+			font-weight: 500;
+			letter-spacing: 0.08em;
+			text-transform: uppercase;
+			font-size: 11px;
 			white-space: pre-wrap;
 			width: 150px;
 		}
 		&:nth-child(2) {
 			word-break: break-all;
 			white-space: normal;
-			font-family: "Courier New", Courier, monospace;
+			font-family: var(--font-mono);
+			color: var(--ink-2);
 		}
 	}
 }
@@ -268,7 +284,7 @@ td.amount.large {
 .error-unblinded {
 	display: block;
 	width: 100%;
-	color: #d43131;
+	color: var(--danger);
 	text-align: right;
   margin-top: 0px;
   margin-bottom: 10px;
@@ -283,7 +299,7 @@ h2 {
 }
 
 .sigged {
-	background-color: #ffffff22;
+	background-color: color-mix(in srgb, var(--ink) 13%, transparent);
 }
 
 .summary {
@@ -297,7 +313,7 @@ h2 {
 }
 
 .address {
-	font-family: monospace;
+	font-family: var(--font-mono);
 }
 
 .p2pk-address {
@@ -328,13 +344,15 @@ h2 {
 }
 
 .badge-ord {
-	background-color: var(--grey);
+	color: var(--muted);
+	background-color: transparent;
+	border-color: var(--line);
 	position: relative;
 	top: -2px;
-	font-size: 81%;
-	border: 0;
 	&.primary {
-		background-color: var(--primary);
+		color: var(--accent-ink);
+		background-color: var(--accent-soft);
+		border-color: color-mix(in srgb, var(--accent) 40%, transparent);
 	}
 }
 
@@ -361,21 +379,22 @@ h2 {
 }
 
 .merkle-branch:nth-child(2n + 1), .internal-key	{
-	color: #cccccc;
+	color: var(--ink-2);
 	font-weight: 500;
 }
 
 .merkle-branch, .internal-key, .leaf-version {
 	&:hover {
-		color: white;
+		color: var(--ink);
 		font-weight: 600;
 	}
 }
 
+// NUMS internal key: a danger tint, as upstream
 .internal-key.nums {
-	color: #ffdddd;
+	color: color-mix(in srgb, var(--danger) 30%, var(--ink));
 	&:hover {
-		color: #ffdddd;
+		color: color-mix(in srgb, var(--danger) 30%, var(--ink));
 	}
 }
 
@@ -387,7 +406,7 @@ h2 {
 		white-space: nowrap;
 
 		&:first-child {
-			color: white;
+			color: var(--ink);
 			width: 50%;
 			white-space: nowrap;
 		}
@@ -409,7 +428,7 @@ h2 {
 }
 
 @keyframes acceleratePulse {
-  0% { background-color: #653b9c; box-shadow: #ad7de57f 0px 0px 12px -2px; }
-  50% { background-color: #8457bb; box-shadow: #ad7de5 0px 0px 18px -2px;}
-  100% { background-color: #653b9c; box-shadow: #ad7de57f 0px 0px 12px -2px; }
+  0% { background-color: var(--accent); box-shadow: var(--accent-soft) 0px 0px 12px -2px; }
+  50% { background-color: var(--accent-hover); box-shadow: color-mix(in srgb, var(--accent) 50%, transparent) 0px 0px 18px -2px;}
+  100% { background-color: var(--accent); box-shadow: var(--accent-soft) 0px 0px 12px -2px; }
 }

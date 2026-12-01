@@ -18,3 +18,10 @@
 .chain-id-warning {
   white-space: nowrap;
 }
+
+/* AuxPoW is merge-mined with Bitcoin: the qbit.org Bitcoin orange tag */
+.cadence-lane-badge[data-lane="auxpow"] {
+  color: var(--btc-ink);
+  background-color: var(--btc-wash);
+  border-color: color-mix(in srgb, var(--btc) 35%, transparent);
+}
