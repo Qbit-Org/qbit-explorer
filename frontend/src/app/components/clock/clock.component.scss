@@ -43,6 +43,8 @@
   .stats {
     position: absolute;
     z-index: 3;
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
 
     p {
       margin: 0;
@@ -56,14 +58,16 @@
 
       ::ng-deep .symbol {
         font-size: inherit;
-        color: white;
+        color: var(--ink);
       }
     }
 
     .label {
       font-size: calc(0.04 * var(--clock-width));
       line-height: calc(0.05 * var(--clock-width));
-      text-transform: lowercase;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
     }
 
     &.top {
@@ -97,6 +101,10 @@
   justify-content: center;
 
   .block-height {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    font-weight: 400;
+    letter-spacing: -0.03em;
     font-size: calc(0.2 * var(--clock-width));
     padding: 0;
     margin: 0;
@@ -128,7 +136,7 @@
     right: 0;
     top: 0;
     bottom: 0;
-    background: radial-gradient(transparent 0%, transparent 44%, #11131f 58%, #11131f 100%);
+    background: radial-gradient(transparent 0%, transparent 44%, var(--active-bg) 58%, var(--active-bg) 100%);
   }
 
   .block-cube {
@@ -150,7 +158,7 @@
       height: var(--side-width);
       line-height: 100px;
       text-align: center;
-      background: #232838;
+      background: var(--line);
       display: block;
       position: absolute;
     }
