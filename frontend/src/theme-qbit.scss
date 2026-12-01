@@ -49,8 +49,8 @@ $pagination-disabled-bg:          $bg;
 $custom-select-indicator-color: $fg;
 
 .input-group-text {
-  background-color: #131916 !important;
-  border: 1px solid #2c3530 !important;
+  background-color: var(--panel) !important;
+  border: 1px solid var(--line) !important;
 }
 
 $link-color:                $info;
