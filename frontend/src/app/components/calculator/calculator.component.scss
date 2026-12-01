@@ -9,13 +9,26 @@ h2 {
   color: var(--qbit-ink);
 }
 
-.input-group-text {
+// the unit label as the brand's mono label; the large group's own size
+// (Bootstrap's .input-group-lg selector outranks a bare class) would make it
+// taller than the field, so it takes the field's height instead
+.input-group-lg > .input-group-prepend > .input-group-text {
   width: 75px;
+  height: auto;
   font-family: var(--qbit-font-mono);
   font-size: 13px;
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
+}
+
+// the copy button spans the row's height too
+.input-group > app-clipboard {
+  display: flex;
+
+  ::ng-deep .btn {
+    height: 100%;
+  }
 }
 
 .form-control {
