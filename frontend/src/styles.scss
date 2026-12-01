@@ -967,7 +967,7 @@ main {
 }
 
 .white-color {
-  color: white;
+  color: var(--ink);
 }
 
 .green-color {
@@ -1057,12 +1057,12 @@ html:lang(ru) .card-title {
     }
   }
   .active {
-    color: var(--yellow) !important;
+    color: var(--accent-ink) !important;
     .value,
     .total-partial {
-      color: var(--yellow) !important;
+      color: var(--accent-ink) !important;
       .symbol {
-        color: var(--yellow) !important;
+        color: var(--accent-ink) !important;
       }
     }
   }
@@ -1474,15 +1474,18 @@ th {
 
 // ASM opcode colors
 
+// a categorical syntax palette (data encoding), so most stay literals;
+// crypto takes the danger red and locktime/reserved the palette's amber
+// (--warn sits too close to the stack orange to tell apart)
 .constants { color: #ff8c00 }
 .control { color: #87ceeb }
 .stack { color: #ffa500 }
 .splice { color: #46b5e2 }
 .logic { color: #46b5e2 }
 .arithmetic { color: #cae8d0 }
-.crypto { color: #fa3d3d }
-.locktime { color: #ff8c00 }
-.reserved { color: #ff8c00 }
+.crypto { color: var(--danger) }
+.locktime { color: var(--yellow) }
+.reserved { color: var(--yellow) }
 
 .shortable-address {
   font-family: var(--font-mono);
@@ -2022,8 +2025,9 @@ th {
   font-family: var(--font-mono);
 }
 
+/* the dashed line between projected and mined blocks, in the soft ink */
 #divider {
-  background-image: url("data:image/svg+xml,%3csvg width='100%25' height='100%25' xmlns='http://www.w3.org/2000/svg'%3e%3crect width='104%25' height='100%25' fill='none' stroke='white' stroke-width='4' stroke-dasharray='10%2c17' stroke-dashoffset='18' stroke-linecap='square'/%3e%3c/svg%3e");
+  background-image: repeating-linear-gradient(to bottom, var(--soft) 0 10px, transparent 10px 27px);
 }
 
 .visually-hidden {
