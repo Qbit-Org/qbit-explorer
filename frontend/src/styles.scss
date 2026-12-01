@@ -781,6 +781,13 @@ main {
 	font-size: 12px;
 }
 
+/* A unit inside a button (the green "N QBT" totals on tx and block pages)
+   follows the button's own text colour, slightly receded */
+.btn .symbol {
+  color: inherit;
+  opacity: 0.85;
+}
+
 .progress-text {
   span {
     color: var(--ink) !important;
