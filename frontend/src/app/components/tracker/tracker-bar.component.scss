@@ -17,6 +17,7 @@
     background: var(--stage-color);
     color: var(--transparent-fg);
     padding: 1em;
+    font-family: var(--font-mono);
     flex-grow: 1;
     flex-shrink: 1;
     overflow: hidden;
@@ -29,25 +30,25 @@
 
     &:first-child {
       border-left: solid 2px var(--stat-box-bg);
-      border-top-left-radius: 1.6em;
-      border-bottom-left-radius: 1.6em;
+      border-top-left-radius: 0;
+      border-bottom-left-radius: 0;
       padding-left: 1.6em;
     }
     &:last-child {
       border-right: solid 2px var(--stat-box-bg);
-      border-top-right-radius: 1.6em;
-      border-bottom-right-radius: 1.6em;
+      border-top-right-radius: 0;
+      border-bottom-right-radius: 0;
     }
     &:nth-child(4n + 3) {
       --stage-color: var(--secondary);
     }
     &.done {
       --stage-color: var(--primary);
-      color: white;
+      color: var(--on-accent);
     }
     &.current {
       --stage-color: var(--tertiary);
-      color: white;
+      color: var(--on-accent);
     }
     &.next {
       animation: 1s linear alternate infinite pulse-next;

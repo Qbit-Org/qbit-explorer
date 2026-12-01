@@ -92,8 +92,9 @@ export class TxBowtieGraphComponent implements OnInit, OnChanges {
     // 'liquidtestnet': ['#494a4a', '#272e46'],
     'liquidtestnet': ['#d2d2d2', '#979797', '#d2d2d200'],
     // testnet: ['#1d486f', '#183550'],
-    testnet: ['#4edf77', '#10a0af', '#4edf7700'],
-    testnet4: ['#4edf77', '#10a0af', '#4edf7700'],
+    // qbit: test networks draw value flow in the accent, like mainnet
+    testnet: ['var(--mainnet-alt)', 'var(--primary)', 'color-mix(in srgb, var(--mainnet-alt) 1%, transparent)'],
+    testnet4: ['var(--mainnet-alt)', 'var(--primary)', 'color-mix(in srgb, var(--mainnet-alt) 1%, transparent)'],
     // signet: ['#6f1d5d', '#471850'],
     signet: ['#d24fc8', '#a84fd2', '#d24fc800'],
     regtest: ['var(--regtest)', 'var(--regtest-alt)', '#7d7d7d00'],

@@ -195,12 +195,12 @@ export class AddressGraphComponent implements OnChanges, OnDestroy {
     this.chartOptions = {
       color: [
         new echarts.graphic.LinearGradient(0, 0, 0, 1, [
-          { offset: 0, color: '#FDD835' },
-          { offset: 1, color: '#FB8C00' },
+          { offset: 0, color: 'var(--mainnet-alt)' },
+          { offset: 1, color: 'var(--accent)' },
         ]),
         new echarts.graphic.LinearGradient(0, 0, 0, 1, [
-          { offset: 0, color: '#4CAF50' },
-          { offset: 1, color: '#1B5E20' },
+          { offset: 0, color: '#94a3b8' },
+          { offset: 1, color: '#8796ab' },
         ]),
       ],
       animation: false,
@@ -218,17 +218,17 @@ export class AddressGraphComponent implements OnChanges, OnDestroy {
             name: $localize`:@@7e69426bd97a606d8ae6026762858e6e7c86a1fd:Balance`,
             inactiveColor: 'var(--grey)',
             textStyle: {
-              color: 'white',
+              color: 'var(--ink)',
             },
-            icon: 'roundRect',
+            icon: 'rect',
           },
           {
             name: 'Fiat',
             inactiveColor: 'var(--grey)',
             textStyle: {
-              color: 'white',
+              color: 'var(--ink)',
             },
-            icon: 'roundRect',
+            icon: 'rect',
           }
         ],
         selected: this.selected,
@@ -242,14 +242,14 @@ export class AddressGraphComponent implements OnChanges, OnDestroy {
         axisPointer: {
           type: 'line'
         },
-        backgroundColor: 'rgba(17, 19, 31, 1)',
-        borderRadius: 4,
-        shadowColor: 'rgba(0, 0, 0, 0.5)',
+        backgroundColor: 'color-mix(in srgb, var(--panel) 95%, transparent)',
+        borderRadius: 0,
+        shadowColor: 'rgba(0, 0, 0, 0.3)',
         textStyle: {
-          color: '#b1b1b1',
+          color: 'var(--tooltip-grey)',
           align: 'left',
         },
-        borderColor: '#000',
+        borderColor: 'var(--line)',
         formatter: function (data) {
           const btcData = data.filter(d => d.seriesName !== 'Fiat');
           const fiatData = data.filter(d => d.seriesName === 'Fiat');
@@ -324,7 +324,7 @@ export class AddressGraphComponent implements OnChanges, OnDestroy {
           position: 'left',
           axisLabel: {
             show: this.showYAxis,
-            color: 'rgb(110, 112, 121)',
+            color: 'var(--soft)',
             formatter: (val): string => {
               const valSpan = maxValue - (this.period === 'all' ? 0 : minValue);
               if (valSpan > 100_000_000_000) {
@@ -355,7 +355,7 @@ export class AddressGraphComponent implements OnChanges, OnDestroy {
           type: 'value',
           axisLabel: {
             show: this.showYAxis,
-            color: 'rgb(110, 112, 121)',
+            color: 'var(--soft)',
             formatter: function(val) {
               return `$${this.amountShortenerPipe.transform(val, 3, undefined, true, true)}`;
             }.bind(this)
@@ -413,10 +413,32 @@ export class AddressGraphComponent implements OnChanges, OnDestroy {
         realtime: true,
         left: this.adjustedLeft,
         right: this.adjustedRight,
+        // qbit.org palette for the zoom slider (ECharts defaults are blue)
+        backgroundColor: 'var(--well)',
+        borderColor: 'var(--line)',
+        fillerColor: 'var(--accent-soft)',
+        handleStyle: {
+          color: 'var(--ink-2)',
+          borderColor: 'var(--line)',
+        },
+        moveHandleStyle: {
+          color: 'var(--line)',
+        },
+        dataBackground: {
+          lineStyle: {
+            color: 'var(--soft)',
+          },
+          areaStyle: {
+            color: 'var(--line)',
+          },
+        },
         selectedDataBackground: {
           lineStyle: {
-            color: '#fff',
+            color: 'var(--ink)',
             opacity: 0.45,
+          },
+          areaStyle: {
+            color: 'var(--accent)',
           },
         },
       }] : undefined
@@ -541,7 +563,7 @@ export class AddressGraphComponent implements OnChanges, OnDestroy {
         top: this.image ? imgHeight + 10 : 0,
         z: 100,
         style: {
-          fill: '#fff',
+          fill: 'var(--ink)',
           text: this.label,
           font: this.isMobile() ? '18px sans-serif' : '24px sans-serif',
           textAlign: 'center'
