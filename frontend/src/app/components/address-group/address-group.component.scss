@@ -1,6 +1,7 @@
 .frame {
   position: relative;
-  background: var(--box-bg);
+  background: var(--panel);
+  border: 1px solid var(--line);
   padding: 0.5rem;
   height: calc(100% + 60px);
 }
@@ -36,14 +37,19 @@
 
     &.address {
       width: auto;
+      font-family: var(--font-mono);
     }
     &.btc {
       width: 140px;
       text-align: right;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
     }
     &.fiat {
       width: 142px;
       text-align: right;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
     }
   }
 
@@ -51,7 +57,7 @@
     border-collapse: collapse;
 
     &:first-child {
-      border-bottom: solid 1px white;
+      border-bottom: solid 1px var(--line);
       td, th {
         padding-bottom: 0.3rem;
       }
@@ -61,8 +67,9 @@
         padding-top: 0.3rem;
       }
     }
-    &:nth-child(even) {
-      background: var(--stat-box-bg);
+    // qbit.org: hairline rows instead of zebra stripes
+    &:not(:first-child):not(:last-child) {
+      border-bottom: 1px solid var(--line-soft);
     }
   }
 

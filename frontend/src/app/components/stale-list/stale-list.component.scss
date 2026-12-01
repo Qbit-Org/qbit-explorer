@@ -26,8 +26,9 @@
 
   .chain-tip {
     margin-bottom: 2em;
-    background: var(--box-bg);
-    border-radius: 5px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 0;
     padding: 0.5em 1em;
   }
 
@@ -38,9 +39,9 @@
 }
 
 .stale-tip-wrapper {
-  background: var(--stat-box-bg);
+  background: var(--well);
   padding: 1em;
-  border-radius: 8px;
+  border-radius: 0;
 }
 
 .block-comparison {
@@ -68,9 +69,12 @@
 }
 
 .block-label {
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--fg);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
   margin-bottom: 1.5em;
   transform: translateX(-12px);
 }
@@ -92,8 +96,8 @@
 .block-column.stale {
   .bitcoin-block {
     opacity: 0.6;
-    box-shadow: 0 0 10px rgba(255, 0, 0, 0.25), 0 0 10px rgba(255, 0, 0, 0.25);
-    filter: drop-shadow(0 0 10px rgba(255, 0, 0, 0.25));
+    box-shadow: 0 0 10px color-mix(in srgb, var(--danger) 25%, transparent), 0 0 10px color-mix(in srgb, var(--danger) 25%, transparent);
+    filter: drop-shadow(0 0 10px color-mix(in srgb, var(--danger) 25%, transparent));
   }
 
   .block-body {
@@ -109,8 +113,8 @@
 
 .block-column.canonical {
   .bitcoin-block {
-    box-shadow: 0 0 10px rgba(0, 255, 0, 0.25), 0 0 10px rgba(0, 255, 0, 0.25);
-    filter: drop-shadow(0 0 10px rgba(0, 255, 0, 0.25));
+    box-shadow: 0 0 10px color-mix(in srgb, var(--accent) 25%, transparent), 0 0 10px color-mix(in srgb, var(--accent) 25%, transparent);
+    filter: drop-shadow(0 0 10px color-mix(in srgb, var(--accent) 25%, transparent));
   }
 }
 
@@ -121,7 +125,7 @@
   position: absolute;
   top: calc(-0.192 * var(--block-size));
   left: calc(-0.16 * var(--block-size));
-  background-color: #232838;
+  background-color: var(--line);
   transform: skew(40deg);
   transform-origin: top;
 }
@@ -133,7 +137,7 @@
   position: absolute;
   top: calc(-0.096 * var(--block-size));
   left: calc(-0.16 * var(--block-size));
-  background-color: #191c27;
+  background-color: var(--line-soft);
   transform: skewY(50deg);
   transform-origin: top;
 }
@@ -171,13 +175,21 @@
   font-size: 13px;
 }
 
+.block-size,
+.fees,
+.fee-span,
+.transaction-count,
+.time-difference {
+  font-variant-numeric: tabular-nums;
+}
+
 .animated {
   transition: all 0.15s ease-in-out;
   white-space: nowrap;
 
   .badge {
     position: relative;
-    color: #FFF;
+    color: var(--ink);
     overflow: hidden;
     text-overflow: ellipsis;
     max-width: 145px;

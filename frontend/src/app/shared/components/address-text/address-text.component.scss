@@ -1,11 +1,14 @@
+:host {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
 .address-text {
   text-overflow: unset;
   display: flex;
   flex-direction: row;
   align-items: start;
   position: relative;
-
-	font-family: monospace;
 
   .infix {
     flex-grow: 0;
