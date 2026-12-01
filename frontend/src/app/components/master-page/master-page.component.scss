@@ -797,7 +797,7 @@ $ease: cubic-bezier(0.2, 0, 0, 1);
 }
 
 // network selector: a square hairline control at the search field's small
-// height; ≤919px the whole subnav is hidden and the mobile panel's networks
+// height; below the breakpoint the whole subnav is hidden and the mobile panel's networks
 // switch takes over
 .qbit-network-dropdown {
   flex-shrink: 0;
