@@ -1,6 +1,6 @@
-<div *ngIf="showTitle" class="main-title" i18n="dashboard.difficulty">Difficulty</div>
 <div class="card-wrapper">
   <div class="card">
+    <div *ngIf="showTitle" class="main-title qbit-card-head" i18n="dashboard.difficulty">Difficulty</div>
     <div class="card-body more-padding">
       <div class="difficulty-adjustment-container" *ngIf="(isLoadingWebSocket$ | async) === false && (difficulty$ | async) as diff; else loadingDifficulty">
         <div class="difficulty-stats" [class.lanes]="!!diff.lanes">
