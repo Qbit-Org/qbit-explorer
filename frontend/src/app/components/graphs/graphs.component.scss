@@ -14,3 +14,37 @@
     margin-bottom: 5px;
   }
 }
+// chart switcher: one hairline segmented control; the current chart family
+// is pressed (accent-soft, green text), as the qbit.org segmented switch
+.menu .btn.btn-primary {
+  min-height: 34px;
+  padding: 0 12.8px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 32px;
+  color: var(--muted);
+  background-color: var(--panel);
+  border: 1px solid var(--line);
+  transition: color 0.15s var(--ease), background-color 0.15s var(--ease), border-color 0.15s var(--ease);
+
+  &:hover,
+  &:focus {
+    color: var(--ink);
+    background-color: var(--panel);
+    border-color: var(--soft);
+  }
+
+  &.active,
+  &:not(:disabled):not(.disabled):active {
+    color: var(--accent-ink);
+    background-color: var(--accent-soft);
+    border-color: var(--line);
+  }
+}
+
+.menu .current > .btn.btn-primary,
+.menu .show > .btn.btn-primary.dropdown-toggle {
+  color: var(--accent-ink);
+  background-color: var(--accent-soft);
+  border-color: var(--line);
+}

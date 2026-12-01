@@ -7,6 +7,7 @@ import { formatNumber } from '@angular/common';
 import { StateService } from '@app/services/state.service';
 import { Subscription } from 'rxjs';
 import { vsizeToWeight } from '@app/shared/weight-units';
+import { chartVars, seriesColors } from '@app/shared/chart-theme';
 
 const OUTLIERS_MEDIAN_MULTIPLIER = 4;
 
@@ -138,15 +139,15 @@ export class IncomingTransactionsGraphComponent implements OnInit, OnChanges, On
         silent: true,
         symbol: 'none',
         lineStyle: {
-          color: '#fff',
+          color: chartVars.ref,
+          type: 'dashed',
           opacity: 1,
-          width: 2,
+          width: 1,
         },
         data: [{
           yAxis: 1667,
           label: {
             show: false,
-            color: '#ffffff',
           }
         }],
       }
@@ -162,7 +163,7 @@ export class IncomingTransactionsGraphComponent implements OnInit, OnChanges, On
         symbol: 'none',
         lineStyle: {
           width: 2,
-          color: 'white',
+          color: seriesColors.slate,
         }
       });
     }
@@ -190,15 +191,6 @@ export class IncomingTransactionsGraphComponent implements OnInit, OnChanges, On
         brushSelect: false,
         realtime: true,
         bottom: 0,
-        selectedDataBackground: {
-          lineStyle: {
-            color: '#fff',
-            opacity: 0.45,
-          },
-          areaStyle: {
-            opacity: 0,
-          }
-        },
       }],
       tooltip: {
         show: !this.isMobile(),
@@ -266,15 +258,9 @@ export class IncomingTransactionsGraphComponent implements OnInit, OnChanges, On
             return this.weightMode ? vsizeToWeight(value).toString() : value.toString();
           }
         },
-        splitLine: {
-          lineStyle: {
-            type: 'dotted',
-            color: 'var(--transparent-fg)',
-            opacity: 0.25,
-          }
-        }
       },
       series: seriesGraph,
+      // throughput against the 1667 vB/s clearing rate: green below it, then amber to red
       visualMap: {
         show: false,
         top: 50,
@@ -282,34 +268,34 @@ export class IncomingTransactionsGraphComponent implements OnInit, OnChanges, On
         pieces: [{
           gt: 0,
           lte: 1667,
-          color: '#7CB342'
+          color: seriesColors.greenLine
         },
         {
           gt: 1667,
           lte: 2000,
-          color: '#FDD835'
+          color: '#fcd34d'
         },
         {
           gt: 2000,
           lte: 2500,
-          color: '#FFB300'
+          color: seriesColors.orangeLine
         },
         {
           gt: 2500,
           lte: 3000,
-          color: '#FB8C00'
+          color: seriesColors.orange
         },
         {
           gt: 3000,
           lte: 3500,
-          color: '#F4511E'
+          color: seriesColors.coral
         },
         {
           gt: 3500,
-          color: '#D81B60'
+          color: seriesColors.pink
         }],
         outOfRange: {
-          color: '#999'
+          color: seriesColors.slate
         }
       },
     };
@@ -329,7 +315,7 @@ export class IncomingTransactionsGraphComponent implements OnInit, OnChanges, On
     const now = new Date();
     // @ts-ignore
     this.mempoolStatsChartOption.grid.height = prevHeight + 20;
-    this.mempoolStatsChartOption.backgroundColor = 'var(--active-bg)';
+    this.mempoolStatsChartOption.backgroundColor = 'var(--paper)';
     this.chartInstance.setOption(this.mempoolStatsChartOption);
     download(this.chartInstance.getDataURL({
       pixelRatio: 2,
