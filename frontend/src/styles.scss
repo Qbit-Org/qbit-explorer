@@ -493,11 +493,43 @@ main {
   border-radius: 0;
 }
 
+/* Input groups (calculator, multiselect search): one row of square mono
+   cells on 1px hairlines, 46px tall when large; the label is a panel cell,
+   the field a well, an attached copy button a panel cell. The themes' own
+   `.input-group-text` fill (with !important) still wins for the label. */
 .input-group-text {
   border-radius: 0;
   color: var(--muted);
+  background-color: var(--panel);
+  border: 1px solid var(--line);
   font-family: var(--font-mono);
   font-size: 13px;
+  font-weight: 600;
+}
+
+.input-group-lg > .input-group-prepend > .input-group-text,
+.input-group-lg > .input-group-append > .input-group-text {
+  padding: 0 14px;
+  font-size: 13px;
+}
+
+.input-group-lg > .form-control:not(textarea) {
+  height: 46px;
+  padding: 0 14px;
+}
+
+.input-group > app-clipboard {
+  display: flex;
+}
+
+.input-group > app-clipboard > .btn {
+  color: var(--muted);
+  background-color: var(--panel);
+  border-color: var(--line);
+  &:hover {
+    color: var(--accent-ink);
+    border-color: var(--accent);
+  }
 }
 
 .form-check-input {
@@ -781,6 +813,13 @@ main {
 	font-size: 12px;
 }
 
+/* A unit inside a button (the green "N QBT" totals on tx and block pages)
+   follows the button's own text colour, slightly receded */
+.btn .symbol {
+  color: inherit;
+  opacity: 0.85;
+}
+
 .progress-text {
   span {
     color: var(--ink) !important;
@@ -904,6 +943,20 @@ main {
   table-layout: fixed;
 }
 
+/* The full blocks list at phone width: its mono figures and lane tags set the
+   column widths (the headers do not), so the cells pack 8px side padding to
+   keep the table inside the viewport; Reward keeps the list's own 30px right
+   padding. */
+@media (max-width: 575.98px) {
+  app-blocks-list .container-xl:not(.widget) .table th,
+  app-blocks-list .container-xl:not(.widget) .table td {
+    padding-left: 8px;
+    &:not(.reward) {
+      padding-right: 8px;
+    }
+  }
+}
+
 .close {
   color: var(--ink);
   text-shadow: none;
@@ -914,7 +967,7 @@ main {
 }
 
 .white-color {
-  color: white;
+  color: var(--ink);
 }
 
 .green-color {
@@ -1004,12 +1057,12 @@ html:lang(ru) .card-title {
     }
   }
   .active {
-    color: var(--yellow) !important;
+    color: var(--accent-ink) !important;
     .value,
     .total-partial {
-      color: var(--yellow) !important;
+      color: var(--accent-ink) !important;
       .symbol {
-        color: var(--yellow) !important;
+        color: var(--accent-ink) !important;
       }
     }
   }
@@ -1421,15 +1474,18 @@ th {
 
 // ASM opcode colors
 
+// a categorical syntax palette (data encoding), so most stay literals;
+// crypto takes the danger red and locktime/reserved the palette's amber
+// (--warn sits too close to the stack orange to tell apart)
 .constants { color: #ff8c00 }
 .control { color: #87ceeb }
 .stack { color: #ffa500 }
 .splice { color: #46b5e2 }
 .logic { color: #46b5e2 }
 .arithmetic { color: #cae8d0 }
-.crypto { color: #fa3d3d }
-.locktime { color: #ff8c00 }
-.reserved { color: #ff8c00 }
+.crypto { color: var(--danger) }
+.locktime { color: var(--yellow) }
+.reserved { color: var(--yellow) }
 
 .shortable-address {
   font-family: var(--font-mono);
@@ -1969,8 +2025,9 @@ th {
   font-family: var(--font-mono);
 }
 
+/* the dashed line between projected and mined blocks, in the soft ink */
 #divider {
-  background-image: url("data:image/svg+xml,%3csvg width='100%25' height='100%25' xmlns='http://www.w3.org/2000/svg'%3e%3crect width='104%25' height='100%25' fill='none' stroke='white' stroke-width='4' stroke-dasharray='10%2c17' stroke-dashoffset='18' stroke-linecap='square'/%3e%3c/svg%3e");
+  background-image: repeating-linear-gradient(to bottom, var(--soft) 0 10px, transparent 10px 27px);
 }
 
 .visually-hidden {
@@ -2052,7 +2109,10 @@ a {
   }
 }
 
-/* Badges and tags: square, hairline, mono uppercase; semantic washes */
+/* Badges and tags: square, hairline, mono; semantic washes. Badges also carry
+   on-chain data (coinbase tags, OP_RETURN text, ord content types and sizes,
+   pool and miner names, address labels), so the base badge keeps the text's
+   own case and spacing: data renders exactly as it is. */
 .badge {
   padding: 0.3em 0.75em;
   border: 1px solid var(--line);
@@ -2060,9 +2120,39 @@ a {
   font-family: var(--font-mono);
   font-size: 11px;
   font-weight: 600;
+  letter-spacing: normal;
+  text-transform: none;
+  color: var(--muted);
+}
+
+/* Status and feature tags whose text is a fixed UI label (RBF, Mined, Full RBF,
+   SegWit/Taproot, fee rating, audit states, lanes, health, filters, Unknown,
+   Stale, Depth N, connection state) get the qbit.org tag look: uppercase and
+   tracked. Bare `.badge` (pool links) and `.badge-ord` are never transformed. */
+.badge-primary,
+.badge-success,
+.badge-info,
+.badge-warning,
+.badge-danger,
+.badge-secondary,
+.badge-accelerated,
+.badge.health-badge,
+.badge.filter-tag {
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--muted);
+}
+
+/* ...except the variant badges that carry data: script messages (coinbase
+   tags, OP_RETURN text, AuxPoW parent coinbase), address labels, ord content
+   types/sizes and the miner badge (block page and preview without the mining
+   dashboard: the only `td > span.badge[placement]` on the block page). */
+.badge.scriptmessage,
+app-address-labels .badge,
+app-ord-data .badge,
+.badge[data-cy="block-details-miner-badge"],
+app-block td > span.badge[placement] {
+  letter-spacing: normal;
+  text-transform: none;
 }
 
 .badge-pill {
