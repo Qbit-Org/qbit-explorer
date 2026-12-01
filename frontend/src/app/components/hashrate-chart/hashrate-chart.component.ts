@@ -16,6 +16,7 @@ import { seoDescriptionNetwork } from '@app/shared/common.utils';
 import { AmountShortenerPipe } from '@app/shared/pipes/amount-shortener.pipe';
 import { HistoricalHashrateResponse } from '@interfaces/node-api.interface';
 import { expectedBlocksForTimespan as getExpectedBlocksForTimespan } from '@app/shared/block-target.utils';
+import { seriesColors } from '@app/shared/chart-theme';
 
 type ChartPoint = [number, number];
 type NullableChartPoint = [number, number | null];
@@ -42,11 +43,6 @@ interface HashrateWidgetStats {
 
 interface HashrateLegendEntry {
   name: string;
-  inactiveColor: string;
-  textStyle: {
-    color: string;
-  };
-  icon: string;
   itemStyle: {
     color: string;
   };
@@ -60,12 +56,14 @@ const SERIES_ID = {
   difficultyAuxpow: 'difficulty-auxpow',
 } as const;
 
+// qbit.org lane colours: permissionless green, AuxPoW (merge-mined) orange,
+// all lanes slate; the difficulties, on their own axis, pink and amber
 const SERIES_COLOR = {
-  aggregate: '#FFB300',
-  permissionless: '#007cfa',
-  auxpow: '#00ddff',
-  difficulty: '#D81B60',
-  difficultyAuxpow: '#9C27B0',
+  aggregate: seriesColors.slate,
+  permissionless: seriesColors.greenLine,
+  auxpow: seriesColors.orangeLine,
+  difficulty: seriesColors.pink,
+  difficultyAuxpow: seriesColors.amber,
 } as const;
 
 @Component({
@@ -333,10 +331,6 @@ export class HashrateChartComponent implements OnInit {
     let title: object;
     if (!hasData) {
       title = {
-        textStyle: {
-          color: 'grey',
-          fontSize: 15
-        },
         text: $localize`:@@23555386d8af1ff73f297e89dd4af3f4689fb9dd:Indexing blocks`,
         left: 'center',
         top: 'center'
@@ -344,8 +338,10 @@ export class HashrateChartComponent implements OnInit {
     }
 
     const storedLegend = this.getStoredLegendSelection();
+    // without a lane breakdown the aggregate is the only hashrate: draw it as the primary (green) series
+    const aggregateColor = data.permissionless !== undefined ? SERIES_COLOR.aggregate : seriesColors.greenLine;
     const legendData: HashrateLegendEntry[] = [
-      this.getLegendEntry(this.aggregateLabel, SERIES_COLOR.aggregate),
+      this.getLegendEntry(this.aggregateLabel, aggregateColor),
     ];
     const series: LineSeriesOption[] = [
       {
@@ -358,11 +354,11 @@ export class HashrateChartComponent implements OnInit {
         data: data.aggregate,
         type: 'line',
         lineStyle: {
-          color: SERIES_COLOR.aggregate,
+          color: aggregateColor,
           width: 3,
         },
         itemStyle: {
-          color: SERIES_COLOR.aggregate,
+          color: aggregateColor,
         },
       },
     ];
@@ -471,14 +467,9 @@ export class HashrateChartComponent implements OnInit {
         axisPointer: {
           type: 'line'
         },
-        backgroundColor: 'rgba(17, 19, 31, 1)',
-        borderRadius: 4,
-        shadowColor: 'rgba(0, 0, 0, 0.5)',
         textStyle: {
-          color: 'var(--tooltip-grey)',
           align: 'left',
         },
-        borderColor: '#000',
         formatter: (ticks): string => {
           if (!ticks?.length) {
             return '';
@@ -502,7 +493,7 @@ export class HashrateChartComponent implements OnInit {
           const date = new Date(ticks[0].data[0]).toLocaleDateString(this.locale, { year: 'numeric', month: 'short', day: 'numeric' });
 
           return `
-            <b style="color: white; margin-left: 2px">${date}</b><br>
+            <b style="color: var(--ink); margin-left: 2px">${date}</b><br>
             <span>${rows[SERIES_ID.difficulty] || ''}</span>
             <span>${rows[SERIES_ID.difficultyAuxpow] || ''}</span>
             <span>${rows[SERIES_ID.aggregate] || ''}</span>
@@ -548,19 +539,11 @@ export class HashrateChartComponent implements OnInit {
           },
           type: 'value',
           axisLabel: {
-            color: 'rgb(110, 112, 121)',
             formatter: (val): string => {
               return this.amountShortenerPipe.transform(val, 3, 'H/s', false, true).toString();
             },
             showMinLabel: false,
             showMaxLabel: false,
-          },
-          splitLine: {
-            lineStyle: {
-              type: 'dotted',
-              color: 'var(--transparent-fg)',
-              opacity: 0.25,
-            }
           },
         },
         hasLaneDifficulty ? {
@@ -572,7 +555,6 @@ export class HashrateChartComponent implements OnInit {
           logBase: 10,
           position: 'right',
           axisLabel: {
-            color: 'rgb(110, 112, 121)',
             formatter: (val): string => {
               return this.amountShortenerPipe.transform(val, 3, '', false, true).toString();
             },
@@ -600,7 +582,6 @@ export class HashrateChartComponent implements OnInit {
             return Math.max(scaledMax, value.max);
           },
           axisLabel: {
-            color: 'rgb(110, 112, 121)',
             formatter: (val): string => {
               if (this.stateService.network === 'signet') {
                 return `${val}`;
@@ -631,15 +612,6 @@ export class HashrateChartComponent implements OnInit {
         realtime: true,
         left: 20,
         right: 15,
-        selectedDataBackground: {
-          lineStyle: {
-            color: '#fff',
-            opacity: 0.45,
-          },
-          areaStyle: {
-            opacity: 0,
-          }
-        },
       }],
     };
   }
@@ -647,11 +619,6 @@ export class HashrateChartComponent implements OnInit {
   private getLegendEntry(name: string, color: string): HashrateLegendEntry {
     return {
       name,
-      inactiveColor: 'rgb(110, 112, 121)',
-      textStyle: {
-        color: 'white',
-      },
-      icon: 'roundRect',
       itemStyle: {
         color,
       },
@@ -690,7 +657,7 @@ export class HashrateChartComponent implements OnInit {
     const now = new Date();
     // @ts-ignore
     this.chartOptions.grid.bottom = 30;
-    this.chartOptions.backgroundColor = 'var(--active-bg)';
+    this.chartOptions.backgroundColor = 'var(--paper)';
     this.chartInstance.setOption(this.chartOptions);
     download(this.chartInstance.getDataURL({
       pixelRatio: 2,
