@@ -42,13 +42,25 @@
       margin-left: 0.5em;
   
       &.positive {
-        color: rgb(66, 183, 71);
+        color: var(--green);
       }
       &.negative {
-        color: rgb(183, 66, 66);
+        color: var(--red);
       }
     }
   }
+}
+
+/* qbit.org detail tables: muted labels, mono tabular values */
+.box .table tr td:first-child {
+  color: var(--muted);
+}
+.box .table tr td:nth-child(2) {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+.box .table tr td[colspan] {
+  font-family: inherit;
 }
 
 .audit-col {
@@ -65,7 +77,7 @@
 }
 
 .block-subtitle.actual fa-icon {
-  color: rgba(255, 255, 255, 0.4);
+  color: var(--soft);
   font-size: 18px;
   margin-left: 8px;
 }
@@ -145,6 +157,21 @@ h1 {
       display: inline-block;
     }
   }
+
+  .nav-arrow {
+    color: var(--muted);
+    transition: color 0.15s var(--ease);
+    &:hover {
+      color: var(--accent-ink);
+    }
+  }
+
+  .block-link {
+    font-family: var(--font-mono);
+    font-weight: 400;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.03em;
+  }
 }
 
 .time-ltr .next-previous-blocks {
@@ -164,7 +191,7 @@ h1 {
 
 .disable {
   font-size: 28px;
-  color: #393e5c73;
+  color: var(--line);
   @media (min-width: 768px) {
     font-size: 36px;
   }
@@ -188,26 +215,11 @@ h1 {
 }
 
 .nav-tabs {
-  border-color: white;
-  border-width: 1px;
   margin-bottom: 1em;
 }
 
 .nav-tabs .nav-link {
-  background: inherit;
-  border-width: 1px;
-  border-bottom: none;
-  border-color: transparent;
-  margin-bottom: -1px;
   cursor: pointer;
-
-  &.active {
-    background: var(--box-bg);
-  }
-
-  &.active, &:hover {
-    border-color: white;
-  }
 }
 
 .block-graph-wrapper {
@@ -246,7 +258,7 @@ h1 {
   }
 
   .oobFees {
-    color: #905cf4;
+    color: var(--accent-ink);
   }
 }
 

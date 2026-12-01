@@ -304,6 +304,8 @@ h2 {
 
 .summary {
 	margin-top: 10px;
+	font-family: var(--font-mono);
+	font-variant-numeric: tabular-nums;
 
 	@media (max-width: 430px) {
 		.accelerate img {

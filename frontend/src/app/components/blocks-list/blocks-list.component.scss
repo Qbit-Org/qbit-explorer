@@ -22,7 +22,7 @@
 }
 
 tr, td, th {
-  border: 0px;
+  border-top: 0px;
   padding-top: 0.65rem !important;
   padding-bottom: 0.7rem !important;
 
@@ -30,16 +30,37 @@ tr, td, th {
     margin-left: 0.5em;
 
     &.positive {
-      color: rgb(66, 183, 71);
+      color: var(--green);
     }
     &.negative {
-      color: rgb(183, 66, 66);
+      color: var(--red);
     }
   }
 }
 
+/* qbit.org table: the list sits in a panel with a hairline under the head;
+   heights, times and figures are mono with tabular numerals */
+.container-xl:not(.widget) .table {
+  background-color: var(--panel);
+  border: 1px solid var(--line);
+}
+
+th {
+  border-bottom: 1px solid var(--line) !important;
+}
+
+td.height,
+td.timestamp,
+td.reward,
+td.fees,
+td.fee-delta,
+td.txs {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
 .clear-link {
-  color: white;
+  color: var(--ink);
 }
 
 .disabled {
@@ -276,7 +297,7 @@ tr, td, th {
   color: var(--fg);
   text-align: center;
   padding: 5px 0;
-  border-radius: 6px;
+  border-radius: 0;
   position: absolute;
   z-index: 1;
   top: -40px;
