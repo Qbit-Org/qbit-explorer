@@ -2052,7 +2052,10 @@ a {
   }
 }
 
-/* Badges and tags: square, hairline, mono uppercase; semantic washes */
+/* Badges and tags: square, hairline, mono; semantic washes. Badges also carry
+   on-chain data (coinbase tags, OP_RETURN text, ord content types and sizes,
+   pool and miner names, address labels), so the base badge keeps the text's
+   own case and spacing: data renders exactly as it is. */
 .badge {
   padding: 0.3em 0.75em;
   border: 1px solid var(--line);
@@ -2060,9 +2063,39 @@ a {
   font-family: var(--font-mono);
   font-size: 11px;
   font-weight: 600;
+  letter-spacing: normal;
+  text-transform: none;
+  color: var(--muted);
+}
+
+/* Status and feature tags whose text is a fixed UI label (RBF, Mined, Full RBF,
+   SegWit/Taproot, fee rating, audit states, lanes, health, filters, Unknown,
+   Stale, Depth N, connection state) get the qbit.org tag look: uppercase and
+   tracked. Bare `.badge` (pool links) and `.badge-ord` are never transformed. */
+.badge-primary,
+.badge-success,
+.badge-info,
+.badge-warning,
+.badge-danger,
+.badge-secondary,
+.badge-accelerated,
+.badge.health-badge,
+.badge.filter-tag {
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--muted);
+}
+
+/* ...except the variant badges that carry data: script messages (coinbase
+   tags, OP_RETURN text, AuxPoW parent coinbase), address labels, ord content
+   types/sizes and the miner badge (block page and preview without the mining
+   dashboard: the only `td > span.badge[placement]` on the block page). */
+.badge.scriptmessage,
+app-address-labels .badge,
+app-ord-data .badge,
+.badge[data-cy="block-details-miner-badge"],
+app-block td > span.badge[placement] {
+  letter-spacing: normal;
+  text-transform: none;
 }
 
 .badge-pill {
