@@ -230,6 +230,46 @@ $dropdown-link-active-bg: $active-bg;
   --search-button-border: #472a6e;
   --search-button-focus: #533180;
   --search-button-shadow: #7c58ab80;
+
+  /* qbit.org design vocabulary. theme-qbit.scss sets each of these to the
+     qbit.org dark palette; for the other themes they are derived here from
+     the theme's own variables above, so each keeps its palette. A var()
+     inside :root resolves against the theme's final values, so the derived
+     defaults follow whichever theme stylesheet is loaded. */
+  --paper: var(--active-bg);
+  --surface: var(--bg);
+  --panel: var(--box-bg);
+  --well: var(--stat-box-bg);
+  --line: var(--secondary);
+  --line-soft: color-mix(in srgb, var(--secondary) 55%, var(--bg));
+  --ink: var(--fg);
+  --ink-2: color-mix(in srgb, var(--fg) 85%, var(--bg));
+  --muted: color-mix(in srgb, var(--fg) 70%, var(--bg));
+  --soft: color-mix(in srgb, var(--fg) 50%, var(--bg));
+  --accent: var(--primary);
+  --accent-hover: color-mix(in srgb, var(--primary) 85%, #fff);
+  --on-accent: #ffffff;
+  --accent-ink: var(--link-color);
+  --accent-soft: color-mix(in srgb, var(--primary) 20%, transparent);
+  --green-wash: color-mix(in srgb, var(--primary) 16%, var(--box-bg));
+  --btc: #f7931a;
+  --btc-ink: #ffad4d;
+  --btc-wash: #f7931a24;
+  --warn: #ffc107;
+  --warn-wash: color-mix(in srgb, var(--warn) 14%, transparent);
+  --danger: var(--red);
+  --danger-wash: color-mix(in srgb, var(--danger) 14%, transparent);
+  --info-blue: #4f8ff0;
+  --tooltip-bg: #000000;
+  --tooltip-ink: #ffffff;
+  --chart-grid: color-mix(in srgb, var(--fg) 6%, transparent);
+  --chart-axis: color-mix(in srgb, var(--fg) 16%, transparent);
+  --chart-ref: color-mix(in srgb, var(--fg) 35%, var(--bg));
+  --dot: color-mix(in srgb, var(--fg) 7%, transparent);
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: "Funnel Sans", "Sora", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
 }
 
 html, body {
