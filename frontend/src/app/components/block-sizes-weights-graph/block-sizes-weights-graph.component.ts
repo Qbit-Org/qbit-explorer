@@ -13,6 +13,7 @@ import { download, formatterXAxis } from '@app/shared/graphs.utils';
 import { StateService } from '@app/services/state.service';
 import { weightToFractionalVsize } from '@app/shared/weight-units';
 import { expectedBlocksForTimespan as getExpectedBlocksForTimespan } from '@app/shared/block-target.utils';
+import { chartVars, seriesColors } from '@app/shared/chart-theme';
 
 @Component({
   selector: 'app-block-sizes-weights-graph',
@@ -122,10 +123,6 @@ export class BlockSizesWeightsGraphComponent implements OnInit {
     let title: object;
     if (data.sizes.length === 0) {
       title = {
-        textStyle: {
-          color: 'grey',
-          fontSize: 15
-        },
         text: $localize`:@@23555386d8af1ff73f297e89dd4af3f4689fb9dd:Indexing blocks`,
         left: 'center',
         top: 'center'
@@ -136,9 +133,9 @@ export class BlockSizesWeightsGraphComponent implements OnInit {
       title: title,
       animation: false,
       color: [
-        '#FDD835',
-        '#D81B60',
-        '#039BE5',
+        seriesColors.greenLine,
+        seriesColors.slate,
+        seriesColors.amber,
       ],
       grid: {
         top: 30,
@@ -152,16 +149,11 @@ export class BlockSizesWeightsGraphComponent implements OnInit {
         axisPointer: {
           type: 'line'
         },
-        backgroundColor: 'rgba(17, 19, 31, 1)',
-        borderRadius: 4,
-        shadowColor: 'rgba(0, 0, 0, 0.5)',
         textStyle: {
-          color: 'var(--tooltip-grey)',
           align: 'left',
         },
-        borderColor: '#000',
         formatter: (ticks) => {
-          let tooltip = `<b style="color: white; margin-left: 2px">${formatterXAxis(this.locale, this.timespan, parseInt(ticks[0].axisValue, 10))}</b><br>`;
+          let tooltip = `<b style="color: var(--ink); margin-left: 2px">${formatterXAxis(this.locale, this.timespan, parseInt(ticks[0].axisValue, 10))}</b><br>`;
 
           for (const tick of ticks) {
             if (tick.seriesIndex === 0) { // Size
@@ -196,27 +188,12 @@ export class BlockSizesWeightsGraphComponent implements OnInit {
         data: [
           {
             name: $localize`:@@7faaaa08f56427999f3be41df1093ce4089bbd75:Size`,
-            inactiveColor: 'rgb(110, 112, 121)',
-            textStyle: {
-              color: 'white',
-            },
-            icon: 'roundRect',
           },
           {
             name: $localize`:@@919f2fd60a898850c24b1584362bbf18a4628bcb:Weight`,
-            inactiveColor: 'rgb(110, 112, 121)',
-            textStyle: {
-              color: 'white',
-            },
-            icon: 'roundRect',
           },
           {
             name: $localize`Size per weight`,
-            inactiveColor: 'rgb(110, 112, 121)',
-            textStyle: {
-              color: 'white',
-            },
-            icon: 'roundRect',
           },
         ],
         selected: JSON.parse(this.storageService.getValue('sizes_weights_legend'))  ?? {
@@ -233,16 +210,8 @@ export class BlockSizesWeightsGraphComponent implements OnInit {
             return value.min * 0.9;
           },
           axisLabel: {
-            color: 'rgb(110, 112, 121)',
             formatter: (val) => {
               return `${Math.round(val * 100) / 100} MWU`;
-            }
-          },
-          splitLine: {
-            lineStyle: {
-              type: 'dotted',
-              color: 'var(--transparent-fg)',
-              opacity: 0.25,
             }
           },
         }
@@ -263,7 +232,7 @@ export class BlockSizesWeightsGraphComponent implements OnInit {
             symbol: 'none',
             lineStyle: {
               type: 'solid',
-              color: 'var(--transparent-fg)',
+              color: chartVars.ref,
               opacity: 1,
               width: 1,
             },
@@ -272,7 +241,7 @@ export class BlockSizesWeightsGraphComponent implements OnInit {
               label: {
                 position: 'end',
                 show: true,
-                color: '#ffffff',
+                color: chartVars.muted,
                 formatter: `1 MB`
               }
             }],
@@ -318,15 +287,6 @@ export class BlockSizesWeightsGraphComponent implements OnInit {
         realtime: true,
         left: 20,
         right: 15,
-        selectedDataBackground: {
-          lineStyle: {
-            color: '#fff',
-            opacity: 0.45,
-          },
-          areaStyle: {
-            opacity: 0,
-          }
-        },
       }],
     };
   }
@@ -353,7 +313,7 @@ export class BlockSizesWeightsGraphComponent implements OnInit {
     const now = new Date();
     // @ts-ignore
     this.chartOptions.grid.bottom = 40;
-    this.chartOptions.backgroundColor = 'var(--active-bg)';
+    this.chartOptions.backgroundColor = 'var(--paper)';
     this.chartInstance.setOption(this.chartOptions);
     download(this.chartInstance.getDataURL({
       pixelRatio: 2,

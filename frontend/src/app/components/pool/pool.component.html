@@ -161,7 +161,7 @@
   </ng-template>
 
   <!-- Hashrate chart -->
-  <div class="chart" *browserOnly echarts [initOpts]="chartInitOptions" [options]="chartOptions"></div>
+  <div class="chart" *browserOnly echarts theme="qbit-chart" [initOpts]="chartInitOptions" [options]="chartOptions"></div>
   <div class="text-center loadingGraphs" *ngIf="!stateService.isBrowser || isLoading">
     <div class="spinner-border text-light"></div>
   </div>
