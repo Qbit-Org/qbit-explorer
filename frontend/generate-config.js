@@ -119,10 +119,13 @@ try {
   const isColor = (v) => isCssValue(v, 64);
   const isPx = (v) => typeof v === 'number' && isFinite(v) && v > 0;
   const isFont = (v) => isCssValue(v, 256);
+  // the site is dark-only: the skeleton paints the contract's dark palette,
+  // the same colorDark that QbitDesignService publishes as --qbit-*
+  const palette = tokens?.colorDark;
   const decls = [];
-  if (isColor(tokens?.color?.paper)) { decls.push(`--pb-paper:${tokens.color.paper}`); }
-  if (isColor(tokens?.color?.accent)) { decls.push(`--pb-accent:${tokens.color.accent}`); }
-  if (isColor(tokens?.color?.line)) { decls.push(`--pb-line:${tokens.color.line}`); }
+  if (isColor(palette?.paper)) { decls.push(`--pb-paper:${palette.paper}`); }
+  if (isColor(palette?.accent)) { decls.push(`--pb-accent:${palette.accent}`); }
+  if (isColor(palette?.line)) { decls.push(`--pb-line:${palette.line}`); }
   if (isPx(tokens?.header?.bannerHeightPx)) { decls.push(`--pb-banner-h:${tokens.header.bannerHeightPx}px`); }
   if (isPx(tokens?.header?.heightPx)) { decls.push(`--pb-bar-h:${tokens.header.heightPx}px`); }
   if (isPx(tokens?.header?.maxWidthPx)) { decls.push(`--pb-maxw:${tokens.header.maxWidthPx}px`); }

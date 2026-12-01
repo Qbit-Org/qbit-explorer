@@ -35,9 +35,13 @@ function validateTokens(bytes) {
   if (tokens.version !== 1) {
     throw new Error(`unsupported tokens.json version: ${tokens.version}`);
   }
-  for (const key of ['paper', 'surface', 'ink', 'muted', 'line', 'accent', 'accentHover', 'link']) {
-    if (!isString(tokens.color?.[key])) {
-      throw new Error(`tokens.json is missing color.${key}`);
+  // the explorer renders colorDark (qbit.org is dark-only) and keeps color
+  // in the schema check, so both palettes need every key
+  for (const palette of ['color', 'colorDark']) {
+    for (const key of ['paper', 'surface', 'ink', 'muted', 'line', 'accent', 'accentHover', 'link']) {
+      if (!isString(tokens[palette]?.[key])) {
+        throw new Error(`tokens.json is missing ${palette}.${key}`);
+      }
     }
   }
   for (const key of ['sans', 'mono', 'display']) {
