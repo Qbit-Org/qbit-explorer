@@ -1,18 +1,20 @@
 @use "sass:color";
 
-/* qbit theme: dark content surfaces (block visualizations and ECharts are
-   dark-tuned, and qbit.org itself uses near-black stat cards), with the
-   mempool blue/purple accent family replaced by the qbit greens from the
-   vendored design contract (src/resources/qbit-design/tokens.json):
-   accent #1ab553, accentHover #20c760, link #0f813b. */
+/* qbit theme: the qbit.org dark palette (qbit-landing redesign, dark only):
+   page #101412, panels #141a16, 1px hairlines #2c3530, one bright green
+   accent #1ab553 with #3ddc7a for green text. The vocabulary below the
+   mempool variables (--paper, --panel, --line, --ink, --accent, ...) is what
+   component styles should use; the mempool variables are pointed at it so
+   components that still use them follow. The vendored design contract
+   (src/resources/qbit-design/tokens.json, colorDark) carries the same values. */
 
 /* Theme */
-$bg: #0d120f;
-$active-bg: #000000;
-$hover-bg: #0f1512;
-$fg: #fff;
+$bg: #101412;
+$active-bg: #101412;
+$hover-bg: #131916;
+$fg: #e9efeb;
 $nav-bg: $bg;
-$title-fg: #1ab553;
+$title-fg: #a7b3ab;
 
 $taproot: #eba814;
 $taproot-light: #d5a90a;
@@ -27,10 +29,10 @@ $gray-700: $fg;
 $nav-tabs-link-active-bg: $active-bg;
 
 $primary: #1ab553;
-$secondary: #22322a;
+$secondary: #26302a;
 $tertiary: #0f813b;
-$success: #0aab2f;
-$info: #20c760;
+$success: #1ab553;
+$info: #3ddc7a;
 
 $h5-font-size: 1.15rem !default;
 
@@ -47,13 +49,13 @@ $pagination-disabled-bg:          $bg;
 $custom-select-indicator-color: $fg;
 
 .input-group-text {
-  background-color: #16211b !important;
-  border: 1px solid #22322a !important;
+  background-color: #131916 !important;
+  border: 1px solid #2c3530 !important;
 }
 
 $link-color:                $info;
 $link-decoration:           none !default;
-$link-hover-color:          color.adjust($link-color, $lightness: -15%) !default;
+$link-hover-color:          $primary;
 $link-hover-decoration:     underline !default;
 
 $dropdown-bg: $bg;
@@ -80,17 +82,17 @@ $dropdown-link-active-bg: $active-bg;
   --info: #{$info};
   --link-color: #{$link-color};
   --link-hover-color: #{$link-hover-color};
-  --icon: #f1f1f1;
-  --skeleton-bg: #24322a;
-  --skeleton-bg-light: #52665a;
+  --icon: #e9efeb;
+  --skeleton-bg: #2c3530;
+  --skeleton-bg-light: #3a4540;
 
-  --box-bg: #141c17;
-  --stat-box-bg: #0a0f0c;
-  --alert-bg: #0d4023;
-  --transparent-fg: #ffffffbb;
-  --fade-out-box-bg-start: rgba(20, 28, 23, 0);
-  --fade-out-box-bg-end: rgba(20, 28, 23, 1);
-  --opacity: 0.9;
+  --box-bg: #141a16;
+  --stat-box-bg: #0a0d0b;
+  --alert-bg: #152a1c;
+  --transparent-fg: #a7b3ab;
+  --fade-out-box-bg-start: rgba(20, 26, 22, 0);
+  --fade-out-box-bg-end: rgba(20, 26, 22, 1);
+  --opacity: 0.7;
 
   --testnet: #1d486f;
   --signet: #6f1d5d;
@@ -98,7 +100,7 @@ $dropdown-link-active-bg: $active-bg;
   --liquid: #116761;
   --liquidtestnet: #494a4a;
 
-  --mainnet-alt: #1ab553;
+  --mainnet-alt: #2fc368;
   --testnet-alt: #183550;
   --signet-alt: #471850;
   --regtest-alt: #4a4a4a;
@@ -108,15 +110,51 @@ $dropdown-link-active-bg: $active-bg;
   --taproot-light: #d5a90a;
   --taproot-dark: #9d7c05;
 
-  --green: #83fd00;
-  --red: #ff3d00;
-  --yellow: #fff000;
-  --grey: #7e7e7e;
-  --tooltip-grey: #b1b1b1;
-  --orange: #ff9f00;
+  --green: #3ddc7a;
+  --red: #ff7a6b;
+  --yellow: #fcd34d;
+  --grey: #7d8a82;
+  --tooltip-grey: #a7b3ab;
+  --orange: #ffb45a;
 
-  --search-button: #0f813b;
-  --search-button-border: #0d6f34;
-  --search-button-focus: #128f42;
-  --search-button-shadow: #1ab55380;
+  --search-button: #1ab553;
+  --search-button-border: #1ab553;
+  --search-button-focus: #20c760;
+  --search-button-shadow: rgb(26 181 83 / 20%);
+
+  /* qbit.org design vocabulary (see styles.scss :root) */
+  --paper: #101412;
+  --surface: #131916;
+  --panel: #141a16;
+  --well: #0a0d0b;
+  --line: #2c3530;
+  --line-soft: #222a25;
+  --ink: #e9efeb;
+  --ink-2: #cdd6d0;
+  --muted: #a7b3ab;
+  --soft: #7d8a82;
+  --accent: #1ab553;
+  --accent-hover: #20c760;
+  --on-accent: #ffffff;
+  --accent-ink: #3ddc7a;
+  --accent-soft: rgb(26 181 83 / 20%);
+  --green-wash: #152a1c;
+  --btc: #f7931a;
+  --btc-ink: #ffad4d;
+  --btc-wash: #f7931a24;
+  --warn: #ffb45a;
+  --warn-wash: rgb(255 180 90 / 14%);
+  --danger: #ff7a6b;
+  --danger-wash: #ff5d7824;
+  --info-blue: #4f8ff0;
+  --tooltip-bg: #26302a;
+  --tooltip-ink: #f4f8f5;
+  --chart-grid: rgba(233, 239, 235, 0.06);
+  --chart-axis: rgba(233, 239, 235, 0.16);
+  --chart-ref: #5f6e66;
+  --dot: rgba(233, 239, 235, 0.07);
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: "Funnel Sans", "Sora", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
 }
