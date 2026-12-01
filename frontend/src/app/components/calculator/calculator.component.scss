@@ -1,9 +1,36 @@
-.input-group-text {
-  width: 75px;
+// qbit.org's page title
+h2 {
+  margin: 1.5rem 0 1.75rem;
+  font-family: var(--qbit-font-display);
+  font-size: clamp(36px, 25.6px + 2.4vw, 54.4px);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.035em;
+  color: var(--qbit-ink);
 }
 
+.input-group-text {
+  width: 75px;
+  font-family: var(--qbit-font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.form-control {
+  font-family: var(--qbit-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+// the brand's big mono figure, its unit at half size in the muted ink
 .bitcoin-satoshis-text {
+  font-family: var(--qbit-font-mono);
   font-size: 40px;
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  color: var(--qbit-ink);
 }
 
 @media (max-width: 767.98px) {
@@ -13,8 +40,10 @@
 }
 
 .sats {
-  font-size: 20px;
+  font-size: 0.5em;
   margin-left: 5px;
+  letter-spacing: 0;
+  color: var(--qbit-muted);
 }
 
 .row {

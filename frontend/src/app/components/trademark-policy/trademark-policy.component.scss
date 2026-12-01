@@ -1,8 +1,30 @@
 .trademark-policy {
   max-width: 760px;
+  padding-bottom: 3rem;
   line-height: 1.8;
+  color: var(--ink-2, #cdd6d0);
 
+  // qbit.org's page title
   h2 {
-    margin-bottom: 24px;
+    margin: 1.5rem 0 24px;
+    font-family: var(--qbit-font-display);
+    font-size: clamp(36px, 25.6px + 2.4vw, 54.4px);
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -0.035em;
+    color: var(--qbit-ink);
+  }
+
+  a {
+    color: var(--qbit-link);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.16em;
+    transition: color 0.15s ease;
+
+    &:hover,
+    &:focus {
+      color: var(--qbit-accent);
+    }
   }
 }

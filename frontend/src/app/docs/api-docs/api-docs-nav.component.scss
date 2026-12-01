@@ -1,16 +1,43 @@
+// a hairline list: category labels as the brand's mono eyebrows, entries
+// along one hairline that the hovered entry marks in the accent
+:host {
+  display: block;
+  padding-bottom: 1.5rem;
+}
+
 p {
-  color: var(--title-fg);
-  font-weight: 700;
-  margin: 10px 0;
-  margin: 15px 0 10px 0;
+  margin: 1.5rem 0 0.4rem;
+  font-family: var(--qbit-font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.6;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--soft, #7d8a82);
 }
 
 a {
-  color: var(--fg);
-  text-decoration: none;
   display: block;
-  margin: 5px 0;
+  margin: 0;
+  padding: 5px 12px;
+  border-left: 1px solid var(--qbit-line);
+  box-shadow: inset 1px 0 0 transparent;
+  font-family: var(--qbit-font-mono);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink-2, #cdd6d0);
+  text-decoration: none;
   cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+
+  &:hover,
+  &:focus {
+    color: var(--accent-ink, #3ddc7a);
+    // the hairline plus 1px inside it: a 2px accent marker
+    border-left-color: var(--qbit-accent);
+    box-shadow: inset 1px 0 0 var(--qbit-accent);
+    text-decoration: none;
+  }
 }
 
 #enterprise-cta-desktop {
