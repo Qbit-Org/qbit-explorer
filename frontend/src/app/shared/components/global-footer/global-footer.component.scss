@@ -2,10 +2,10 @@
 //  1. .qbit-subfooter  — explorer-owned band (explorer links, selectors,
 //     version line) on the explorer's 1280px header rail.
 //  2. .qbit-footer     — pristine replica of qbit.org's SiteFooter on
-//     qbit.org's own 68rem content rail. Zero explorer content.
+//     qbit.org's own 1152px content wrap. Zero explorer content.
 // Colors and fonts arrive as --qbit-* custom properties published by
 // QbitDesignService from the vendored design contract
-// (src/resources/qbit-design/tokens.json).
+// (src/resources/qbit-design/tokens.json, its dark palette).
 
 $mobile-breakpoint: 919px; // tokens.header.mobileBreakpointPx
 $narrow-breakpoint: 560px;
@@ -14,24 +14,35 @@ $narrow-breakpoint: 560px;
 // Explorer sub-footer band
 // ---------------------------------------------------------------------------
 
-// no transparent top margin: it would show the shell's dark body between
-// paper content pages and this band; the band's own padding provides the
-// breathing room on every page
+// qbit.org's redesign tokens the contract does not carry; the foundation
+// theme defines them on :root, the literals cover its absence
+$panel: var(--panel, #141a16);
+$surface: var(--surface, #131916);
+$ink-2: var(--ink-2, #cdd6d0);
+$soft: var(--soft, #7d8a82);
+$accent-ink: var(--accent-ink, #3ddc7a);
+$mark: #18201b; // qbit.org's dark --chrome-mark, a step above paper
+
+// no transparent top margin: it would show the shell's body between page
+// content and this band; the band's own padding provides the breathing room
+// on every page
 .qbit-subfooter {
-  background: var(--qbit-surface);
+  background: $surface;
   border-top: 1px solid var(--qbit-line);
   color: var(--qbit-ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 .qbit-subfooter-inner {
   // same rail as .qbit-bar / .qbit-subnav-inner so the sub-footer columns
-  // line up with the header chrome (the pristine footer below deliberately
+  // line up with the header chrome (the qbit.org footer below deliberately
   // does NOT share this rail)
   max-width: var(--qbit-header-max-width, 1280px);
   margin: 0 auto;
   padding: 2.25rem 1.25rem 1.5rem;
   display: grid;
-  gap: 1.6rem;
+  gap: 1.75rem;
 }
 
 // eyebrow-labeled explorer band: four balanced columns on desktop, collapsing
@@ -39,9 +50,11 @@ $narrow-breakpoint: 560px;
 .qbit-footer-explorer {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1.9rem 1.5rem;
+  gap: 2rem 1.5rem;
 }
 
+// the same column idiom as qbit.org's footer below: mono head, mono links in
+// the secondary ink that turn green on hover
 .qbit-footer-group {
   display: flex;
   flex-direction: column;
@@ -53,41 +66,47 @@ $narrow-breakpoint: 560px;
     align-items: center;
     min-height: 2rem; // 32px touch target
     font-family: var(--qbit-font-mono);
-    font-size: 13px;
+    font-size: 14px;
     line-height: 1.3;
-    color: var(--qbit-muted);
+    color: $ink-2;
     text-decoration: none;
+    transition: color 0.15s ease;
 
     &:visited {
-      color: var(--qbit-muted);
+      color: $ink-2;
     }
 
     &:hover,
     &:focus {
-      color: var(--qbit-ink);
-      text-decoration: underline;
-      text-decoration-thickness: 1px;
-      text-underline-offset: 0.32em;
+      color: $accent-ink;
+      text-decoration: none;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--qbit-accent);
+      outline-offset: 2px;
     }
   }
 }
 
-// echoes .qbit-mobile-eyebrow in the header's mobile menu
 .qbit-footer-eyebrow {
-  margin-bottom: 0.6rem;
+  margin-bottom: 0.5rem;
   font-family: var(--qbit-font-mono);
   font-size: 11px;
   font-weight: 600;
-  letter-spacing: 0.08em;
+  line-height: 1.6;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--qbit-muted);
+  color: var(--qbit-ink);
 }
 
+// the brand's select: a square hairline control on the panel well, mono
+// 13px/600, 36px tall, with an accent focus ring
 .qbit-footer-selectors {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 0.55rem;
+  gap: 0.5rem;
 
   ::ng-deep select.form-control {
     -webkit-appearance: none;
@@ -96,24 +115,37 @@ $narrow-breakpoint: 560px;
     // inline width:70-120px, which truncates the timezone label
     width: 200px !important;
     max-width: 100%;
+    height: 36px;
+    padding: 0 1.75rem 0 0.75rem;
     font-family: var(--qbit-font-mono);
     font-size: 13px;
-    background-color: var(--qbit-paper);
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0%200%2012%208'%3E%3Cpath d='M1%201.5%206%206.5%2011%201.5' fill='none' stroke='%234f6056' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-    background-position: right 0.6rem center;
+    font-weight: 600;
+    background-color: $panel;
+    // the chevron in --qbit-muted (#a7b3ab)
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0%200%2012%208'%3E%3Cpath d='M1%201.5%206%206.5%2011%201.5' fill='none' stroke='%23a7b3ab' stroke-width='1.5' stroke-linecap='square'/%3E%3C/svg%3E");
+    background-position: right 0.75rem center;
     background-repeat: no-repeat;
     background-size: 0.6rem 0.4rem;
     border: 1px solid var(--qbit-line);
     border-radius: 0; // qbit.org square corners
     color: var(--qbit-ink);
-    padding-right: 1.6rem;
-    min-height: 2rem; // 32px touch target
+    transition: border-color 0.15s ease;
 
-    &:hover,
-    &:focus {
+    &:hover {
       border-color: var(--qbit-accent);
+    }
+
+    &:focus {
+      border-color: var(--qbit-line);
       box-shadow: none;
-      background-color: var(--qbit-paper);
+      background-color: $panel;
+      color: var(--qbit-ink);
+      outline: 2px solid var(--qbit-accent);
+      outline-offset: 2px;
+    }
+
+    option {
+      background: $panel;
       color: var(--qbit-ink);
     }
   }
@@ -123,9 +155,10 @@ $narrow-breakpoint: 560px;
 .qbit-footer-version {
   margin: 0;
   font-family: var(--qbit-font-mono);
-  font-size: 0.82rem;
-  line-height: 1.55;
-  color: rgb(79 96 86 / 68%);
+  font-size: 12px;
+  line-height: 1.6;
+  color: $soft;
+  font-variant-numeric: tabular-nums;
 
   a {
     color: inherit;
@@ -133,7 +166,7 @@ $narrow-breakpoint: 560px;
 
     &:hover,
     &:focus {
-      color: var(--qbit-ink);
+      color: $accent-ink;
       text-decoration: underline;
     }
   }
@@ -142,7 +175,7 @@ $narrow-breakpoint: 560px;
 @media (max-width: $mobile-breakpoint) {
   .qbit-footer-explorer {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.6rem 1.25rem;
+    gap: 1.75rem 1.25rem;
   }
 }
 
@@ -153,49 +186,50 @@ $narrow-breakpoint: 560px;
 }
 
 // ---------------------------------------------------------------------------
-// Pristine replica of qbit.org's site footer
+// Replica of qbit.org's site footer (the redesign's SiteFooter)
 // ---------------------------------------------------------------------------
 
 .qbit-footer {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  background: var(--qbit-paper); // white
+  padding: 56px 0 36px;
+  background: var(--qbit-paper);
   border-top: 1px solid var(--qbit-line);
   font-family: var(--qbit-font-sans);
+  font-size: 16px;
+  line-height: 1.6;
   color: var(--qbit-ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 
-  // qbit-dark.svg watermark bleeding off the right edge
+  // qbit.org's big Qbit mark bleeding off the bottom-right corner, in the
+  // faint mark colour
   &::before {
     content: '';
     pointer-events: none;
     position: absolute;
-    top: 36%;
-    // pinned to qbit.org's 68rem content rail edge: = 176px at 1440
-    right: max(1rem, calc((100% - 68rem) / 2));
-    width: 384px; // 24rem
-    height: 384px;
-    transform: translate(32%, -50%);
-    background-image: url('/resources/qbit-dark.svg');
-    background-size: contain;
-    background-position: center;
-    background-repeat: no-repeat;
-    opacity: 0.04;
+    z-index: -1;
+    right: -64px;
+    bottom: -96px;
+    width: min(416px, 70vw);
+    aspect-ratio: 1;
+    background-color: $mark;
+    -webkit-mask: url('/resources/qbit-dark.svg') center / contain no-repeat;
+    mask: url('/resources/qbit-dark.svg') center / contain no-repeat;
   }
 }
 
+// qbit.org's 1152px content wrap with its 20px gutter (32px from 720px) —
+// deliberately NOT the header's 1280px rail. The brand column and the four
+// link columns share one grid, as on qbit.org
 .qbit-footer-inner {
-  // qbit.org's 68rem content rail + 2x48px padding — deliberately NOT the
-  // header's 1280px rail
-  position: relative;
-  z-index: 1;
-  max-width: 1184px;
+  max-width: calc(1152px + 2 * 32px);
   margin: 0 auto;
-  padding: 32px 48px;
+  padding: 0 32px;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  column-gap: 32px;
-  row-gap: 24px;
+  grid-template-columns: minmax(0, 2fr) repeat(4, minmax(0, 1fr));
+  gap: 36px 24px;
 }
 
 .qbit-footer-logo {
@@ -207,127 +241,138 @@ $narrow-breakpoint: 560px;
 
   img {
     display: block;
-    height: 32px; // 2rem
+    height: 34px;
     width: auto;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--qbit-accent);
+    outline-offset: 2px;
   }
 }
 
 .qbit-footer-links {
+  grid-column: span 4;
   display: grid;
-  grid-template-columns: repeat(4, auto);
-  column-gap: 3rem;
-  row-gap: 1.5rem;
-
-  @media (max-width: 900px) {
-    grid-template-columns: repeat(2, auto);
-    column-gap: 2.5rem;
-  }
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: subgrid;
+  row-gap: 36px;
 }
 
 .qbit-site-footer-group {
   display: grid;
   align-content: start;
-  gap: 0.6rem;
+  gap: 9.6px;
 
   h2 {
-    margin: 0;
+    margin: 0 0 4px;
     font-family: var(--qbit-font-mono);
     font-size: 11px;
     font-weight: 600;
-    line-height: 1.5;
-    letter-spacing: 0.08em;
+    line-height: 1.6;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: var(--qbit-muted);
+    color: var(--qbit-ink);
   }
 
   ul {
     display: grid;
-    gap: 0.45rem;
+    gap: 9.6px;
     margin: 0;
     padding: 0;
     list-style: none;
   }
 
+  li {
+    display: grid;
+  }
+
   a {
+    justify-self: start;
     font-family: var(--qbit-font-mono);
-    font-size: 0.94rem;
-    color: rgb(7 17 11 / 74%);
+    font-size: 14px;
+    line-height: 1.6;
+    color: $ink-2;
     text-decoration: none;
+    transition: color 0.15s ease;
 
     &:visited {
-      color: rgb(7 17 11 / 74%);
+      color: $ink-2;
     }
 
-    // same hover idiom as the header's .qbit-link
     &:hover,
     &:focus {
-      color: #07110b;
-      text-decoration: underline;
-      text-decoration-thickness: 1px;
-      text-underline-offset: 0.32em;
+      color: $accent-ink;
+      text-decoration: none;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--qbit-accent);
+      outline-offset: 2px;
     }
   }
 }
 
+// the legal row, muted, above a hairline
 .qbit-footer-legal {
   grid-column: 1 / -1;
   display: flex;
-  align-items: flex-end;
+  flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
-  gap: 24px;
+  gap: 16px;
+  margin-top: 12px; // 48px from the columns with the grid's 36px row gap
+  padding-top: 20px;
   border-top: 1px solid var(--qbit-line);
-  padding-top: 16px;
 }
 
 .qbit-footer-notice {
-  a {
-    color: inherit;
-    text-decoration: none;
+  font-size: 14px;
+  color: var(--qbit-muted);
 
-    &:visited,
-    &:hover,
-    &:focus {
-      color: inherit;
-    }
+  a,
+  a:visited {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.16em;
+    transition: color 0.15s ease;
+  }
+
+  a:hover,
+  a:focus {
+    color: $accent-ink;
   }
 }
 
 .qbit-footer-copyright {
   margin: 0;
-  font-size: 0.94rem;
-  line-height: 1.5;
-  color: var(--qbit-muted);
 
   span {
     padding: 0 0.5rem;
-    color: rgb(79 96 86 / 38%);
+    color: $soft;
   }
 }
 
 .qbit-footer-license {
-  margin: 8px 0 0;
-  max-width: 62rem;
-  font-size: 0.82rem;
-  line-height: 1.55;
-  color: rgb(79 96 86 / 68%);
+  margin: 4px 0 0;
 }
 
 .qbit-footer-social {
   display: inline-flex;
   align-items: center;
-  justify-content: flex-end;
   flex-shrink: 0;
-  column-gap: 0.18rem;
+  column-gap: 2.4px;
+  margin-right: -10px; // the icon boxes' inset: the last glyph sits on the rail
 
   a {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 2.1rem;
-    min-width: 1.9rem;
+    display: inline-grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
     color: var(--qbit-ink);
-    opacity: 0.8;
     text-decoration: none;
+    transition: color 0.15s ease;
 
     &:visited {
       color: var(--qbit-ink);
@@ -335,52 +380,50 @@ $narrow-breakpoint: 560px;
 
     &:hover,
     &:focus {
-      color: var(--qbit-ink);
-      opacity: 1;
+      color: $accent-ink;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--qbit-accent);
+      outline-offset: 2px;
     }
   }
 
   svg {
-    height: 0.95rem;
-    width: 0.95rem;
+    height: 18px;
+    width: 18px;
     fill: currentColor;
   }
 }
 
-// qbit.org's own mobile breakpoint (max-[640px] in SiteFooter), NOT the
-// contract's 919px header breakpoint. qbit.org's root font is 15px here, so
-// its rem sizes are expressed below as px.
-@media (max-width: 640px) {
-  .qbit-footer::before {
-    right: 50%;
-    width: 330px; // 22rem at the 15px mobile root
-    height: 330px;
-    transform: translate(50%, -50%);
-    opacity: 0.035;
-  }
-
+// qbit.org's footer folds to two columns below 900px (its own breakpoint,
+// not the contract's header breakpoint): the brand on a row of its own, the
+// link columns two by two
+@media (max-width: 899.98px) {
   .qbit-footer-inner {
-    grid-template-columns: 1fr;
-    gap: 19px; // gap-5 at the 15px mobile root
-    padding: 24px 15px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .qbit-footer-logo img {
-    height: 30px; // 2rem at the 15px mobile root
-  }
-
+  .qbit-footer-logo,
   .qbit-footer-links {
-    justify-content: start;
+    grid-column: 1 / -1;
   }
+}
 
+@media (max-width: 719.98px) {
+  .qbit-footer-inner {
+    padding: 0 20px;
+  }
+}
+
+@media (max-width: 640px) {
   .qbit-footer-legal {
     flex-direction: column;
     align-items: flex-start;
-    gap: 12px;
-    padding-top: 13px; // 0.85rem at the 15px mobile root
   }
 
   .qbit-footer-social {
-    justify-content: flex-start;
+    margin-right: 0;
+    margin-left: -10px;
   }
 }
