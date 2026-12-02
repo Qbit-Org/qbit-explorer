@@ -312,11 +312,10 @@
   pointer-events: none;
 }
 
+// land anchors (#flow, …) below the sticky header and subnav; the master
+// page publishes their height as --qbit-chrome-pinned
 .anchor {
-  scroll-margin-top: 105px;
-  @media (min-width: 564px) {
-    scroll-margin-top: 65px;
-  }
+  scroll-margin-top: calc(var(--qbit-chrome-pinned, 0px) + 16px);
 }
 
 .duplicate-tx-alert {

@@ -57,13 +57,14 @@ const SERIES_ID = {
 } as const;
 
 // qbit.org lane colours: permissionless green, AuxPoW (merge-mined) orange,
-// all lanes slate; the difficulties, on their own axis, pink and amber
+// all lanes slate; the difficulties, on their own axis, pink and coral
+// (amber sat too close to the AuxPoW orange to tell apart without the dash)
 const SERIES_COLOR = {
   aggregate: seriesColors.slate,
   permissionless: seriesColors.greenLine,
   auxpow: seriesColors.orangeLine,
   difficulty: seriesColors.pink,
-  difficultyAuxpow: seriesColors.amber,
+  difficultyAuxpow: seriesColors.coral,
 } as const;
 
 @Component({
