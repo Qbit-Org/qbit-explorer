@@ -1,4 +1,6 @@
 .block-tx-title {
+  // paging scrolls this title into view: keep it below the sticky chrome
+  scroll-margin-top: calc(var(--qbit-chrome-pinned, 0px) + 16px);
   display: flex;
   justify-content: space-between;
   flex-direction: column;
