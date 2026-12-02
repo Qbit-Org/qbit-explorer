@@ -30,12 +30,56 @@
   }
 }
 
+// card heads as on the dashboard: an in-card strip, mono, uppercase,
+// tracked, muted, left-aligned over a hairline
 .card-title {
-  font-size: 1rem;
-  color: var(--title-fg);
+  margin: 0;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
 }
-.card-title > a {
-  color: var(--title-fg);
+
+.qbit-card-head {
+  text-align: start;
+}
+
+.card-head-meta {
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: var(--soft);
+}
+
+.title-link-icon {
+  vertical-align: text-top;
+  font-size: 12px;
+  color: var(--soft);
+  transition: color 0.15s var(--ease);
+}
+
+// the head strip of a card is a link to the full page: muted at rest,
+// accent-ink on hover like the landing's links
+a.qbit-card-head:hover {
+  .card-title, .title-link-icon {
+    color: var(--accent-ink);
+  }
+}
+
+// the recent blocks table sits straight on the card, its text in line with
+// the head's; heights, pool names and figures in mono like the dashboard's
+.table-body {
+  padding: 0 calc(22.4px - 0.75rem) 4px;
+  ::ng-deep tbody td {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    vertical-align: middle;
+    @media (min-width: 576px) {
+      font-size: 14px;
+    }
+  }
 }
 
 .card-body.pool-ranking {
@@ -63,15 +107,7 @@
 
 .main-title {
   position: relative;
-  color: var(--muted);
-  font-family: var(--font-mono);
-  margin-top: -13px;
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 0.16em;
-  font-weight: 500;
-  text-align: center;
-  padding-bottom: 3px;
+  line-height: 1.5;
 }
 
 .more-padding {
