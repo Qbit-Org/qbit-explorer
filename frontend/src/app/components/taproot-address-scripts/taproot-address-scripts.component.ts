@@ -7,6 +7,7 @@ import { computeLeafHash, taggedHash, addressToScriptPubKey } from '@app/shared/
 import { StateService } from '@app/services/state.service';
 import { AsmStylerPipe } from '@app/shared/pipes/asm-styler/asm-styler.pipe';
 import { RelativeUrlPipe } from '@app/shared/pipes/relative-url/relative-url.pipe';
+import { CHART_FONT } from '@app/shared/chart-theme';
 
 interface TaprootTree {
   name: string; // the TapBranch hash or TapLeaf script hash
@@ -208,7 +209,7 @@ export class TaprootAddressScriptsComponent implements OnChanges {
       borderRadius: 0,
       fontSize: 10,
       fontWeight: 'bold',
-      fontFamily: '"Geist Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace',
+      fontFamily: CHART_FONT,
     };
 
     if (depth === 0) {

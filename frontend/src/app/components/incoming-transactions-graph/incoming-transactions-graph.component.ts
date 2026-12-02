@@ -195,6 +195,9 @@ export class IncomingTransactionsGraphComponent implements OnInit, OnChanges, On
       tooltip: {
         show: !this.isMobile(),
         trigger: 'axis',
+        // sits above the plot: the shared theme's confine would clamp it
+        // back over the data
+        confine: false,
         position: (pos, params, el, elRect, size) => {
           const obj = { top: -20 };
           obj[['left', 'right'][+(pos[0] < size.viewSize[0] / 2)]] = 80;
