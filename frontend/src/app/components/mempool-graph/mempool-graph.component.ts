@@ -7,7 +7,7 @@ import { OptimizedMempoolStats } from '@interfaces/node-api.interface';
 import { StateService } from '@app/services/state.service';
 import { StorageService } from '@app/services/storage.service';
 import { EChartsOption } from '@app/graphs/echarts';
-import { feeLevels, chartColors } from '@app/app.constants';
+import { feeLevels, mempoolBandColors } from '@app/app.constants';
 import { download, formatterXAxis, formatterXAxisLabel } from '@app/shared/graphs.utils';
 import { chartVars, STACKED_AREA_OPACITY } from '@app/shared/chart-theme';
 
@@ -50,7 +50,7 @@ export class MempoolGraphComponent implements OnInit, OnChanges {
   feeLimitIndex: number;
   maxFeeIndex: number;
   feeLevelsOrdered = [];
-  chartColorsOrdered = chartColors;
+  chartColorsOrdered = mempoolBandColors;
   inverted: boolean;
   chartInstance: any = undefined;
   weightMode: boolean = false;
@@ -476,7 +476,7 @@ export class MempoolGraphComponent implements OnInit, OnChanges {
         }
       }
     }
-    this.chartColorsOrdered =  chartColors.slice(0, this.feeLevelsOrdered.length);
+    this.chartColorsOrdered =  mempoolBandColors.slice(0, this.feeLevelsOrdered.length);
   }
 
   isMobile() {
