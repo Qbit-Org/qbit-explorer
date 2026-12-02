@@ -175,9 +175,9 @@ export class MasterPageComponent implements OnInit, OnDestroy {
     }
   }
 
-  // tier-1 (and the panel anchored to it) scrolls away while the backdrop is
-  // fixed — scrolling with the menu open would strand a dimmed screen with no
-  // menu, so treat background scroll as dismissal. The listener exists ONLY
+  // the header row pins, so the panel anchored to it stays in view, but the
+  // page would still move unseen behind the fixed backdrop: treat background
+  // scroll as dismissal. The listener exists ONLY
   // while the menu is open, is passive, and runs outside the zone: idle
   // scrolling (the common case on this scroll-heavy app) triggers no change
   // detection at all

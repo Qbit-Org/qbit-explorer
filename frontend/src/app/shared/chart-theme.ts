@@ -18,8 +18,13 @@
 
 export const CHART_THEME = 'qbit-chart';
 
-/** Geist Mono stack, as `--font-mono`; literal so ECharts can measure labels with it. */
-export const CHART_FONT = '"Geist Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace';
+/**
+ * Geist Mono stack, as `--font-mono`; literal so ECharts can measure labels
+ * with it. Single quotes only: the SVG renderer writes it into a
+ * double-quoted `style` attribute without escaping, and a double quote here
+ * makes a saved chart malformed XML.
+ */
+export const CHART_FONT = `'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace`;
 
 /** Chrome colours, resolved from the theme at paint time. */
 export const chartVars = {
@@ -130,7 +135,9 @@ export const qbitChartTheme = {
     handleStyle: { color: chartVars.panel, borderColor: chartVars.ref },
     moveHandleStyle: { color: chartVars.line, opacity: 1 },
     emphasis: {
-      handleStyle: { borderColor: chartVars.accent },
+      // name the fill: ECharts lightens a hovered fill itself otherwise, and
+      // it cannot parse var(), so the handle would lose its fill
+      handleStyle: { color: chartVars.panel, borderColor: chartVars.accent },
       moveHandleStyle: { color: chartVars.ref },
     },
     textStyle: { color: chartVars.text, fontFamily: CHART_FONT, fontSize: 11 },

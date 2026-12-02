@@ -424,6 +424,16 @@ export class AddressGraphComponent implements OnChanges, OnDestroy {
         moveHandleStyle: {
           color: 'var(--line)',
         },
+        // name the hover fills: ECharts cannot lighten a var() colour
+        emphasis: {
+          handleStyle: {
+            color: 'var(--ink-2)',
+            borderColor: 'var(--accent)',
+          },
+          moveHandleStyle: {
+            color: 'var(--muted)',
+          },
+        },
         dataBackground: {
           lineStyle: {
             color: 'var(--soft)',

@@ -156,6 +156,9 @@ export class BlockFeeRatesGraphComponent implements OnInit {
                     type: 'bar',
                     barWidth: '100%',
                     large: true,
+                    // the widget's bars take a var() colour, which ECharts
+                    // cannot lighten on hover: keep the fill as it is
+                    emphasis: this.widget ? { itemStyle: { color: chartVars.ref } } : undefined,
                   });
 
                   legends.push({

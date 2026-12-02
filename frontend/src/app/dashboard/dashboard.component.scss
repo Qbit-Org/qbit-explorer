@@ -309,7 +309,8 @@ a.qbit-card-head:hover {
   }
 }
 
-.graph-body {
+// with .graph-card, to outrank its .card-body padding
+.graph-card .graph-body {
   padding-top: 12px;
   padding-bottom: 8px;
 }

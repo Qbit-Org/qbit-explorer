@@ -363,7 +363,9 @@ main {
   }
 }
 
-/* no ring on pointer focus; the qbit.org ring on keyboard focus */
+/* the qbit.org ring wherever the browser shows focus: keyboard focus, and
+   text fields on any focus, pointer included. A clicked button or link gets
+   no ring */
 :focus {
   outline: none;
 }

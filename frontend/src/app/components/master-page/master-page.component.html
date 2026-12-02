@@ -130,10 +130,15 @@
 <!-- explorer-owned second tier anchored on the original mempool.space
      header sections; less-frequented tools (broadcast/test/preview tx,
      calculator) are footer-only. ALL explorer chrome lives on this tier —
-     sections, connection badge, network selector, search — and only this
-     tier pins on scroll; the qbit header above scrolls away like the live
-     site's. Never merge any of it into the qbit-links row, which must stay
-     identical to the vendored qbit.org nav contract. btn-* ids are the
+     sections, connection badge, network selector, search. On desktop both
+     tiers pin on scroll, this one under the qbit header row, and only the
+     banner above them scrolls away; below the breakpoint this tier is
+     hidden and the header row pins alone. With QBIT_SITE_CHROME off there
+     is no header row: this tier pins alone on desktop, and below the
+     breakpoint it stays visible and scrolls with the page.
+     --qbit-chrome-pinned is the pinned height in each case. Never merge any
+     of it into the qbit-links row, which must stay identical to the vendored
+     qbit.org nav contract. btn-* ids are the
      cypress handles from the old header icon nav. The right cluster sits
      outside the pannable links strip so the network menu and the search's
      suggestion dropdown are never clipped by that scroll container -->

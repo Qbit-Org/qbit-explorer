@@ -212,7 +212,10 @@ The qbit CI/CD workflows are:
   and must never be hand-edited. qbit.org publishes the contract at
   `/design/*` (since 2026-08-03) and it is authoritative for its own content
   (banner, nav entries, social links); validation is schema-only, and the
-  check still skips with a warning if publishing regresses to HTTP 404.
+  check still skips with a warning if publishing regresses to HTTP 404. The
+  explorer renders the contract's `colorDark` palette (qbit.org is dark
+  only), so the schema check requires every colour key in both `color` and
+  `colorDark`.
 - `.github/workflows/qbit-regtest.yml` — starts a regtest stack with
   `backend/scripts/qbit-regtest-harness.sh` and runs `npm run smoke:qbit-regtest`
   against it: qbitd from the `v1.0.1` release tarball, checked against a SHA256
