@@ -96,17 +96,17 @@
   height: 100%;
 }
 
-// qbit.org stat labels: mono, uppercase, tracked, muted
+// qbit.org stat labels: mono, uppercase, muted; tracked less than the
+// eyebrow so the longest ("Average block time", 134px) fits its 140px
+// column on one line, and free to wrap at a space rather than be cut off
 .card-title {
   color: var(--muted);
   font-family: var(--font-mono);
   font-size: 11px;
   font-weight: 500;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow-wrap: break-word;
 }
 
 .progress {
