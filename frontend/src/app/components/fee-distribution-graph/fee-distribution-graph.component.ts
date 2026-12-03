@@ -6,6 +6,7 @@ import { VbytesPipe } from '@app/shared/pipes/bytes-pipe/vbytes.pipe';
 import { selectPowerOfTen } from '@app/bitcoin.utils';
 import { Subscription } from 'rxjs';
 import { weightToFractionalVsize } from '@app/shared/weight-units';
+import { AREA_OPACITY, chartVars, seriesColors } from '@app/shared/chart-theme';
 
 @Component({
   selector: 'app-fee-distribution-graph',
@@ -133,13 +134,6 @@ export class FeeDistributionGraphComponent implements OnInit, OnChanges, OnDestr
         max: this.maxValue,
         // name: 'Effective Fee Rate s/vb',
         // nameLocation: 'middle',
-        splitLine: {
-          lineStyle: {
-            type: 'dotted',
-            color: 'var(--transparent-fg)',
-            opacity: 0.25,
-          }
-        },
         axisLabel: {
           show: !this.smallScreen,
           formatter: (value: number): string => {
@@ -168,7 +162,7 @@ export class FeeDistributionGraphComponent implements OnInit, OnChanges, OnDestr
         label: {
           show: true,
           position: 'top',
-          color: '#ffffff',
+          color: chartVars.ink,
           textShadowBlur: 0,
           fontSize: this.smallScreen ? 10 : 12,
           formatter: (label: { data: number[] }): string => {
@@ -183,18 +177,18 @@ export class FeeDistributionGraphComponent implements OnInit, OnChanges, OnDestr
         showAllSymbol: false,
         smooth: true,
         lineStyle: {
-          color: '#D81B60',
+          color: seriesColors.greenLine,
           width: 1,
         },
         itemStyle: {
-          color: '#b71c1c',
+          color: seriesColors.green,
           borderWidth: 10,
           borderMiterLimit: 10,
           opacity: 1,
         },
         areaStyle: {
-          color: '#D81B60',
-          opacity: 1,
+          color: seriesColors.green,
+          opacity: AREA_OPACITY,
         }
       }]
     };

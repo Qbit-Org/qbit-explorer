@@ -6,11 +6,14 @@
     }
     &.txid {
       width: 50%;
+      font-family: var(--font-mono);
     }
     &.rate {
       width: 20%;
       text-align: right;
       white-space: wrap;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
     }
     &.reason {
       width: 20%;

@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, Inject, LOCALE_ID, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { echarts, EChartsOption } from '@app/graphs/echarts';
+import { EChartsOption } from '@app/graphs/echarts';
 import { Observable, of } from 'rxjs';
 import { map, switchMap, catchError } from 'rxjs/operators';
 import { PoolStat } from '@interfaces/node-api.interface';
@@ -9,6 +9,7 @@ import { StateService } from '@app/services/state.service';
 import { formatNumber } from '@angular/common';
 import { SeoService } from '@app/services/seo.service';
 import { OpenGraphService } from '@app/services/opengraph.service';
+import { seriesColors } from '@app/shared/chart-theme';
 
 @Component({
   selector: 'app-pool-preview',
@@ -116,10 +117,6 @@ export class PoolPreviewComponent implements OnInit {
     let title: object;
     if (data.length === 0) {
       title = {
-        textStyle: {
-          color: 'grey',
-          fontSize: 15
-        },
         text: $localize`:@@23555386d8af1ff73f297e89dd4af3f4689fb9dd:Indexing blocks`,
         left: 'center',
         top: 'center'
@@ -130,14 +127,8 @@ export class PoolPreviewComponent implements OnInit {
       title: title,
       animation: false,
       color: [
-        new echarts.graphic.LinearGradient(0, 0, 0, 0.65, [
-          { offset: 0, color: '#F4511E' },
-          { offset: 0.25, color: '#FB8C00' },
-          { offset: 0.5, color: '#FFB300' },
-          { offset: 0.75, color: '#FDD835' },
-          { offset: 1, color: '#7CB342' }
-        ]),
-        '#D81B60',
+        seriesColors.greenLine,
+        seriesColors.slate,
       ],
       grid: {
         left: 15,

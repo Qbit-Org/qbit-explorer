@@ -1,3 +1,7 @@
+.asm {
+	font-family: var(--font-mono);
+}
+
 .sig {
 	cursor: pointer;
 	
@@ -8,17 +12,18 @@
 	&.sighash-1 {
 		--sigColor: var(--green);
 	}
+	// one distinct palette colour per sighash flag (data encoding)
 	&.sighash-2 {
-		--sigColor: gold;
+		--sigColor: var(--yellow);
 	}
 	&.sighash-3 {
-		--sigColor: cornflowerblue;
+		--sigColor: var(--info-blue);
 	}
 	&.sighash-129 {
-		--sigColor: darkviolet;
+		--sigColor: #94a3b8;
 	}
 	&.sighash-130 {
-		--sigColor: darkorange;
+		--sigColor: var(--btc);
 	}
 	&.sighash-131 {
 		--sigColor: var(--pink);
@@ -29,7 +34,7 @@
 	color: var(--sigColor);
 
 	&:hover, &.hovered {
-		color: color-mix(in srgb, var(--sigColor) 60%, white);
+		color: color-mix(in srgb, var(--sigColor) 60%, var(--ink));
 	}
 
 	::ng-deep svg path {

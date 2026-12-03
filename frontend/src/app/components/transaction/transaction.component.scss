@@ -63,7 +63,7 @@
 
 .badge.badge-accelerated {
   background-color: var(--tertiary);
-  color: white;
+  color: var(--on-accent);
 }
 
 .arrow-green {
@@ -97,7 +97,7 @@
 .graph-container {
   position: relative;
   width: 100%;
-  background: var(--stat-box-bg);
+  background: var(--well);
   padding: 10px 0;
   padding-bottom: 0;
 }
@@ -234,32 +234,33 @@
 }
 
 .alert-purple {
-  background-color: #5c3a88;
+  background-color: var(--green-wash);
+  border: 1px solid var(--line);
   width: 100%;
 }
 
-// Blinking block
+// Blinking block: the qbit.org warning orange
 @keyframes shadowyBackground {
   0% {
-    box-shadow: 0px 0px 20px rgba(#eba814, 1);
+    box-shadow: 0px 0px 20px color-mix(in srgb, var(--warn) 100%, transparent);
   }
   50% {
-    box-shadow: 0px 0px 20px rgba(#eba814, .3);
+    box-shadow: 0px 0px 20px color-mix(in srgb, var(--warn) 30%, transparent);
   }
   100% {
-    box-shadow: 0px 0px 20px rgba(#ffae00, 1);
+    box-shadow: 0px 0px 20px color-mix(in srgb, var(--warn) 100%, transparent);
   }
 }
 
 .blink-bg {
-  color: var(--fg);
-  background: repeating-linear-gradient(#daad0a 0%, #daad0a 5%, #987805 100%) !important;
+  color: var(--ink);
+  background: var(--warn-wash) !important;
   animation: shadowyBackground 1s infinite;
-  box-shadow: 0px 0px 20px rgba(#eba814, 1);
+  box-shadow: 0px 0px 20px var(--warn);
   transition: 100ms all ease-in;
   margin-right: 8px;
   font-size: 16px;
-  border: 1px solid gold;
+  border: 1px solid var(--warn);
 }
 
 .eta {
@@ -303,7 +304,7 @@
 }
 
 .oobFees {
-  color: #905cf4;
+  color: var(--accent-ink);
 }
 
 .disabled {
@@ -311,11 +312,10 @@
   pointer-events: none;
 }
 
+// land anchors (#flow, …) below the sticky header and subnav; the master
+// page publishes their height as --qbit-chrome-pinned
 .anchor {
-  scroll-margin-top: 105px;
-  @media (min-width: 564px) {
-    scroll-margin-top: 65px;
-  }
+  scroll-margin-top: calc(var(--qbit-chrome-pinned, 0px) + 16px);
 }
 
 .duplicate-tx-alert {
@@ -332,4 +332,13 @@
     flex-shrink: 0;
     color: var(--info);
   }
+}
+
+/* qbit.org detail tables: muted labels, mono tabular values */
+.box .table tr td:first-child {
+  color: var(--muted);
+}
+.box .table tr td:nth-child(2) {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
 }

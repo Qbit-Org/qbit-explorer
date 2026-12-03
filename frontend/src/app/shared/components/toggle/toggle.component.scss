@@ -21,17 +21,18 @@
   left: 0;
   right: 0;
   bottom: 0;
-  background-color: #ccc;
+  background-color: var(--well);
+  border: 1px solid var(--line);
 }
 
 .slider:before {
   position: absolute;
   content: "";
-  height: 13px;
-  width: 13px;
+  height: 11px;
+  width: 11px;
   left: 2px;
   bottom: 2px;
-  background-color: white;
+  background-color: var(--muted);
 }
 
 .slider.animate, .slider.animate:before {
@@ -40,11 +41,17 @@
 }
 
 input:checked+.slider {
-  background-color: #2196F3;
+  background-color: var(--accent);
+  border-color: var(--accent);
 }
 
-input:focus+.slider {
-  box-shadow: 0 0 1px #2196F3;
+input:checked+.slider:before {
+  background-color: var(--on-accent);
+}
+
+input:focus-visible+.slider {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 input:checked+.slider:before {
@@ -53,11 +60,8 @@ input:checked+.slider:before {
   transform: translateX(13px);
 }
 
-/* Rounded sliders */
-.slider.round {
-  border-radius: 17px;
-}
-
+/* qbit.org: square switch */
+.slider.round,
 .slider.round:before {
-  border-radius: 50%;
+  border-radius: 0;
 }

@@ -39,7 +39,7 @@
 
 .badge.badge-accelerated {
   background-color: var(--tertiary);
-  color: white;
+  color: var(--on-accent);
 }
 
 .btn-small-height {
@@ -174,10 +174,19 @@
 }
 
 .oobFees {
-  color: #905cf4;
+  color: var(--accent-ink);
 }
 
 .disabled {
   opacity: 0.5;
   pointer-events: none;
+}
+
+/* qbit.org detail tables: muted labels, mono tabular values */
+.box .table tr td:first-child {
+  color: var(--muted);
+}
+.box .table tr td:nth-child(2) {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
 }

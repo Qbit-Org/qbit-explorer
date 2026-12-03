@@ -8,6 +8,7 @@ import { LegacyGridContainLabel } from 'echarts/features';
 // Typescript interfaces
 import type { EChartsCoreOption } from 'echarts/core';
 import type { TreemapSeriesOption, LineSeriesOption, PieSeriesOption } from 'echarts/charts';
+import { CHART_THEME, qbitChartTheme } from '@app/shared/chart-theme';
 
 
 echarts.use([
@@ -18,4 +19,6 @@ echarts.use([
   LineChart, LinesChart, BarChart, TreemapChart, PieChart, ScatterChart, GaugeChart,
   CustomChart, GraphicComponent, TreeChart, LegacyGridContainLabel
 ]);
+// the shared chart skin; charts opt in with theme="qbit-chart"
+echarts.registerTheme(CHART_THEME, qbitChartTheme);
 export { echarts, EChartsCoreOption as EChartsOption, TreemapSeriesOption, LineSeriesOption, PieSeriesOption };

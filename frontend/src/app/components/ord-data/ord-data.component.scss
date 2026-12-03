@@ -20,16 +20,29 @@ a.disabled {
 }
 
 .badge-ord {
-	background-color: var(--grey);
+	color: var(--muted);
+	background-color: transparent;
+	border-color: var(--line);
 	position: relative;
 	top: -2px;
-	font-size: 81%;
 	&.primary {
-		background-color: var(--primary);
+		color: var(--accent-ink);
+		background-color: var(--accent-soft);
+		border-color: color-mix(in srgb, var(--accent) 40%, transparent);
 	}
+}
+
+.amount {
+	font-family: var(--font-mono);
+	font-variant-numeric: tabular-nums;
 }
 
 pre {
 	margin-top: 5px;
 	max-height: 200px;
+	padding: 0.5em 0.75em;
+	color: var(--ink-2);
+	background-color: var(--well);
+	border: 1px solid var(--line);
+	font-family: var(--font-mono);
 }

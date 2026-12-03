@@ -4,7 +4,7 @@ import { Observable, merge, of } from 'rxjs';
 import { tap } from 'rxjs/operators';
 import { LanguageService } from '@app/services/language.service';
 import { NavigationService } from '@app/services/navigation.service';
-import { QbitDesignService, QbitHeaderNav, QBIT_NAV_ICON_PATHS, QBIT_ORIGIN } from '@app/services/qbit-design.service';
+import { QbitDesignService, QbitHeaderNav, QBIT_ORIGIN, QBIT_USE_LABEL } from '@app/services/qbit-design.service';
 
 @Component({
   selector: 'app-master-page',
@@ -21,13 +21,10 @@ export class MasterPageComponent implements OnInit, OnDestroy {
   connectionState$: Observable<number>;
   qbitNav$: Observable<QbitHeaderNav>;
   qbitOrigin = QBIT_ORIGIN;
+  qbitUseLabel = QBIT_USE_LABEL;
   menuOpen = false;
-  /**
-   * Index in `items` of the open qbit.org dropdown, if any. Keyed by index,
-   * not label: contract labels may repeat or hold spaces and quotes.
-   */
+  /** Index in `items` of the open qbit.org dropdown, if any. */
   openNavGroup: number | null = null;
-  readonly navIconPaths = QBIT_NAV_ICON_PATHS;
   urlLanguage: string;
   networkPaths: { [network: string]: string };
   networkPaths$: Observable<Record<string, string>>;
@@ -47,8 +44,8 @@ export class MasterPageComponent implements OnInit, OnDestroy {
     this.env = this.stateService.env;
     this.connectionState$ = this.stateService.connectionState$;
     this.network$ = merge(of(''), this.stateService.networkChanged$);
-    // a new contract re-renders the header, and the open dropdown's index
-    // would then name whatever item sits there now
+    // a contract with other social links re-renders the header: close any
+    // open dropdown with it
     this.qbitNav$ = this.qbitDesignService.headerNav$.pipe(
       tap(() => { this.openNavGroup = null; }),
     );
@@ -175,9 +172,9 @@ export class MasterPageComponent implements OnInit, OnDestroy {
     }
   }
 
-  // tier-1 (and the panel anchored to it) scrolls away while the backdrop is
-  // fixed — scrolling with the menu open would strand a dimmed screen with no
-  // menu, so treat background scroll as dismissal. The listener exists ONLY
+  // the header row pins, so the panel anchored to it stays in view, but the
+  // page would still move unseen behind the fixed backdrop: treat background
+  // scroll as dismissal. The listener exists ONLY
   // while the menu is open, is passive, and runs outside the zone: idle
   // scrolling (the common case on this scroll-heavy app) triggers no change
   // detection at all

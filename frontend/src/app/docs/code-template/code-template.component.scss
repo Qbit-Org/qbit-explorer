@@ -3,8 +3,8 @@
 }
 
 code {
-  background-color: var(--bg);
-  font-family: Consolas,Monaco,Lucida Console,Liberation Mono,DejaVu Sans Mono,Bitstream Vera Sans Mono,Courier New;
+  background-color: var(--well, #0a0d0b);
+  font-family: var(--qbit-font-mono);
 }
 
 tr {
@@ -22,10 +22,23 @@ li.nav-item {
   }
 }
 
-.nav-tabs .nav-link.active {
-  border-bottom: 1px solid #fff;
-  @media (min-width: 676px){
-    border-bottom: 1px solid var(--active-bg);
+// the global tabs (mono muted labels over one hairline, the current one ink
+// over a 2px accent underline), uppercase like the page's tabs
+.nav-tabs {
+  gap: 2.4px;
+
+  .nav-link {
+    display: inline-flex;
+    align-items: center;
+    height: 40px;
+    padding: 0 11.2px;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    cursor: pointer;
+
+    &:focus-visible {
+      outline-offset: -2px;
+    }
   }
 }
 
@@ -42,9 +55,6 @@ li.nav-item {
   .tab-content {
     padding: 0px;
   }
-  .nav-tabs .nav-link.active {
-    border-bottom: 1px solid var(--active-bg);
-  }
   .subtitle {
     display: flex;
     justify-content: space-between;
@@ -54,18 +64,28 @@ li.nav-item {
   margin-top: 20px;
 }
 .title {
-  font-weight: bold;
-  color: #ffffff;
+  font-family: var(--qbit-font-display);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--qbit-ink);
   font-size: 1.25rem;
 }
+// the brand's eyebrow label
 .subtitle {
-  font-weight: bold;
+  margin-bottom: 6px;
+  font-family: var(--qbit-font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.6;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--qbit-muted);
 }
 .divider {
   width: 100%;
   margin: 30px auto;
   height: 1px;
-  background: #333;
+  background: var(--qbit-line);
 }
 .websocket {
   padding: 15px;
@@ -83,12 +103,17 @@ li.nav-item {
   }
 }
 
+// qbit.org's code block: the deepest well under a hairline, mono
 pre {
   display: block;
-  font-size: 87.5%;
-  color: #f18920;
-  background-color: var(--bg);
-  padding: 30px;
+  font-family: var(--qbit-font-mono);
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--ink-2, #cdd6d0);
+  background-color: var(--well, #0a0d0b);
+  border: 1px solid var(--qbit-line);
+  border-radius: 0;
+  padding: 20px 22px;
   code{
     background-color: transparent;
     white-space: break-spaces;
