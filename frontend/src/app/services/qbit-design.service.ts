@@ -129,7 +129,7 @@ export interface QbitHeaderSection {
 
 export type QbitHeaderItem =
   | { kind: 'link'; link: QbitHeaderLink }
-  | { kind: 'group'; label: string; sections: QbitHeaderSection[]; links: QbitHeaderLink[]; active: boolean };
+  | { kind: 'group'; label: string; sections: QbitHeaderSection[]; links: QbitHeaderLink[] };
 
 export interface QbitFooterGroup {
   label: string;
@@ -224,13 +224,9 @@ export class QbitDesignService {
     return {
       items: [
         ...rowLinks.map((link) => ({ kind: 'link' as const, link })),
-        ...groups.map((group) => ({
-          kind: 'group' as const,
-          ...group,
-          // the group holding this site's own entry is the active one, unless
-          // the row shows that entry itself: then the link alone is marked
-          active: group.links.some((link) => link.isExplorerRoot) && !rowLinks.some((link) => link.isExplorerRoot),
-        })),
+        // a dropdown is not marked for holding this site's own entry: the
+        // entry is, inside its panel
+        ...groups.map((group) => ({ kind: 'group' as const, ...group })),
       ],
       mobileLinks: rowLinks.filter((link) => !inGroup(link)),
       footerGroups: columns.map((column) => ({ label: column.label, links: column.links.map(toHeaderLink) })),

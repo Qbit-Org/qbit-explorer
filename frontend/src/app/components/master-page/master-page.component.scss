@@ -20,13 +20,18 @@ $shadow-menu: 0 18px 44px #00000080;
 $ease: cubic-bezier(0.2, 0, 0, 1);
 
 // The height of the chrome pinned at the top of the window, for pages that
-// size themselves to the viewport or offset anchored content under it (about,
-// docs): the header row and its hairline, plus the section bar and its
-// hairline from the breakpoint up. Without qbit.org's header only the
-// section bar pins, and below the breakpoint it does not pin at all.
+// offset anchored content under it (docs, transactions): the header row and
+// its hairline, plus the section bar and its hairline from the breakpoint
+// up. Without qbit.org's header only the section bar pins, and below the
+// breakpoint it does not pin at all.
+// --qbit-chrome-above is the height of all the chrome above the page, pinned
+// or not, for pages that fill the rest of the window (about, the side rail):
+// the same, but for the one case where chrome scrolls with the page, the
+// section bar's two rows below the breakpoint without qbit.org's header.
 :host {
   --qbit-subnav-height: #{$subnav-height};
   --qbit-chrome-pinned: calc(var(--qbit-header-height, #{$header-height}) + 1px + #{$subnav-height} + 1px);
+  --qbit-chrome-above: var(--qbit-chrome-pinned);
 
   @media (max-width: $mobile-breakpoint) {
     --qbit-chrome-pinned: calc(var(--qbit-header-height, #{$header-height}) + 1px);
@@ -38,6 +43,7 @@ $ease: cubic-bezier(0.2, 0, 0, 1);
 
   @media (max-width: $mobile-breakpoint) {
     --qbit-chrome-pinned: 0px;
+    --qbit-chrome-above: calc(2 * #{$subnav-height});
   }
 }
 
@@ -123,8 +129,8 @@ $ease: cubic-bezier(0.2, 0, 0, 1);
 }
 
 // qbit.org's menu items: 36px mono uppercase, ink; hover and open turn
-// green, the current page's link (and the group holding it) is green and
-// underlined, never colour alone
+// green, the current page's link is green and underlined, never colour
+// alone. A dropdown's button is not marked for the entry its panel holds
 .qbit-link {
   display: inline-flex;
   align-items: center;
@@ -851,24 +857,14 @@ main {
 }
 
 // empty sidenav to push the footer down the screen. Height subtracts the
-// chrome above it, all of which is pinned, so short pages never get forced
-// scroll slack; top pins below it
+// chrome above it, so short pages never get forced scroll slack; top pins
+// below what is pinned
 .empty-sidenav {
   z-index: 1;
   background-color: transparent;
   width: 0px;
-  height: calc(100vh - var(--qbit-chrome-pinned));
+  height: calc(100vh - var(--qbit-chrome-above));
   position: sticky;
   top: var(--qbit-chrome-pinned);
   padding-bottom: 20px;
-}
-
-// without qbit.org's header only the section bar is in flow above it: one
-// row on desktop, the links row over the search row below the breakpoint
-:host-context(.no-qbit-chrome) .empty-sidenav {
-  height: calc(100vh - #{$subnav-height} - 1px);
-
-  @media (max-width: $mobile-breakpoint) {
-    height: calc(100vh - 2 * #{$subnav-height});
-  }
 }

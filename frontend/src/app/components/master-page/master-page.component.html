@@ -22,7 +22,7 @@
             <div *ngIf="item.kind === 'group'" class="qbit-group"
                  (pointerenter)="onNavGroupPointerEnter($event, i)" (pointerleave)="onNavGroupPointerLeave($event, i)"
                  (focusout)="onNavGroupFocusOut($event, i)">
-              <button type="button" class="qbit-link qbit-group-trigger" [class.active]="item.active"
+              <button type="button" class="qbit-link qbit-group-trigger"
                       [attr.aria-expanded]="openNavGroup === i" [attr.aria-controls]="'qbit-nav-' + i"
                       (click)="toggleNavGroup(i)">
                 {{ item.label }}

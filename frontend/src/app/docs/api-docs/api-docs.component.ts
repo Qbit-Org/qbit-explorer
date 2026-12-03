@@ -33,10 +33,12 @@ export class ApiDocsComponent implements OnInit, AfterViewInit {
   baseNetworkUrl = '';
   @Input() whichTab: string;
   desktopDocsNavPosition = 'relative';
-  // the scroll offset past which the desktop nav is pinned, and the window
-  // width it was measured at (updateDocsNavPosition)
-  private docsNavPinsAt: number | null = null;
-  private docsNavPinsForWidth: number | null = null;
+  // for updateDocsNavPosition: the desktop nav's offset from its parent's top
+  // while it sits in the page, and where it pins, with the window width that
+  // was measured at
+  private docsNavOffset: number | null = null;
+  private docsNavPinnedTop = 0;
+  private docsNavPinnedForWidth: number | null = null;
   faq: any[];
   restDocs: any[];
   wsDocs: any;
@@ -146,19 +148,36 @@ export class ApiDocsComponent implements OnInit, AfterViewInit {
   // The desktop nav scrolls with the page until it reaches its pinned place
   // under the chrome (#doc-nav-desktop.fixed in the stylesheet: 1.5rem below
   // the pinned chrome, less the nav's own 15px negative margin), and stays
-  // there from then on. Where that happens is measured while the nav sits in
-  // its own place, once for each window width, since this runs on every
-  // change detection.
+  // there from then on. Its own place is read from its parent, which stays
+  // in the page's flow while the nav is pinned, so a change in what is above
+  // it (the testnet notice going, a tab's content arriving) moves the point
+  // with it. This runs on every change detection, so the chrome's height is
+  // measured once for each window width.
   private updateDocsNavPosition(): void {
-    if (this.desktopDocsNavPosition === 'relative' && this.docsNavPinsForWidth !== window.innerWidth) {
-      const nav = document.getElementById('doc-nav-desktop');
-      if (nav?.offsetParent) {
-        const navTop = nav.getBoundingClientRect().top + window.pageYOffset;
-        this.docsNavPinsAt = navTop - (this.pinnedChrome() + 24 - 15);
-        this.docsNavPinsForWidth = window.innerWidth;
-      }
+    if (!this.stateService.isBrowser) {
+      return;
     }
-    this.desktopDocsNavPosition = (this.docsNavPinsAt !== null && window.pageYOffset > this.docsNavPinsAt) ? 'fixed' : 'relative';
+    const nav = document.getElementById('doc-nav-desktop');
+    const parent = nav?.parentElement;
+    if (!nav || !parent) {
+      return;
+    }
+    const parentTop = parent.getBoundingClientRect().top;
+    if (this.desktopDocsNavPosition === 'relative') {
+      // hidden below the mobile width: there is no place to read
+      if (!nav.offsetParent) {
+        return;
+      }
+      this.docsNavOffset = nav.getBoundingClientRect().top - parentTop;
+    }
+    if (this.docsNavOffset === null) {
+      return;
+    }
+    if (this.docsNavPinnedForWidth !== window.innerWidth) {
+      this.docsNavPinnedTop = this.pinnedChrome() + 24 - 15;
+      this.docsNavPinnedForWidth = window.innerWidth;
+    }
+    this.desktopDocsNavPosition = (parentTop + this.docsNavOffset < this.docsNavPinnedTop) ? 'fixed' : 'relative';
   }
 
   // the height of the chrome pinned at the top of the window: qbit.org's

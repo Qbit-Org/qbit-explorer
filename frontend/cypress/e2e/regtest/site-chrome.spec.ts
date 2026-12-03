@@ -14,9 +14,10 @@ describe('qbit.org header and footer', () => {
     cy.get('.qbit-links > .qbit-link, .qbit-links > .qbit-group > .qbit-group-trigger').then(($items) => {
       expect($items.toArray().map((item) => item.textContent?.trim())).to.deep.equal(['Mine', 'Wallet', 'Architecture', 'Ecosystem', 'Docs', 'Network']);
     });
-    // this site's own entry is in the Network dropdown, which is marked for it
-    cy.contains('.qbit-group-trigger', 'Network').should('have.class', 'active');
-    cy.contains('.qbit-group-trigger', 'Docs').should('not.have.class', 'active');
+    // this site's own entry is marked inside the Network dropdown; the
+    // dropdown's button is not
+    cy.get('.qbit-group-trigger.active').should('not.exist');
+    cy.get('.qbit-group-link.active .qbit-group-title').should('have.text', 'Explorer');
     cy.get('.qbit-footer-tag').should('have.text', 'Quantum-safe money, secured by Bitcoin miners.');
     cy.get('.qbit-site-footer-group h2').then(($labels) => {
       expect($labels.toArray().map((label) => label.textContent)).to.deep.equal(['Docs', 'Network', 'Use Qbit', 'Community']);
