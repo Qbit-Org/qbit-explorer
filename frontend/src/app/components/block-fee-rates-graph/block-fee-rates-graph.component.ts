@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, Inject, Input, LOCALE_ID, NgZone, OnInit } from '@angular/core';
-import { echarts, EChartsOption } from '@app/graphs/echarts';
+import { EChartsOption } from '@app/graphs/echarts';
 import { Observable, combineLatest, of } from 'rxjs';
 import { filter, map, share, startWith, switchMap, tap } from 'rxjs/operators';
 import { ApiService } from '@app/services/api.service';
@@ -15,6 +15,7 @@ import { StateService } from '@app/services/state.service';
 import { ActivatedRoute, Router } from '@angular/router';
 import { weightToFractionalVsize } from '@app/shared/weight-units';
 import { expectedBlocksForTimespan as getExpectedBlocksForTimespan } from '@app/shared/block-target.utils';
+import { chartVars, seriesColors } from '@app/shared/chart-theme';
 
 @Component({
   selector: 'app-block-fee-rates-graph',
@@ -155,15 +156,13 @@ export class BlockFeeRatesGraphComponent implements OnInit {
                     type: 'bar',
                     barWidth: '100%',
                     large: true,
+                    // the widget's bars take a var() colour, which ECharts
+                    // cannot lighten on hover: keep the fill as it is
+                    emphasis: this.widget ? { itemStyle: { color: chartVars.ref } } : undefined,
                   });
 
                   legends.push({
                     name: percentile,
-                    inactiveColor: 'rgb(110, 112, 121)',
-                    textStyle: {
-                      color: 'white',
-                    },
-                    icon: 'roundRect',
                     enabled: false,
                     selected: false,
                   });
@@ -219,13 +218,9 @@ export class BlockFeeRatesGraphComponent implements OnInit {
 
   prepareChartOptions(data, weightMode) {
     this.chartOptions = {
-      color: this.widget ? ['#6b6b6b', new echarts.graphic.LinearGradient(0, 0, 0, 0.65, [
-        { offset: 0, color: '#F4511E' },
-        { offset: 0.25, color: '#FB8C00' },
-        { offset: 0.5, color: '#FFB300' },
-        { offset: 0.75, color: '#FDD835' },
-        { offset: 1, color: '#7CB342' }
-      ])] : ['#D81B60', '#8E24AA', '#1E88E5', '#7CB342', '#FDD835', '#6D4C41', '#546E7A'],
+      // percentile bands, low to high: greens, slate median, then amber to red
+      color: this.widget ? [chartVars.ref, seriesColors.greenLine]
+        : ['#0f813b', seriesColors.green, '#3ddc7a', seriesColors.slate, '#f2c46d', seriesColors.orange, '#d1513f'],
       animation: false,
       grid: {
         right: this.right,
@@ -239,19 +234,14 @@ export class BlockFeeRatesGraphComponent implements OnInit {
         axisPointer: {
           type: 'line'
         },
-        backgroundColor: 'rgba(17, 19, 31, 1)',
-        borderRadius: 4,
-        shadowColor: 'rgba(0, 0, 0, 0.5)',
         textStyle: {
-          color: 'var(--tooltip-grey)',
           align: 'left',
         },
-        borderColor: '#000',
         formatter: function(data) {
           if (data.length <= 0) {
             return '';
           }
-          let tooltip = `<b style="color: white; margin-left: 2px">${formatterXAxis(this.locale, this.timespan, parseInt(data[0].axisValue, 10))}</b><br>`;
+          let tooltip = `<b style="color: var(--ink); margin-left: 2px">${formatterXAxis(this.locale, this.timespan, parseInt(data[0].axisValue, 10))}</b><br>`;
 
           for (const rate of data.reverse()) {
             if (weightMode) {
@@ -307,7 +297,6 @@ export class BlockFeeRatesGraphComponent implements OnInit {
       yAxis: data.series.length === 0 ? undefined : {
         position: 'left',
         axisLabel: {
-          color: 'rgb(110, 112, 121)',
           formatter: (val) => {
             if (weightMode) {
               val = weightToFractionalVsize(val);
@@ -316,13 +305,6 @@ export class BlockFeeRatesGraphComponent implements OnInit {
             const newVal = Math.round(val / selectedPowerOfTen.divider);
             return `${newVal}${selectedPowerOfTen.unit} bits/${weightMode ? 'WU': 'vB'}`;
           },
-        },
-        splitLine: {
-          lineStyle: {
-            type: 'dotted',
-            color: 'var(--transparent-fg)',
-            opacity: 0.25,
-          }
         },
         type: 'value',
         max: (val) => this.timespan === 'all' ? Math.min(val.max, 5000) : undefined,
@@ -343,15 +325,6 @@ export class BlockFeeRatesGraphComponent implements OnInit {
         realtime: true,
         left: 20,
         right: 15,
-        selectedDataBackground: {
-          lineStyle: {
-            color: '#fff',
-            opacity: 0.45,
-          },
-          areaStyle: {
-            opacity: 0,
-          }
-        },
       }],
     };
   }
@@ -387,7 +360,7 @@ export class BlockFeeRatesGraphComponent implements OnInit {
     const now = new Date();
     // @ts-ignore
     this.chartOptions.grid.bottom = 40;
-    this.chartOptions.backgroundColor = 'var(--active-bg)';
+    this.chartOptions.backgroundColor = 'var(--paper)';
     this.chartInstance.setOption(this.chartOptions);
     download(this.chartInstance.getDataURL({
       pixelRatio: 2,

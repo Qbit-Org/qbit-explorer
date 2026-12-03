@@ -8,24 +8,26 @@ import { StateService } from '@app/services/state.service';
 
 export const QBIT_ORIGIN = 'https://qbit.org';
 
-// The published contract's entry for this site, rendered as the explorer's
-// own root link and marked active. Matching is by hostname so the contract
-// stays free to relabel or restyle the entry.
+// qbit.org's entry for this site is rendered as the explorer's own root link
+// and marked active. Matching is by hostname, whatever the entry's label.
 const EXPLORER_CANONICAL_HOST = 'mempool.qbit.org';
 
-// The published contract is re-fetched on this cadence so header content
-// converges on qbit.org deploys without waiting for an explorer deploy.
+// The published contract is re-fetched on this cadence so the social links
+// converge on qbit.org deploys without waiting for an explorer deploy.
 const REFRESH_INTERVAL_MS = 10 * 60 * 1000;
 
+// The published contract's nav.json. Its `links` and `items` describe the
+// header qbit.org had before its redesign: they are neither rendered nor
+// checked (see QBIT_CHROME_LINKS below), and are typed here as published.
 export interface QbitNavLink {
   label: string;
   href: string;
   external: boolean;
-  /** One of qbit.org's dropdown glyphs (see QBIT_NAV_ICON_PATHS); optional. */
+  /** The name of a dropdown glyph; optional. */
   icon?: string;
 }
 
-/** A labelled dropdown in qbit.org's header (contract `items`). */
+/** A labelled dropdown (contract `items`). */
 export interface QbitNavGroup {
   label: string;
   links: QbitNavLink[];
@@ -41,25 +43,93 @@ export interface QbitNavSocial {
 
 export interface QbitNav {
   version: number;
-  banner: { text: string; href: string };
-  links: QbitNavLink[];
   /**
-   * Additive (still version 1): the header's structure, plain links plus
-   * groups. Absent from older contracts, which render `links` flat.
+   * qbit.org's announcement bar, which it no longer shows. The contract still
+   * carries the last one; nothing here reads it, and it may go.
    */
+  banner?: { text: string; href: string };
+  links: QbitNavLink[];
+  /** Additive (still version 1): plain links plus groups. Absent from older contracts. */
   items?: QbitNavItem[];
   social: QbitNavSocial;
 }
 
-export interface QbitHeaderLink extends QbitNavLink {
+/**
+ * A link in qbit.org's header or footer. `href` is one of qbit.org's own
+ * routes (root-relative) or an absolute URL.
+ */
+interface QbitChromeLink {
+  label: string;
+  href: string;
+  /** Opens in a new tab, as qbit.org's links to its docs site and the socials do. */
+  newTab?: boolean;
+  /** The second line under the label in a dropdown panel. */
+  description?: string;
+}
+
+// qbit.org's header and footer navigation, copied from its own
+// (app/components/site/nav.ts there) and kept in step with it by hand. The
+// published contract's `links` and `items` still list the header qbit.org
+// had before its redesign, so the chrome doesn't render them; it does render
+// the contract's social links.
+const architecture: QbitChromeLink = { label: 'Architecture', href: '/architecture', description: 'How the pieces fit together.' };
+const whitepaper: QbitChromeLink = { label: 'White paper', href: '/whitepaper', description: 'The full technical design.' };
+const consensus: QbitChromeLink = { label: 'Consensus', href: '/consensus', description: 'The exact rules every node enforces.' };
+const p2mr: QbitChromeLink = { label: 'P2MR spec', href: '/p2mr', description: 'How keys stay hidden until spent.' };
+const rpcDocs: QbitChromeLink = { label: 'RPC docs', href: 'https://docs.qbit.org', newTab: true, description: 'For developers running Qbit Core.' };
+// On qbit.org this opens the Qbit Core installer in place, which only its
+// own pages can do; from here it goes to the home page's section that offers it
+const runNode: QbitChromeLink = { label: 'Run a node', href: '/#get-started', description: 'Install Qbit Core and check every block.' };
+const changelog: QbitChromeLink = { label: 'Changelog', href: '/changelog', description: 'Every Qbit release, newest first.' };
+const metrics: QbitChromeLink = { label: 'Metrics', href: '/metrics', description: 'Live hashrate, supply and blocks.' };
+// this site: rendered as the explorer's own root link (isExplorerHost)
+const explorer: QbitChromeLink = { label: 'Explorer', href: 'https://mempool.qbit.org', description: 'Every block and transaction.' };
+const pool: QbitChromeLink = { label: 'Qbit Pool', href: '/pool', description: 'Mine with any SHA-256 machine.' };
+const wallet: QbitChromeLink = { label: 'Wallet', href: '/wallet' };
+const mine: QbitChromeLink = { label: 'Mine', href: '/mine' };
+const ecosystem: QbitChromeLink = { label: 'Ecosystem', href: '/ecosystem' };
+const press: QbitChromeLink = { label: 'Press', href: '/press' };
+
+/** The header's links, ahead of its dropdowns. */
+const QBIT_CHROME_LINKS: QbitChromeLink[] = [mine, wallet, architecture, ecosystem];
+
+/** The header's dropdowns: labelled sections of links. */
+const QBIT_CHROME_MENUS: { label: string; sections: { label: string; links: QbitChromeLink[] }[] }[] = [
+  {
+    label: 'Docs',
+    sections: [
+      { label: 'Read the design', links: [architecture, whitepaper, consensus, p2mr, rpcDocs] },
+      { label: 'Run Qbit Core', links: [runNode, changelog] },
+    ],
+  },
+  {
+    label: 'Network',
+    sections: [{ label: 'Watch it run', links: [metrics, explorer, pool] }],
+  },
+];
+
+/**
+ * qbit.org's label for the header's own links, in the mobile menu (bar any a
+ * dropdown holds too) and as a footer column.
+ */
+export const QBIT_USE_LABEL = 'Use Qbit';
+
+export interface QbitHeaderLink {
+  label: string;
+  description?: string;
   absoluteHref: string;
   isExplorerRoot: boolean;
   newTab?: boolean;
 }
 
+export interface QbitHeaderSection {
+  label: string;
+  links: QbitHeaderLink[];
+}
+
 export type QbitHeaderItem =
   | { kind: 'link'; link: QbitHeaderLink }
-  | { kind: 'group'; label: string; links: QbitHeaderLink[]; active: boolean };
+  | { kind: 'group'; label: string; sections: QbitHeaderSection[]; links: QbitHeaderLink[] };
 
 export interface QbitFooterGroup {
   label: string;
@@ -67,40 +137,24 @@ export interface QbitFooterGroup {
 }
 
 export interface QbitHeaderNav {
-  banner: { text: string; href: string };
-  links: QbitHeaderLink[];
-  /** What the header renders: the contract's `items`, else `links` as plain items. */
+  /** The header row: qbit.org's links, then its dropdowns. */
   items: QbitHeaderItem[];
+  /**
+   * The mobile menu's first group, under QBIT_USE_LABEL: the row's links,
+   * bar any a dropdown holds as well, which the menu lists once, in that
+   * dropdown's group.
+   */
+  mobileLinks: QbitHeaderLink[];
   footerGroups: QbitFooterGroup[];
   social: QbitNavSocial;
 }
 
 /**
- * qbit.org's dropdown glyphs (24px outline paths, drawn with currentColor),
- * keyed by the contract's `icon` names. An unknown name renders no icon.
- */
-export const QBIT_NAV_ICON_PATHS: Record<string, string[]> = {
-  layers: ['m12 2 10 5-10 5L2 7z', 'm2 17 10 5 10-5', 'm2 12 10 5 10-5'],
-  file: [
-    'M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z',
-    'M14 2v6h6',
-    'M16 13H8',
-    'M16 17H8',
-  ],
-  shield: ['M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z', 'm9 12 2 2 4-4'],
-  key: [
-    'M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z',
-    'M16.5 7.5h.01',
-  ],
-  chart: ['M3 3v18h18', 'M18 17V9', 'M13 17V5', 'M8 17v-3'],
-  blocks: ['M3 3h7v7H3z', 'M14 3h7v7h-7z', 'M14 14h7v7h-7z', 'M3 14h7v7H3z'],
-};
-
-/**
- * Serves the vendored qbit.org design contract (src/resources/qbit-design/)
- * to the header and footer. The vendored copy renders synchronously; the
- * published contract is fetched from the same-origin /qbit-design/ proxy at
- * runtime and patched in if its content changed.
+ * Serves qbit.org's header and footer content: its design tokens and social
+ * links from the vendored design contract (src/resources/qbit-design/), and
+ * its navigation from the copy above. The vendored contract renders
+ * synchronously; the published one is fetched from the same-origin
+ * /qbit-design/ proxy at runtime and patched in if its content changed.
  */
 @Injectable({
   providedIn: 'root'
@@ -145,68 +199,46 @@ export class QbitDesignService {
   }
 
   private toHeaderNav(nav: QbitNav): QbitHeaderNav {
-    const toHeaderLink = (link: QbitNavLink): QbitHeaderLink => ({
-      ...link,
+    const toHeaderLink = (link: QbitChromeLink): QbitHeaderLink => ({
+      label: link.label,
+      description: link.description,
+      newTab: link.newTab,
       absoluteHref: this.resolveHref(link.href),
       isExplorerRoot: this.isExplorerHost(link.href),
     });
-    const links = nav.links.map(toHeaderLink);
-    const items: QbitHeaderItem[] = nav.items
-      ? nav.items.map((item) => {
-        if ('links' in item) {
-          const groupLinks = item.links.map(toHeaderLink);
-          return {
-            kind: 'group' as const,
-            label: item.label,
-            links: groupLinks,
-            // the group holding this site's own entry is the active one
-            active: groupLinks.some((link) => link.isExplorerRoot),
-          };
-        }
-        return { kind: 'link' as const, link: toHeaderLink(item) };
-      })
-      : links.map((link) => ({ kind: 'link' as const, link }));
+    const rowLinks = QBIT_CHROME_LINKS.map(toHeaderLink);
+    const groups = QBIT_CHROME_MENUS.map((menu) => {
+      const sections = menu.sections.map((section) => ({ label: section.label, links: section.links.map(toHeaderLink) }));
+      return { label: menu.label, sections, links: sections.flatMap((section) => section.links) };
+    });
+    const inGroup = (link: QbitHeaderLink): boolean =>
+      groups.some((group) => group.links.some((groupLink) => groupLink.absoluteHref === link.absoluteHref));
+    const social = (label: string, href: string): QbitChromeLink => ({ label, href, newTab: true });
+    // qbit.org's footer columns (CHROME_COLUMNS in its nav.ts)
+    const columns: { label: string; links: QbitChromeLink[] }[] = [
+      { label: 'Docs', links: [architecture, whitepaper, consensus, p2mr, rpcDocs, changelog] },
+      { label: 'Network', links: [metrics, explorer, pool] },
+      { label: QBIT_USE_LABEL, links: [wallet, mine, runNode, ecosystem] },
+      { label: 'Community', links: [social('X', nav.social.x), social('Discord', nav.social.discord), social('GitHub', nav.social.github), press] },
+    ];
     return {
-      banner: { text: nav.banner.text, href: this.resolveHref(nav.banner.href) },
-      links,
-      items,
-      footerGroups: this.toFooterGroups(items, toHeaderLink),
+      items: [
+        ...rowLinks.map((link) => ({ kind: 'link' as const, link })),
+        // a dropdown is not marked for holding this site's own entry: the
+        // entry is, inside its panel
+        ...groups.map((group) => ({ kind: 'group' as const, ...group })),
+      ],
+      mobileLinks: rowLinks.filter((link) => !inGroup(link)),
+      footerGroups: columns.map((column) => ({ label: column.label, links: column.links.map(toHeaderLink) })),
       social: nav.social,
     };
   }
 
-  // qbit.org's footer columns, built the way its SiteFooter does: the header's
-  // single links, bar Home, gather under Explore, its dropdowns keep their own
-  // labels, and the footer-only pages join the column they belong to. The
-  // contract doesn't carry those pages, so they are kept in sync by hand.
-  private toFooterGroups(items: QbitHeaderItem[], toHeaderLink: (link: QbitNavLink) => QbitHeaderLink): QbitFooterGroup[] {
-    const singleLinks: QbitHeaderLink[] = [];
-    const groups: QbitFooterGroup[] = [];
-    for (const item of items) {
-      if (item.kind === 'group') {
-        groups.push({ label: item.label, links: [...item.links] });
-      } else if (item.link.absoluteHref !== this.resolveHref('/')) {
-        singleLinks.push(item.link);
-      }
-    }
-    const resources = {
-      label: 'Resources',
-      links: [
-        toHeaderLink({ label: 'Changelog', href: '/changelog', external: false }),
-        toHeaderLink({ label: 'Press', href: '/press', external: false }),
-      ],
-    };
-    const rpcDocs = { ...toHeaderLink({ label: 'RPC Docs', href: 'https://docs.qbit.org', external: true }), newTab: true };
-    (groups.find((group) => group.label === 'Docs') ?? resources).links.push(rpcDocs);
-    return [{ label: 'Explore', links: singleLinks }, ...groups, resources];
-  }
-
-  // The contract entry pointing at this site's root (canonically
-  // mempool.qbit.org, or whatever host is serving the explorer right now,
-  // e.g. a self-hosted instance or a staging host) renders as the
-  // explorer's own active root link. Deep links on the explorer host stay
-  // ordinary anchors, so an editorial addition like /docs can never be
-  // rewritten to the root.
+  // The entry pointing at this site's root (canonically mempool.qbit.org, or
+  // whatever host is serving the explorer right now, e.g. a self-hosted
+  // instance or a staging host) renders as the explorer's own active root
+  // link. Deep links on the explorer host stay ordinary anchors, so an
+  // addition like /docs can never be rewritten to the root.
   private isExplorerHost(href: string): boolean {
     let url: URL;
     try {
@@ -223,15 +255,16 @@ export class QbitDesignService {
   }
 
   // expose the design tokens as CSS custom properties for the header/footer
-  // stylesheets, so vendored contract values are never duplicated in SCSS
+  // stylesheets, so vendored contract values are never duplicated in SCSS.
+  // qbit.org is dark-only, so the contract's dark palette (colorDark) is the
+  // one published under the --qbit-* names; there is no light/dark switch.
   private applyTokens(): void {
     const properties: [string, string][] = [
-      ...Object.entries(this.tokens.color).map(([name, value]): [string, string] =>
+      ...Object.entries(this.tokens.colorDark).map(([name, value]): [string, string] =>
         [`--qbit-${name.replace(/[A-Z]/g, (c) => '-' + c.toLowerCase())}`, value]),
       ['--qbit-font-sans', this.tokens.font.sans],
       ['--qbit-font-mono', this.tokens.font.mono],
       ['--qbit-font-display', this.tokens.font.display],
-      ['--qbit-banner-height', `${this.tokens.header.bannerHeightPx}px`],
       ['--qbit-header-height', `${this.tokens.header.heightPx}px`],
       ['--qbit-header-max-width', `${this.tokens.header.maxWidthPx}px`],
     ];
@@ -269,7 +302,9 @@ export class QbitDesignService {
       if (!this.isValidNav(published)) {
         return;
       }
-      if (JSON.stringify(published) !== JSON.stringify(this.nav$.value)) {
+      // only the social links are rendered: a contract that differs in
+      // anything else leaves the header and footer as they are
+      if (JSON.stringify(published.social) !== JSON.stringify(this.nav$.value.social)) {
         this.nav$.next(published);
       }
     } catch {
@@ -278,23 +313,12 @@ export class QbitDesignService {
     }
   }
 
+  // Only what is rendered is checked: the version and the social links. The
+  // contract's nav entries and its last announcement bar are not rendered, so
+  // their shape is the contract's own business and may change.
   private isValidNav(nav: any): nav is QbitNav {
     const isString = (value: any): boolean => typeof value === 'string' && value.length > 0;
-    // Schema-only: the published contract is authoritative for content, so a
-    // fetch is rejected (keeping the last-known-good copy) only when it is
-    // structurally unusable, never for editorial choices.
-    const isLink = (link: any): boolean => isString(link?.label) && isString(link?.href)
-      && typeof link?.external === 'boolean' && (link.icon === undefined || isString(link.icon));
-    // any item carrying `links` is a group, as toHeaderNav (and qbit.org)
-    // discriminate, so a link-shaped item with a non-array `links` fails here
-    const isItem = (item: any): boolean => item?.links !== undefined
-      ? Array.isArray(item.links) && isString(item.label) && item.links.length > 0 && item.links.every(isLink)
-      : isLink(item);
     return nav?.version === 1
-      && isString(nav.banner?.text) && isString(nav.banner?.href)
-      && Array.isArray(nav.links) && nav.links.length > 0
-      && nav.links.every(isLink)
-      && (nav.items === undefined || (Array.isArray(nav.items) && nav.items.length > 0 && nav.items.every(isItem)))
       && isString(nav.social?.github) && isString(nav.social?.x) && isString(nav.social?.discord);
   }
 }

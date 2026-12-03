@@ -17,8 +17,8 @@
 }
 
 code {
-  background-color: var(--bg);
-  font-family: Consolas,Monaco,Lucida Console,Liberation Mono,DejaVu Sans Mono,Bitstream Vera Sans Mono,Courier New;
+  background-color: var(--well, #0a0d0b);
+  font-family: var(--qbit-font-mono);
 }
 
 .math {
@@ -124,18 +124,28 @@ ul.no-bull.block-audit code{
   margin-top: 20px;
 }
 .title {
-  font-weight: bold;
-  color: #ffffff;
+  font-family: var(--qbit-font-display);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--qbit-ink);
   font-size: 1.25rem;
 }
+// the brand's eyebrow label
 .subtitle {
-  font-weight: bold;
+  margin-bottom: 6px;
+  font-family: var(--qbit-font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.6;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--qbit-muted);
 }
 .divider {
   width: 100%;
   margin: 30px auto;
   height: 1px;
-  background: #333;
+  background: var(--qbit-line);
 }
 
 .difficulty {
@@ -152,24 +162,26 @@ ul.no-bull.block-audit code{
   overflow: hidden;
 }
 
+// pinned under the explorer's pinned chrome (--qbit-chrome-pinned, set by
+// the master page)
 #doc-nav-desktop.fixed {
   float: unset;
   position: fixed;
-  top: 80px;
+  top: calc(var(--qbit-chrome-pinned, 0px) + 1.5rem);
   overflow-y: auto;
-  height: calc(100vh - 75px);
-  scrollbar-color: var(--secondary) var(--active-bg);
+  height: calc(100vh - var(--qbit-chrome-pinned, 0px) - 1.5rem);
+  scrollbar-color: var(--qbit-line) transparent;
   scrollbar-width: thin;
 }
 ::-webkit-scrollbar {
   width: 3px;
 }
 ::-webkit-scrollbar-track {
-  background: var(--active-bg);
+  background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background-color: var(--secondary);
-  border-radius: 5px;
+  background-color: var(--qbit-line);
+  border-radius: 0;
   border: none;
 }
 
@@ -184,6 +196,12 @@ ul.no-bull.block-audit code{
 
 h3 {
   margin: 2rem 0 0 0;
+  font-family: var(--qbit-font-display);
+  font-size: 25.6px;
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--qbit-ink);
 }
 
 .endpoint-container:before {
@@ -194,34 +212,55 @@ h3 {
   visibility: hidden;
 }
 
+// each endpoint's head as the brand's card: panel, hairline, square, a
+// display-face title and its category as a mono tag
 .endpoint-container .section-header {
   display: block;
-  background-color: var(--secondary);
-  color: var(--info);
-  padding: 1rem 1.3rem 1rem 1.3rem;
-  font-weight: bold;
-  border-radius: 0.25rem;
+  background-color: var(--panel, #141a16);
+  border: 1px solid var(--qbit-line);
+  color: var(--qbit-ink);
+  padding: 16px 22px;
+  font-family: var(--qbit-font-display);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+  border-radius: 0;
   margin: 20px 0 20px 0;
-  font-size: 24px;
+  font-size: 21px;
   position: relative;
   cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease;
 }
 .endpoint-container .section-header:hover {
   text-decoration: none;
+  color: var(--accent-ink, var(--qbit-link));
+  border-color: var(--qbit-accent);
 }
 
 .endpoint-container .section-header span {
-  color: var(--fg);
-  background-color: var(--tertiary);
-  font-size: 12px;
+  color: var(--qbit-muted);
+  background-color: transparent;
+  border: 1px solid var(--qbit-line);
+  font-size: 11px;
   text-transform: uppercase;
-  font-weight: 400;
-  padding: 8px 10px;
-  letter-spacing: 1px;
-  border-radius: 0.25rem;
-  font-family: monospace;
+  font-weight: 600;
+  padding: 3.2px 8px;
+  letter-spacing: 0.08em;
+  line-height: 1.6;
+  border-radius: 0;
+  font-family: var(--qbit-font-mono);
   float: right;
+  margin-top: 2px;
   white-space: nowrap;
+}
+
+// the endpoint line and other in-card links in the mono face
+.endpoint a,
+.endpoint p,
+.endpoint > div:not(.subtitle) {
+  font-family: var(--qbit-font-mono);
+  font-size: 14px;
+  overflow-wrap: anywhere;
 }
 
 .endpoint-container .section-header table {
@@ -303,8 +342,9 @@ h3 {
 }
 
 #disclaimer {
-  background-color: var(--bg);
-  padding: 24px;
+  background-color: var(--panel, #141a16);
+  border: 1px solid var(--qbit-line);
+  padding: 22px;
   margin: 24px 0;
 }
 
@@ -437,8 +477,10 @@ dl {
 }
 
 dt {
-  font-weight: bold;
-  color: var(--title-fg);
+  font-family: var(--qbit-font-mono);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--accent-ink, var(--qbit-link));
   padding: 5px 0;
 }
 
@@ -447,16 +489,18 @@ dd {
 
   & > dl {
     padding-left: 1em;
-    border-left: 2px solid var(--title-fg);
+    border-left: 1px solid var(--qbit-line);
     margin-left: 1em;
     margin-top: 5px;
   }
 
   & > dl > dt {
     display: inline;
-    font-weight: normal;
-    color: #e83e8c;
-    font-family: Consolas, Monaco, Lucida Console, Liberation Mono, DejaVu Sans Mono, Bitstream Vera Sans Mono, Courier New;
+    font-weight: 500;
+    color: var(--qbit-muted);
+    font-family: var(--qbit-font-mono);
+    font-size: 12px;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
 
     &:before {
@@ -472,16 +516,21 @@ dd {
 }
 
 code {
-  background-color: var(--bg);
-  font-family: Consolas,Monaco,Lucida Console,Liberation Mono,DejaVu Sans Mono,Bitstream Vera Sans Mono,Courier New;
+  background-color: var(--well, #0a0d0b);
+  font-family: var(--qbit-font-mono);
 }
 
+// qbit.org's code block: the deepest well under a hairline, mono
 pre {
   display: block;
-  font-size: 87.5%;
-  color: #f18920;
-  background-color: var(--bg);
-  padding: 30px;
+  font-family: var(--qbit-font-mono);
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--ink-2, #cdd6d0);
+  background-color: var(--well, #0a0d0b);
+  border: 1px solid var(--qbit-line);
+  border-radius: 0;
+  padding: 20px 22px;
   code{
     background-color: transparent;
     white-space: break-spaces;
@@ -500,9 +549,10 @@ fa-icon {
   }
 
   .connection-details {
-    background-color: var(--bg);
-    padding: 20px;
-    border-radius: 0.25rem;
+    background-color: var(--panel, #141a16);
+    border: 1px solid var(--qbit-line);
+    padding: 20px 22px;
+    border-radius: 0;
     margin: 20px 0;
 
     h3 {
@@ -517,12 +567,11 @@ fa-icon {
 
       .subtitle {
         margin-bottom: 5px;
-        color: var(--info);
       }
 
       p:last-child {
         margin-bottom: 0;
-        font-family: Consolas, Monaco, Lucida Console, Liberation Mono, DejaVu Sans Mono, Bitstream Vera Sans Mono, Courier New;
+        font-family: var(--qbit-font-mono);
       }
     }
   }
@@ -546,8 +595,11 @@ fa-icon {
       margin-top: 10px;
 
       .code-label {
+        font-family: var(--qbit-font-mono);
         font-size: 12px;
-        color: var(--info);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--qbit-muted);
         margin-bottom: 5px;
       }
 

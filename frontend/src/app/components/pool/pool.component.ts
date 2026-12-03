@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, Inject, Input, LOCALE_ID, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { echarts, EChartsOption } from '@app/graphs/echarts';
+import { EChartsOption } from '@app/graphs/echarts';
 import { BehaviorSubject, Observable, Subscription, combineLatest, of } from 'rxjs';
 import { catchError, distinctUntilChanged, map, share, switchMap, tap } from 'rxjs/operators';
 import { BlockExtended, PoolStat } from '@interfaces/node-api.interface';
@@ -12,6 +12,7 @@ import { SeoService } from '@app/services/seo.service';
 import { HttpErrorResponse } from '@angular/common/http';
 import { StratumJob } from '@interfaces/websocket.interface';
 import { WebsocketService } from '@app/services/websocket.service';
+import { seriesColors } from '@app/shared/chart-theme';
 
 @Component({
   selector: 'app-pool',
@@ -158,10 +159,6 @@ export class PoolComponent implements OnInit {
     let title: object;
     if (hashrate.length <= 1) {
       title = {
-        textStyle: {
-          color: 'grey',
-          fontSize: 15
-        },
         text: $localize`Not enough data yet`,
         left: 'center',
         top: 'center'
@@ -172,14 +169,8 @@ export class PoolComponent implements OnInit {
       title: title,
       animation: false,
       color: [
-        new echarts.graphic.LinearGradient(0, 0, 0, 0.65, [
-          { offset: 0, color: '#F4511E' },
-          { offset: 0.25, color: '#FB8C00' },
-          { offset: 0.5, color: '#FFB300' },
-          { offset: 0.75, color: '#FDD835' },
-          { offset: 1, color: '#7CB342' }
-        ]),
-        '#D81B60',
+        seriesColors.greenLine,
+        seriesColors.slate,
       ],
       grid: {
         right: this.right,
@@ -192,14 +183,9 @@ export class PoolComponent implements OnInit {
         axisPointer: {
           type: 'line'
         },
-        backgroundColor: 'rgba(17, 19, 31, 1)',
-        borderRadius: 4,
-        shadowColor: 'rgba(0, 0, 0, 0.5)',
         textStyle: {
-          color: 'var(--tooltip-grey)',
           align: 'left',
         },
-        borderColor: '#000',
         formatter: function (ticks: any[]) {
           let hashrateString = '';
           let dominanceString = '';
@@ -213,7 +199,7 @@ export class PoolComponent implements OnInit {
           }
 
           return `
-            <b style="color: white; margin-left: 18px">${ticks[0].axisValueLabel}</b><br>
+            <b style="color: var(--ink); margin-left: 18px">${ticks[0].axisValueLabel}</b><br>
             <span>${hashrateString}</span>
             <span>${dominanceString}</span>
           `;
@@ -231,22 +217,9 @@ export class PoolComponent implements OnInit {
         data: [
           {
             name: $localize`:@@79a9dc5b1caca3cbeb1733a19515edacc5fc7920:Hashrate`,
-            inactiveColor: 'rgb(110, 112, 121)',
-            textStyle: {
-              color: 'white',
-            },
-            icon: 'roundRect',
-            itemStyle: {
-              color: '#FFB300',
-            },
           },
           {
             name: $localize`:mining.pool-dominance:Pool Dominance`,
-            inactiveColor: 'rgb(110, 112, 121)',
-            textStyle: {
-              color: 'white',
-            },
-            icon: 'roundRect',
           },
         ],
       },
@@ -257,7 +230,6 @@ export class PoolComponent implements OnInit {
           },
           type: 'value',
           axisLabel: {
-            color: 'rgb(110, 112, 121)',
             formatter: (val) => {
               return this.amountShortenerPipe.transform(val, 3, 'H/s', false, true).toString();
             }
@@ -269,7 +241,6 @@ export class PoolComponent implements OnInit {
         {
           type: 'value',
           axisLabel: {
-            color: 'rgb(110, 112, 121)',
             formatter: (val) => {
               return `${val}%`;
             }
@@ -312,8 +283,6 @@ export class PoolComponent implements OnInit {
         minSpan: 10,
         moveOnMouseMove: false,
       }, {
-        fillerColor: '#aaaaff15',
-        borderColor: '#ffffff88',
         showDetail: false,
         show: true,
         type: 'slider',
@@ -322,15 +291,6 @@ export class PoolComponent implements OnInit {
         bottom: 0,
         left: 20,
         right: 15,
-        selectedDataBackground: {
-          lineStyle: {
-            color: '#fff',
-            opacity: 0.45,
-          },
-          areaStyle: {
-            opacity: 0,
-          },
-        },
       }],
     };
   }

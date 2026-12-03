@@ -1,3 +1,9 @@
+// hashes, txids and addresses: mono with tabular figures
+:host {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
 .truncate {
   text-overflow: unset;
   display: flex;
@@ -41,7 +47,7 @@
   .disabled {
     pointer-events: none;
     opacity: 0.8;
-    color: #fff;
+    color: var(--ink);
   }
 }
 

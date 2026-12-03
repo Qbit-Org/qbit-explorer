@@ -1,5 +1,5 @@
 .card-title {
-  color: var(--title-fg);
+  color: var(--muted);
   font-size: 10px;
   margin-bottom: 4px;
   font-size: 1rem;
@@ -7,6 +7,7 @@
 
 .card-text {
   font-size: 22px;
+  font-weight: 400;
   span {
     font-size: 11px;
     position: relative;
@@ -36,15 +37,16 @@
       margin-bottom: 0;
     }
     .card-text span {
-      color: var(--transparent-fg);
+      color: var(--muted);
       font-size: 12px;
       top: 0px;
     }
     .fee-text{
-      border-bottom: 1px solid #ffffff1c;
+      border-bottom: 1px solid var(--line);
       width: fit-content;
       margin: auto;
       font-size: 20px;
+      letter-spacing: -0.02em;
     }
     .fiat {
       display: block;
@@ -79,10 +81,10 @@
   display: flex;
   flex-direction: row;
   transition: background-color 1s;
-  color: #fff;
+  // white holds AA on every step of the fee-rate ramp behind it
+  color: var(--on-accent);
   &.priority {
     width: 75%;
-    border-radius: 0px 10px 10px 0px;
     @media (767px < width < 992px), (width < 576px) {
       width: 100%;
     }
@@ -103,23 +105,30 @@
     height: 22px;
     background: repeating-linear-gradient(
       90deg,
-      rgb(45, 51, 72),
-      rgb(45, 51, 72) 2px,
-      rgb(29, 31, 49) 2px,
-      rgb(29, 31, 49) 4px
-    );  
+      var(--line),
+      var(--line) 2px,
+      var(--well) 2px,
+      var(--well) 4px
+    );
   }
 }
 
+// mono uppercase tags on the fee bands; the bands' colours are the fee ramp.
+// Sized so "Medium Priority" fits a third of the band at every width.
 .fee-label {
-  padding-top: 2px;
-  font-size: 12px;
+  padding-top: 4px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 14px;
+  text-transform: uppercase;
   width: 100%;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  padding-left: 5px;
-  padding-right: 5px;
+  padding-left: 2px;
+  padding-right: 2px;
   @media (767px < width < 992px), (width < 576px) {
     width: 33%;
   }
