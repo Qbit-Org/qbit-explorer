@@ -101,7 +101,7 @@
     #qbit-preboot .qbit-preboot-bar {
       display: flex;
       align-items: center;
-      min-height: var(--pb-bar-h, 58px); /* header.heightPx */
+      min-height: var(--pb-bar-h, 64px); /* header.heightPx */
       max-width: var(--pb-maxw, 1280px); /* header.maxWidthPx */
       margin: 0 auto;
       padding: 0.5rem 1.25rem; /* shared rail inset */
@@ -116,7 +116,7 @@
        annotated breakpoint is rewritten from tokens.json by
        generate-config.js; 640px is qbit.org's own root-font step, not a
        contract token */
-    @media (max-width: 919px) /* header.mobileBreakpointPx */ {
+    @media (max-width: 1099px) /* header.mobileBreakpointPx */ {
       #qbit-preboot .qbit-preboot-bar img {
         height: 28px;
       }

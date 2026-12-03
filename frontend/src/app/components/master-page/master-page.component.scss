@@ -3,8 +3,8 @@
 // (src/resources/qbit-design/tokens.json, its dark palette). Media queries
 // cannot read custom properties, so the frozen tokens.header constants are
 // mirrored here.
-$mobile-breakpoint: 919px; // tokens.header.mobileBreakpointPx
-$header-height: 58px; // tokens.header.heightPx
+$mobile-breakpoint: 1099px; // tokens.header.mobileBreakpointPx
+$header-height: 64px; // tokens.header.heightPx
 $header-max-width: 1280px; // tokens.header.maxWidthPx
 $subnav-height: 52px; // explorer-owned section bar (qbit.org's sub-nav row); not a vendored token
 
