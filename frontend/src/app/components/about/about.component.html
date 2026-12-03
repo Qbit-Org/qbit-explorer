@@ -1,11 +1,14 @@
 <div class="qbit-about">
-  <div class="qbit-about-inner">
-
-    <header class="qbit-about-hero">
+  <!-- qbit.org's page head: a surface band with a dot grid over a hairline -->
+  <div class="qbit-about-head">
+    <header class="qbit-about-inner qbit-about-hero">
       <img src="/resources/qbit-design/logo-full.svg" alt="" aria-hidden="true">
       <h1 i18n="about.qbit-heading">qbit Explorer</h1>
       <p class="qbit-about-version">v{{ packetJsonVersion }} [{{ frontendGitCommitHash }}]</p>
     </header>
+  </div>
+
+  <div class="qbit-about-inner qbit-about-body">
 
     <p class="qbit-about-lede" i18n="about.qbit-body">
       A mempool and blockchain explorer for the qbit network: transactions, blocks,

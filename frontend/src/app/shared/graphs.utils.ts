@@ -79,8 +79,84 @@ export const formatterXAxisTimeCategory = (
   }
 };
 
+/**
+ * The plain rgb() or rgba() form of a color-mix() expression, as the browser
+ * computes it, or the expression itself where it has no such form.
+ */
+function plainColor(probe: HTMLElement, expr: string): string {
+  // an unresolved var() is valid until computed, and then computes to the
+  // inherited colour: that is not this expression's colour
+  if (expr.includes('var(')) {
+    return expr;
+  }
+  probe.style.color = '';
+  probe.style.color = expr;
+  if (!probe.style.color) {
+    return expr;
+  }
+  const computed = getComputedStyle(probe).color;
+  if (/^rgba?\([\d.,\s]+\)$/.test(computed)) {
+    return computed;
+  }
+  const srgb = /^color\(srgb ([\d.e-]+) ([\d.e-]+) ([\d.e-]+)(?: \/ ([\d.e-]+))?\)$/.exec(computed);
+  if (!srgb) {
+    return expr;
+  }
+  const [r, g, b] = srgb.slice(1, 4).map((v) => Math.round(Math.min(1, Math.max(0, +v)) * 255));
+  const alpha = srgb[4] === undefined ? 1 : +srgb[4];
+  return alpha >= 1 ? `rgb(${r}, ${g}, ${b})` : `rgba(${r}, ${g}, ${b}, ${+alpha.toFixed(3)})`;
+}
+
+/**
+ * A theme may derive a colour with color-mix(), which the browser paints but
+ * SVG editors and converters do not read. Replace each one in a saved chart
+ * with the colour the browser computes for it.
+ */
+function flattenColorMix(svg: string): string {
+  const opener = 'color-mix(';
+  if (!svg.includes(opener)) {
+    return svg;
+  }
+  const probe = document.createElement('span');
+  probe.style.display = 'none';
+  document.body.appendChild(probe);
+  try {
+    const flattened = new Map<string, string>();
+    let out = '';
+    let from = 0;
+    for (let start = svg.indexOf(opener); start !== -1; start = svg.indexOf(opener, from)) {
+      // the matching bracket, whatever the nesting; stop at the end of the attribute
+      let end = -1;
+      for (let i = start + opener.length, depth = 1; i < svg.length && svg[i] !== '"' && svg[i] !== '<'; i++) {
+        if (svg[i] === '(') {
+          depth++;
+        } else if (svg[i] === ')' && --depth === 0) {
+          end = i + 1;
+          break;
+        }
+      }
+      if (end === -1) {
+        out += svg.slice(from, start + opener.length);
+        from = start + opener.length;
+        continue;
+      }
+      const expr = svg.slice(start, end);
+      if (!flattened.has(expr)) {
+        flattened.set(expr, plainColor(probe, expr));
+      }
+      out += svg.slice(from, start) + flattened.get(expr);
+      from = end;
+    }
+    return out + svg.slice(from);
+  } catch {
+    return svg;
+  } finally {
+    probe.remove();
+  }
+}
+
 function resolveCssVars(svg: string): string {
-  return svg.replace(/var\(--[\w-]+\)/g, (match) => {
+  return flattenColorMix(svg.replace(/var\(--[\w-]+\)/g, (match) => {
     try {
       const varName = match.slice(4, -1);
       return getComputedStyle(document.documentElement)
@@ -89,7 +165,7 @@ function resolveCssVars(svg: string): string {
     } catch {
       return match;
     }
-  });
+  }));
 }
 
 function resolveCssVarsInSvg(dataUrl: string): string {

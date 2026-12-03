@@ -21,6 +21,11 @@ export default defineConfig({
   },
   chromeWebSecurity: false,
   defaultCommandTimeout: 15000,
+  // wide enough for qbit.org's header row and the explorer's section bar,
+  // which fold into the hamburger menu below 1100px; Cypress's own default
+  // is 1000px
+  viewportWidth: 1280,
+  viewportHeight: 800,
   e2e: {
     setupNodeEvents(on: any, config: any) {
       on('task', {

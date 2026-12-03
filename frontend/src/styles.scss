@@ -175,6 +175,26 @@ $dropdown-link-active-bg: $active-bg;
   unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
 }
 
+/* Funnel Sans, qbit.org's display face: the Google Fonts variable build
+   (wght 300-800) of https://github.com/Dicotype/Funnel */
+@font-face {
+  font-family: 'Funnel Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300 800;
+  src: url('/resources/fonts/funnel-sans/funnel-sans-latin-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+@font-face {
+  font-family: 'Funnel Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300 800;
+  src: url('/resources/fonts/funnel-sans/funnel-sans-latin-ext-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
 :root {
   --bg: #{$bg};
   --active-bg: #{$active-bg};
@@ -230,6 +250,46 @@ $dropdown-link-active-bg: $active-bg;
   --search-button-border: #472a6e;
   --search-button-focus: #533180;
   --search-button-shadow: #7c58ab80;
+
+  /* qbit.org design vocabulary. theme-qbit.scss sets each of these to the
+     qbit.org dark palette; for the other themes they are derived here from
+     the theme's own variables above, so each keeps its palette. A var()
+     inside :root resolves against the theme's final values, so the derived
+     defaults follow whichever theme stylesheet is loaded. */
+  --paper: var(--active-bg);
+  --surface: var(--bg);
+  --panel: var(--box-bg);
+  --well: var(--stat-box-bg);
+  --line: var(--secondary);
+  --line-soft: color-mix(in srgb, var(--secondary) 55%, var(--bg));
+  --ink: var(--fg);
+  --ink-2: color-mix(in srgb, var(--fg) 85%, var(--bg));
+  --muted: color-mix(in srgb, var(--fg) 70%, var(--bg));
+  --soft: color-mix(in srgb, var(--fg) 50%, var(--bg));
+  --accent: var(--primary);
+  --accent-hover: color-mix(in srgb, var(--primary) 85%, #fff);
+  --on-accent: #ffffff;
+  --accent-ink: var(--link-color);
+  --accent-soft: color-mix(in srgb, var(--primary) 20%, transparent);
+  --green-wash: color-mix(in srgb, var(--primary) 16%, var(--box-bg));
+  --btc: #f7931a;
+  --btc-ink: #ffad4d;
+  --btc-wash: #f7931a24;
+  --warn: #ffc107;
+  --warn-wash: color-mix(in srgb, var(--warn) 14%, transparent);
+  --danger: var(--red);
+  --danger-wash: color-mix(in srgb, var(--danger) 14%, transparent);
+  --info-blue: #4f8ff0;
+  --tooltip-bg: #000000;
+  --tooltip-ink: #ffffff;
+  --chart-grid: color-mix(in srgb, var(--fg) 6%, transparent);
+  --chart-axis: color-mix(in srgb, var(--fg) 16%, transparent);
+  --chart-ref: color-mix(in srgb, var(--fg) 35%, var(--bg));
+  --dot: color-mix(in srgb, var(--fg) 7%, transparent);
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: "Funnel Sans", "Sora", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
 }
 
 html, body {
@@ -237,15 +297,56 @@ html, body {
 }
 
 body {
-  background-color: var(--active-bg);
-  font-family: var(--qbit-font-sans, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif);
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--accent) 40%, transparent);
 }
 
 /* qbit typography: Geist Mono on stat labels and numerals, matching the
    qbit.org stat cards */
 .card-title,
 .card-text {
-  font-family: var(--qbit-font-mono, 'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace);
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* qbit.org helpers for component styles (see the variable reference in
+   the restyle notes): mono figures, mono labels, card head strips and the
+   brand dot grid */
+.qbit-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.qbit-label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.qbit-card-head {
+  padding: 14px 22.4px;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.qbit-dots {
+  background-image: radial-gradient(var(--dot) 1px, transparent 1.2px);
+  background-size: 18px 18px;
 }
 
 .container {
@@ -262,8 +363,16 @@ main {
   }
 }
 
+/* the qbit.org ring wherever the browser shows focus: keyboard focus, and
+   text fields on any focus, pointer included. A clicked button or link gets
+   no ring */
 :focus {
-  outline: none !important;
+  outline: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent) !important;
+  outline-offset: 2px;
 }
 
 .box {
@@ -272,10 +381,11 @@ main {
   position: relative;
   min-width: 0;
   word-wrap: break-word;
-  background-color: var(--box-bg);
+  background-color: var(--panel);
   background-clip: border-box;
-  border: 1px solid rgba(0,0,0,.125);
-  box-shadow: 0.125rem 0.125rem 0.25rem rgba(0,0,0,0.075);
+  border: 1px solid var(--line);
+  border-radius: 0;
+  box-shadow: none;
 }
 
 .preview-box {
@@ -306,47 +416,342 @@ main {
 }
 
 .form-control {
-  color: var(--fg);
-  background-color: var(--secondary);
-  border: 1px solid rgba(17, 19, 31, 0.2);
+  color: var(--ink);
+  background-color: var(--well);
+  border: 1px solid var(--line);
+  border-radius: 0;
+  font-family: var(--font-mono);
+  font-size: 15px;
+  transition: border-color 0.15s var(--ease), background-color 0.15s var(--ease);
+}
+
+.form-control-sm,
+.input-group-sm > .form-control {
+  font-size: 13px;
+}
+
+.form-control-lg,
+.input-group-lg > .form-control {
+  font-size: 1.125rem;
+}
+
+.form-control::placeholder {
+  color: var(--soft);
+  opacity: 1;
+}
+
+.form-control:hover {
+  border-color: var(--soft);
 }
 
 .form-control:focus {
-  color: var(--fg);
-  background-color: var(--secondary);
+  color: var(--ink);
+  background-color: var(--well);
+  border-color: var(--line);
+  box-shadow: none;
+}
+
+.form-control:disabled,
+.form-control[readonly] {
+  color: var(--muted);
+  background-color: var(--surface);
+}
+
+.custom-select {
+  color: var(--ink);
+  background-color: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 0;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.custom-select:hover {
+  border-color: var(--soft);
+}
+
+.custom-select:focus {
+  border-color: var(--line);
+  box-shadow: none;
+}
+
+.custom-select-sm,
+.custom-select-lg,
+.input-group > .form-control,
+.input-group > .custom-select,
+.input-group-lg > .form-control,
+.input-group-lg > .custom-select,
+.input-group-sm > .form-control,
+.input-group-sm > .custom-select,
+.input-group-lg > .input-group-prepend > .input-group-text,
+.input-group-lg > .input-group-append > .input-group-text,
+.input-group-sm > .input-group-prepend > .input-group-text,
+.input-group-sm > .input-group-append > .input-group-text,
+.input-group-lg > .input-group-prepend > .btn,
+.input-group-lg > .input-group-append > .btn,
+.input-group-sm > .input-group-prepend > .btn,
+.input-group-sm > .input-group-append > .btn {
+  border-radius: 0;
+}
+
+/* Input groups (calculator, multiselect search): one row of square mono
+   cells on 1px hairlines, 46px tall when large; the label is a panel cell,
+   the field a well, an attached copy button a panel cell. The themes' own
+   `.input-group-text` fill (with !important) still wins for the label. */
+.input-group-text {
+  border-radius: 0;
+  color: var(--muted);
+  background-color: var(--panel);
+  border: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.input-group-lg > .input-group-prepend > .input-group-text,
+.input-group-lg > .input-group-append > .input-group-text {
+  padding: 0 14px;
+  font-size: 13px;
+}
+
+.input-group-lg > .form-control:not(textarea) {
+  height: 46px;
+  padding: 0 14px;
+}
+
+.input-group > app-clipboard {
+  display: flex;
+}
+
+.input-group > app-clipboard > .btn {
+  color: var(--muted);
+  background-color: var(--panel);
+  border-color: var(--line);
+  &:hover {
+    color: var(--accent-ink);
+    border-color: var(--accent);
+  }
+}
+
+.form-check-input {
+  accent-color: var(--accent);
+}
+
+/* Buttons: square, mono, the qbit.org primary / outline / ghost family.
+   Bootstrap's compiled variant colours are pointed at theme variables. */
+.btn {
+  border-radius: 0;
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 600;
+  transition: color 0.15s var(--ease), background-color 0.15s var(--ease), border-color 0.15s var(--ease);
+}
+
+.btn-sm,
+.btn-group-sm > .btn {
+  border-radius: 0;
+  font-size: 13px;
+}
+
+.btn-lg,
+.btn-group-lg > .btn {
+  border-radius: 0;
+}
+
+.btn:focus,
+.btn.focus,
+.btn:not(:disabled):not(.disabled):active:focus,
+.btn:not(:disabled):not(.disabled).active:focus,
+.show > .btn.dropdown-toggle:focus {
+  box-shadow: none;
+}
+
+.btn.disabled,
+.btn:disabled {
+  opacity: 0.4;
+}
+
+.btn-primary,
+.btn-primary.disabled,
+.btn-primary:disabled {
+  color: var(--on-accent);
+  background-color: var(--accent);
+  border-color: var(--accent);
+}
+
+.btn-primary:hover,
+.btn-primary:focus,
+.btn-primary.focus,
+.btn-primary:not(:disabled):not(.disabled):active,
+.btn-primary:not(:disabled):not(.disabled).active,
+.show > .btn-primary.dropdown-toggle {
+  color: var(--on-accent);
+  background-color: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+.btn-success,
+.btn-success.disabled,
+.btn-success:disabled {
+  color: var(--on-accent);
+  background-color: var(--success);
+  border-color: var(--success);
+}
+
+.btn-success:hover,
+.btn-success:focus,
+.btn-success:not(:disabled):not(.disabled):active,
+.btn-success:not(:disabled):not(.disabled).active {
+  color: var(--on-accent);
+  background-color: color-mix(in srgb, var(--success) 88%, #fff);
+  border-color: color-mix(in srgb, var(--success) 88%, #fff);
+}
+
+.btn-secondary,
+.btn-secondary.disabled,
+.btn-secondary:disabled,
+.btn-outline-info,
+.btn-outline-info.disabled,
+.btn-outline-info:disabled,
+.btn-outline-primary,
+.btn-outline-secondary {
+  color: var(--ink);
+  background-color: var(--panel);
+  border-color: var(--ink);
+}
+
+.btn-secondary:hover,
+.btn-secondary:focus,
+.btn-secondary:not(:disabled):not(.disabled):active,
+.btn-secondary:not(:disabled):not(.disabled).active,
+.show > .btn-secondary.dropdown-toggle,
+.btn-outline-info:hover,
+.btn-outline-info:focus,
+.btn-outline-info:not(:disabled):not(.disabled):active,
+.btn-outline-info:not(:disabled):not(.disabled).active,
+.show > .btn-outline-info.dropdown-toggle,
+.btn-outline-primary:hover,
+.btn-outline-primary:not(:disabled):not(.disabled):active,
+.btn-outline-primary:not(:disabled):not(.disabled).active,
+.btn-outline-secondary:hover {
+  color: var(--accent-ink);
+  background-color: var(--panel);
+  border-color: var(--accent);
+}
+
+.btn-danger,
+.btn-danger.disabled,
+.btn-danger:disabled {
+  color: var(--danger);
+  background-color: var(--danger-wash);
+  border-color: var(--danger);
+}
+
+.btn-danger:hover,
+.btn-danger:focus,
+.btn-danger:not(:disabled):not(.disabled):active,
+.btn-danger:not(:disabled):not(.disabled).active {
+  color: var(--paper);
+  background-color: var(--danger);
+  border-color: var(--danger);
+}
+
+.btn-warning,
+.btn-warning.disabled,
+.btn-warning:disabled {
+  color: var(--warn);
+  background-color: var(--warn-wash);
+  border-color: var(--warn);
+}
+
+.btn-warning:hover,
+.btn-warning:focus,
+.btn-warning:not(:disabled):not(.disabled):active,
+.btn-warning:not(:disabled):not(.disabled).active {
+  color: var(--paper);
+  background-color: var(--warn);
+  border-color: var(--warn);
+}
+
+.btn-link {
+  color: var(--accent-ink);
+  border-radius: 0;
+}
+
+.btn-link:hover,
+.btn-link:focus {
+  color: var(--accent);
+}
+
+/* Toggle groups (graph ranges, list filters): qbit.org range chips,
+   adjoining hairline boxes with the selected one inverted */
+.btn-group-toggle > .btn,
+.btn-group-toggle > .btn-group > .btn {
+  color: var(--muted);
+  background-color: var(--panel);
+  border-color: var(--line);
+}
+
+.btn-group-toggle > .btn:hover,
+.btn-group-toggle > .btn-group > .btn:hover {
+  z-index: 1;
+  color: var(--ink);
+  background-color: var(--panel);
+  border-color: var(--soft);
+}
+
+.btn-group-toggle > .btn:not(:disabled):not(.disabled).active,
+.btn-group-toggle > .btn:not(:disabled):not(.disabled):active,
+.btn-group-toggle > .btn-group > .btn:not(:disabled):not(.disabled).active {
+  z-index: 2;
+  color: var(--paper);
+  background-color: var(--ink);
+  border-color: var(--ink);
+}
+
+.btn-group > .btn:not(:last-child):not(.dropdown-toggle),
+.btn-group > .btn-group:not(:last-child) > .btn,
+.btn-group > .btn:not(:first-child),
+.btn-group > .btn-group:not(:first-child) > .btn {
+  border-radius: 0;
 }
 
 .btn-purple {
-  background-color: var(--tertiary);
-  border-color: var(--tertiary);
+  color: var(--on-accent);
+  background-color: var(--search-button);
+  border-color: var(--search-button-border);
 }
 
 .btn-purple:not(:disabled):not(.disabled):active, .btn-purple:not(:disabled):not(.disabled).active, .show > .btn-purple.dropdown-toggle {
-  color: #fff;
+  color: var(--on-accent);
   background-color: var(--search-button);
   border-color: var(--search-button-border);
 }
 
 .btn-purple:focus, .btn-purple.focus {
-  color: #fff;
+  color: var(--on-accent);
   background-color: var(--search-button-focus);
   border-color: var(--search-button);
-  box-shadow: 0 0 0 0.2rem var(--search-button-shadow);
+  box-shadow: none;
 }
 
 .btn-purple:hover {
-  color: #fff;
+  color: var(--on-accent);
   background-color: var(--search-button-focus);
   border-color: var(--search-button);
 }
 
 .form-control.form-control-secondary {
-  color: #fff;
-  background-color: var(--secondary);
-  border: 1px solid var(--secondary);
+  color: var(--ink);
+  background-color: var(--panel);
+  border: 1px solid var(--line);
+}
+.form-control.form-control-secondary:hover {
+  border-color: var(--soft);
 }
 .form-control.form-control-secondary:focus {
-  color: var(--fg);
+  color: var(--ink);
 }
 
 .h2-match-table {
@@ -372,7 +777,7 @@ main {
     rgba(255, 255, 255, 0)
   );
   background-size: 200px 100%;
-  border-radius: 4px;
+  border-radius: 0;
   width: 100%;
   height: 14px;
   display: inline-block;
@@ -410,16 +815,23 @@ main {
 	font-size: 12px;
 }
 
+/* A unit inside a button (the green "N QBT" totals on tx and block pages)
+   follows the button's own text colour, slightly receded */
+.btn .symbol {
+  color: inherit;
+  opacity: 0.85;
+}
+
 .progress-text {
   span {
-    color: #fff !important;
+    color: var(--ink) !important;
   }
 }
 
 .block-size, .blocks-container {
   .symbol {
     font-size: 16px;
-    color: #fff !important;
+    color: var(--ink) !important;
   }
 }
 
@@ -429,17 +841,17 @@ main {
 }
 
 .title-block {
-  color: var(--fg);
+  color: var(--ink);
   padding-top: 20px;
   padding-bottom: 10px;
-  border-top: 3px solid var(--fg);
+  border-top: 1px solid var(--line);
   display: flex;
   flex-direction: row;
   justify-content: space-between;
 }
 
 .title-address, .title-asset {
-  color: var(--fg);
+  color: var(--ink);
   padding-bottom: 10px;
   display: flex;
   flex-direction: column;
@@ -467,26 +879,97 @@ main {
 
 .table {
   margin-bottom: 0;
+  color: var(--ink);
   font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
   @media (min-width: 576px) {
     font-size: 1rem;
   }
+}
+
+/* qbit.org tables: hairline rows, mono uppercase tracked headers, a surface
+   hover and no zebra striping. Borderless tables stay borderless unless
+   they were striped, whose stripes become hairlines. */
+.table th,
+.table td {
+  border-top: 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.table thead th {
+  height: 44px;
+  vertical-align: middle;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.table tbody + tbody {
+  border-top: 1px solid var(--line);
+}
+
+.table-borderless th,
+.table-borderless td,
+.table-borderless thead th,
+.table-borderless tbody + tbody {
+  border: 0;
+}
+
+.table.table-striped > tbody > tr > td,
+.table.table-striped > tbody > tr > th,
+.table.dual-col-striped > tbody > tr > td:not(.spacer),
+.table.table-borderless:has(> thead) > tbody > tr > td,
+.table.table-borderless:has(> thead) > tbody > tr > th {
+  border-bottom: 1px solid var(--line);
+}
+
+.table > tbody > tr:last-child > td,
+.table > tbody > tr:last-child > th {
+  border-bottom: 0;
+}
+
+.table > tbody > tr {
+  transition: background-color 0.15s var(--ease);
+}
+
+.table:not(.table-borderless) > tbody > tr:hover,
+.table.table-borderless:has(> thead) > tbody > tr:hover {
+  background-color: var(--surface);
 }
 
 .table-fixed {
   table-layout: fixed;
 }
 
+/* The full blocks list at phone width: its mono figures and lane tags set the
+   column widths (the headers do not), so the cells pack 8px side padding to
+   keep the table inside the viewport; Reward keeps the list's own 30px right
+   padding. */
+@media (max-width: 575.98px) {
+  app-blocks-list .container-xl:not(.widget) .table th,
+  app-blocks-list .container-xl:not(.widget) .table td {
+    padding-left: 8px;
+    &:not(.reward) {
+      padding-right: 8px;
+    }
+  }
+}
+
 .close {
-  color: var(--fg);
+  color: var(--ink);
+  text-shadow: none;
 }
 
 .close:hover {
-  color: var(--fg);
+  color: var(--accent-ink);
 }
 
 .white-color {
-  color: white;
+  color: var(--ink);
 }
 
 .green-color {
@@ -502,11 +985,11 @@ main {
 }
 
 .table-striped tbody tr:nth-of-type(odd) {
-  background-color: var(--stat-box-bg);
+  background-color: transparent;
 }
 
 .dual-col-striped tbody tr:nth-of-type(odd) td:not(.spacer) {
-  background-color: var(--stat-box-bg);
+  background-color: transparent;
 }
 
 .dual-col-striped tbody tr td.spacer {
@@ -514,7 +997,7 @@ main {
 }
 
 .bordertop {
-  border-top: 1px solid #4c4c4c;
+  border-top: 1px solid var(--line);
 }
 
 .smaller-text {
@@ -538,10 +1021,13 @@ html:lang(ru) .card-title {
 
 .tx-wrapper-tooltip-chart,
 .fees-wrapper-tooltip-chart {
-  background: rgba($active-bg, 0.95);
-  border-radius: 4px;
-  box-shadow: 1px 1px 10px rgba(0,0,0,0.5);
+  background: color-mix(in srgb, var(--panel) 95%, transparent);
+  border: 1px solid var(--line);
+  border-radius: 0;
+  box-shadow: 0 18px 44px #0000004d;
   color: var(--tooltip-grey);
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -567,18 +1053,18 @@ html:lang(ru) .card-title {
     font-size: 12px;
     font-weight: 700;
     margin-bottom: 2px;
-    color: #fff;
+    color: var(--ink);
     .total-value {
       float: right;
     }
   }
   .active {
-    color: var(--yellow) !important;
+    color: var(--accent-ink) !important;
     .value,
     .total-partial {
-      color: var(--yellow) !important;
+      color: var(--accent-ink) !important;
       .symbol {
-        color: var(--yellow) !important;
+        color: var(--accent-ink) !important;
       }
     }
   }
@@ -588,7 +1074,7 @@ html:lang(ru) .card-title {
       .indicator {
         display: inline-block;
         margin-right: 5px;
-        border-radius: 2px;
+        border-radius: 0;
         margin-top: 5px;
         width: 9px;
         height: 9px;
@@ -597,7 +1083,7 @@ html:lang(ru) .card-title {
     .value {
       text-align: right;
       .symbol {
-        color: #7e7e7e;
+        color: var(--soft);
         font-size: 9px !important;
       }
     }
@@ -626,7 +1112,7 @@ html:lang(ru) .card-title {
   .total-label {
     width: 100%;
     text-align: left;
-    color: #fff;
+    color: var(--ink);
     margin-top: 5px;
     font-size: 14px;
     span {
@@ -663,9 +1149,9 @@ html:lang(ru) .card-title {
     position: relative;
     span {
       display: block;
-      background: #282d47;
+      background: var(--line);
       height: 5px;
-      border-radius: 2px;
+      border-radius: 0;
     }
   }
   .total-parcial-active {
@@ -699,7 +1185,7 @@ html:lang(ru) .card-title {
     margin-top: 5px;
   }
   .indicator-container {
-    border-radius: 2px;
+    border-radius: 0;
   }
 }
 
@@ -715,7 +1201,7 @@ html:lang(ru) .card-title {
   }
   .indicator {
     margin-right: 5px !important;
-    border-radius: 1px !important;
+    border-radius: 0 !important;
     margin-top: 0px !important;
   }
 }
@@ -723,7 +1209,7 @@ html:lang(ru) .card-title {
 .fees-wrapper-tooltip-chart-advanced,
 .tx-wrapper-tooltip-chart-advanced {
   width: 300px;
-  background: rgba($bg, 0.98);
+  background: color-mix(in srgb, var(--panel) 98%, transparent);
 
   thead {
     th {
@@ -758,13 +1244,13 @@ html:lang(ru) .card-title {
       height: 4px;
       padding: 0px 5px;
       display: table-cell !important;
-      border-radius: 4px;
+      border-radius: 0;
     }
     .total-progress-sum {
       width: 65px;
       height: 4px;
       padding: 0px 5px;
-      border-radius: 4px;
+      border-radius: 0;
     }
     .total-progress-percentage-bar,
     .total-progress-sum-bar {
@@ -772,13 +1258,13 @@ html:lang(ru) .card-title {
       height: 4px;
       div {
         width: 100%;
-        border-radius: 4px;
+        border-radius: 0;
         display: block;
-        background: #29324c94;
+        background: var(--line);
       }
       span {
         height: 4px;
-        border-radius: 4px;
+        border-radius: 0;
         display: block;
       }
     }
@@ -805,7 +1291,7 @@ html:lang(ru) .card-title {
     }
   }
   .total-percentage-bar-background {
-    background-color: #282d47;
+    background-color: var(--line);
   }
 }
 
@@ -829,7 +1315,7 @@ html:lang(ru) .card-title {
 }
 
 hr {
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-top: 1px solid var(--line);
 }
 
 tr {
@@ -840,13 +1326,42 @@ h1, h2, h3 {
   margin-bottom: 1rem;
 }
 
-@media (max-width: 767.98px) {
-  h1 {
-    font-size: 2rem;
-  }
-  h2 {
-    font-size: 1.50rem;
-  }
+/* qbit.org headings: Funnel Sans 500 with tight negative tracking, scaled
+   down from the marketing sizes for a data page */
+h1, h2, h3, h4, h5,
+.h1, .h2, .h3, .h4, .h5 {
+  font-family: var(--font-display);
+  font-weight: 500;
+}
+
+h1, .h1 {
+  font-size: clamp(28px, 22px + 1.2vw, 36px);
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+}
+
+h2, .h2 {
+  font-size: clamp(22px, 19px + 0.6vw, 26px);
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+
+h3, .h3 {
+  font-size: 21px;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+h4, .h4 {
+  font-size: 18px;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+h5, .h5 {
+  font-size: 16px;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
 }
 
 @media (min-width: 992px) {
@@ -867,6 +1382,11 @@ h1, h2, h3 {
 
 .progress {
   position: relative;
+  border-radius: 0;
+}
+
+.progress-bar {
+  background-color: var(--accent);
 }
 
 .progress-text {
@@ -905,7 +1425,7 @@ h1, h2, h3 {
 }
 
 .progress.progress-health {
-  background: repeating-linear-gradient(to right, var(--secondary), var(--secondary) 0%, var(--primary) 0%, $success 100%);
+  background: repeating-linear-gradient(to right, var(--secondary), var(--secondary) 0%, var(--primary) 0%, var(--success) 100%);
   justify-content: flex-end;
 }
 
@@ -917,10 +1437,26 @@ h1, h2, h3 {
   margin-top: 0.75rem !important;
 }
 
+.alert {
+  border-radius: 0;
+}
+
+.alert-danger {
+  color: var(--ink);
+  background-color: var(--danger-wash);
+  border-color: color-mix(in srgb, var(--danger) 45%, transparent);
+}
+
+.alert-warning {
+  color: var(--ink);
+  background-color: var(--warn-wash);
+  border-color: color-mix(in srgb, var(--warn) 45%, transparent);
+}
+
 .alert-mempool {
-  color: #fff;
-  background-color: var(--tertiary);
-  border-color: var(--alert-bg);
+  color: var(--ink);
+  background-color: var(--alert-bg);
+  border-color: var(--tertiary);
   width: 100%;
   display: inline-flex;
   flex-direction: column;
@@ -940,18 +1476,21 @@ th {
 
 // ASM opcode colors
 
+// a categorical syntax palette (data encoding), so most stay literals;
+// crypto takes the danger red and locktime/reserved the palette's amber
+// (--warn sits too close to the stack orange to tell apart)
 .constants { color: #ff8c00 }
 .control { color: #87ceeb }
 .stack { color: #ffa500 }
 .splice { color: #46b5e2 }
 .logic { color: #46b5e2 }
 .arithmetic { color: #cae8d0 }
-.crypto { color: #fa3d3d }
-.locktime { color: #ff8c00 }
-.reserved { color: #ff8c00 }
+.crypto { color: var(--danger) }
+.locktime { color: var(--yellow) }
+.reserved { color: var(--yellow) }
 
 .shortable-address {
-  font-family: monospace;
+  font-family: var(--font-mono);
 }
 
 .full-container .card-header .formRadioGroup {
@@ -1204,7 +1743,7 @@ th {
     @extend .fee-progress-bar;
     &.priority {
       width: 75%;
-      border-radius: 10px 0px 0px 10px !important;
+      border-radius: 0 !important;
       @media (767px < width < 992px), (width < 576px) {
         width: 100%;
       }
@@ -1224,7 +1763,7 @@ th {
 
   .shortable-address {
     direction: ltr;
-    font-family: monospace;
+    font-family: var(--font-mono);
   }
 
   .lastest-blocks-table {
@@ -1344,7 +1883,7 @@ th {
       display: block;
       width: 100%;
       padding: 1rem 2rem;
-      color: #fff;
+      color: var(--ink);
       font-weight: bold;
       &:focus, &:hover, &:active {
         text-decoration: none;
@@ -1373,36 +1912,85 @@ th {
 }
 
 
+.pagination {
+  border-radius: 0;
+}
+
+.page-link {
+  min-width: 34px;
+  margin-left: 0;
+  color: var(--muted);
+  background-color: transparent;
+  border: 1px solid transparent;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+  transition: color 0.15s var(--ease), border-color 0.15s var(--ease);
+}
+
+.page-link:hover {
+  color: var(--ink);
+  background-color: transparent;
+  border-color: transparent;
+}
+
+.page-link:focus {
+  box-shadow: none;
+}
+
+.page-item:first-child .page-link,
+.page-item:last-child .page-link,
+.pagination-sm .page-item:first-child .page-link,
+.pagination-sm .page-item:last-child .page-link,
+.pagination-lg .page-item:first-child .page-link,
+.pagination-lg .page-item:last-child .page-link {
+  border-radius: 0;
+}
+
+.page-item.active .page-link {
+  color: var(--ink);
+  background-color: var(--panel);
+  border-color: var(--ink);
+}
+
+.page-item.disabled .page-link {
+  color: var(--soft);
+  background-color: transparent;
+  border-color: transparent;
+}
+
 .pagination-container {
   display: inline-block;
   width: 100%;
   justify-content: space-between;
-  background: var(--bg);
+  background: transparent;
   margin: 0;
   @media (min-width: 550px) {
     width: auto;
   }
   ul {
     justify-content: space-evenly !important;
+    gap: 4px;
     margin: 0;
     @media (min-width: 400px) {
       width: auto;
     }
   }
   .page-link {
-    background-color: var(--bg);
-    border: 1px solid var(--bg);
+    background-color: transparent;
+    border: 1px solid transparent;
   }
   .page-link:hover {
-    background-color: var(--active-bg);
+    background-color: transparent;
   }
   .page-item.active .page-link {
-    background-color: var(--tertiary);
-    border: 1px solid var(--tertiary);
+    background-color: var(--panel);
+    border: 1px solid var(--ink);
   }
   .page-item.disabled .page-link {
-    background-color: var(--bg);
-    border: 1px solid var(--bg);
+    background-color: transparent;
+    border: 1px solid transparent;
   }
 }
 
@@ -1436,11 +2024,12 @@ th {
 }
 
 .page-item {
-  font-family: monospace;
+  font-family: var(--font-mono);
 }
 
+/* the dashed line between projected and mined blocks, in the soft ink */
 #divider {
-  background-image: url("data:image/svg+xml,%3csvg width='100%25' height='100%25' xmlns='http://www.w3.org/2000/svg'%3e%3crect width='104%25' height='100%25' fill='none' stroke='white' stroke-width='4' stroke-dasharray='10%2c17' stroke-dashoffset='18' stroke-linecap='square'/%3e%3c/svg%3e");
+  background-image: repeating-linear-gradient(to bottom, var(--soft) 0 10px, transparent 10px 27px);
 }
 
 .visually-hidden {
@@ -1467,50 +2056,310 @@ app-global-footer {
 
 .btn-xs {
   padding: 0.25rem 0.5rem;
-  font-size: 0.875rem;
+  font-size: 12px;
   line-height: 0.5;
-  border-radius: 0.2rem;
+  border-radius: 0;
 }
 
 .info-link fa-icon {
-  color: rgba(255, 255, 255, 0.4);
+  color: var(--soft);
   margin-left: 5px;
 }
 
+/* Dropdown menus: panel, hairline, menu shadow; hover is the green wash
+   with a 2px accent bar */
 .dropdown-menu {
-  background-color: var(--bg);
-  color: var(--fg);
+  background-color: var(--panel);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 0;
+  box-shadow: 0 18px 44px #00000080;
+  .dropdown-item {
+    color: var(--ink);
+    transition: background-color 0.15s var(--ease), color 0.15s var(--ease);
+  }
   .dropdown-item:hover, .dropdown-item:focus {
-    background-color: var(--active-bg);
-    color: var(--fg);
+    background-color: var(--green-wash);
+    color: var(--ink);
+    box-shadow: inset 2px 0 0 var(--accent);
+  }
+  .dropdown-item.active, .dropdown-item:active {
+    background-color: var(--green-wash);
+    color: var(--accent-ink);
+  }
+  .dropdown-divider {
+    border-top-color: var(--line);
+  }
+  .dropdown-header {
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
   }
 }
 
-.btn-secondary {
-  background-color: var(--secondary);
-  border-color: var(--secondary);
-}
-
+/* Links: green text, underlined on hover. Dense explorer UI keeps links
+   without an underline at rest. */
 a {
   color: var(--link-color);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.16em;
   &:hover {
     color: var(--link-hover-color);
   }
 }
 
+/* Badges and tags: square, hairline, mono; semantic washes. Badges also carry
+   on-chain data (coinbase tags, OP_RETURN text, ord content types and sizes,
+   pool and miner names, address labels), so the base badge keeps the text's
+   own case and spacing: data renders exactly as it is. */
+.badge {
+  padding: 0.3em 0.75em;
+  border: 1px solid var(--line);
+  border-radius: 0;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: normal;
+  text-transform: none;
+  color: var(--muted);
+}
+
+/* Status and feature tags whose text is a fixed UI label (RBF, Mined, Full RBF,
+   SegWit/Taproot, fee rating, audit states, lanes, health, filters, Unknown,
+   Stale, Depth N, connection state) get the qbit.org tag look: uppercase and
+   tracked. Bare `.badge` (pool links) and `.badge-ord` are never transformed. */
+.badge-primary,
+.badge-success,
+.badge-info,
+.badge-warning,
+.badge-danger,
+.badge-secondary,
+.badge-accelerated,
+.badge.health-badge,
+.badge.filter-tag {
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* ...except the variant badges that carry data: script messages (coinbase
+   tags, OP_RETURN text, AuxPoW parent coinbase), address labels, ord content
+   types/sizes and the miner badge (block page and preview without the mining
+   dashboard: the only `td > span.badge[placement]` on the block page). */
+.badge.scriptmessage,
+app-address-labels .badge,
+app-ord-data .badge,
+.badge[data-cy="block-details-miner-badge"],
+app-block td > span.badge[placement] {
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.badge-pill {
+  border-radius: 0;
+}
+
 .badge-primary {
-  color: var(--fg);
-  background-color: var(--primary);
+  color: var(--accent-ink);
+  background-color: var(--accent-soft);
+  border-color: color-mix(in srgb, var(--accent) 40%, transparent);
+}
+
+.badge-success {
+  color: var(--green);
+  background-color: color-mix(in srgb, var(--success) 12%, var(--panel));
+  border-color: color-mix(in srgb, var(--success) 18%, transparent);
+}
+
+.badge-warning {
+  color: var(--warn);
+  background-color: var(--warn-wash);
+  border-color: color-mix(in srgb, var(--warn) 30%, transparent);
+}
+
+.badge-danger {
+  color: var(--danger);
+  background-color: var(--danger-wash);
+  border-color: color-mix(in srgb, var(--danger) 30%, transparent);
 }
 
 .badge-info {
-  background-color: var(--info);
+  color: var(--info-blue);
+  background-color: color-mix(in srgb, var(--info-blue) 14%, transparent);
+  border-color: color-mix(in srgb, var(--info-blue) 30%, transparent);
 }
 
-.btn-primary {
-  color: var(--fg);
-  background-color: var(--primary);
-  border-color: var(--primary);
+.badge-secondary {
+  color: var(--muted);
+  background-color: transparent;
+  border-color: var(--line);
+}
+
+a.badge:hover,
+a.badge:focus {
+  box-shadow: none;
+  text-decoration: none;
+}
+
+/* Bootstrap colour utilities the app uses, pointed at theme variables */
+.text-light {
+  color: var(--ink) !important;
+}
+
+.text-secondary {
+  color: var(--soft) !important;
+}
+
+.text-success {
+  color: var(--success) !important;
+}
+
+.text-danger {
+  color: var(--danger) !important;
+}
+
+.bg-success {
+  background-color: var(--success) !important;
+}
+
+.bg-warning {
+  background-color: var(--warn) !important;
+}
+
+.bg-danger {
+  background-color: var(--danger) !important;
+}
+
+/* Cards: panel and hairline, square, no shadow */
+.card {
+  color: var(--ink);
+  background-color: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 0;
+}
+
+.card-header,
+.card-footer {
+  background-color: transparent;
+  border-color: var(--line);
+}
+
+.card-header:first-child,
+.card-footer:last-child {
+  border-radius: 0;
+}
+
+/* Tabs (ngbNav nav-tabs): mono, muted; the current tab has a 2px accent
+   underline and ink text */
+.nav-tabs {
+  border-bottom: 1px solid var(--line);
+}
+
+.nav-tabs .nav-link {
+  margin-bottom: -1px;
+  color: var(--muted);
+  background-color: transparent;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  transition: color 0.15s var(--ease), border-color 0.15s var(--ease);
+}
+
+.nav-tabs .nav-link:hover,
+.nav-tabs .nav-link:focus {
+  color: var(--ink);
+  border-bottom-color: var(--line);
+}
+
+.nav-tabs .nav-link.active,
+.nav-tabs .nav-item.show .nav-link {
+  color: var(--ink);
+  background-color: transparent;
+  border-bottom-color: var(--accent);
+}
+
+.nav-pills .nav-link {
+  border-radius: 0;
+}
+
+.nav-pills .nav-link.active,
+.nav-pills .show > .nav-link {
+  color: var(--accent-ink);
+  background-color: var(--accent-soft);
+}
+
+/* Tooltips (ngbTooltip) and popovers */
+.tooltip {
+  font-family: var(--font-sans);
+}
+
+.tooltip-inner {
+  color: var(--tooltip-ink);
+  background-color: var(--tooltip-bg);
+  border-radius: 0;
+  font-size: 12px;
+}
+
+.popover {
+  color: var(--ink);
+  background-color: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 0;
+  font-family: var(--font-sans);
+}
+
+.popover-header {
+  color: var(--ink);
+  background-color: var(--surface);
+  border-bottom-color: var(--line);
+  border-radius: 0;
+}
+
+.popover-body {
+  color: var(--ink);
+}
+
+/* Dialogs (ngbModal) */
+.modal-content {
+  color: var(--ink);
+  background-color: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 0;
+  box-shadow: 0 40px 100px -30px rgba(0, 0, 0, 0.55);
+}
+
+.modal-header,
+.modal-footer {
+  border-color: var(--line);
+  border-radius: 0;
+}
+
+.modal-title {
+  font-family: var(--font-display);
+  font-size: 22.4px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.modal-backdrop.show {
+  opacity: 1;
+  background-color: rgba(7, 17, 11, 0.55);
+}
+
+/* Loading: the spinner is a hairline ring with an accent arc */
+.spinner-border {
+  border-width: 2px;
+  border-color: var(--line);
+  border-top-color: var(--accent);
+}
+
+.spinner-border-sm {
+  border-width: 2px;
 }
 
 .btn-small-height {

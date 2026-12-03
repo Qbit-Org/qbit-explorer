@@ -50,7 +50,7 @@
 
 .loader-wrapper {
   position: absolute;
-  background: #181b2d7f;
+  background: color-mix(in srgb, var(--well) 50%, transparent);
   left: 0;
   right: 0;
   top: 0;

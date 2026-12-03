@@ -16,6 +16,7 @@ import { StorageService } from '@app/services/storage.service';
 import { RelativeUrlPipe } from '@app/shared/pipes/relative-url/relative-url.pipe';
 import { getQbitSubsidySat, getQbitSubsidyStepInterval } from '@app/shared/qbit-subsidy';
 import { expectedBlocksForTimespan as getExpectedBlocksForTimespan } from '@app/shared/block-target.utils';
+import { seriesColors } from '@app/shared/chart-theme';
 
 @Component({
   selector: 'app-block-fees-subsidy-graph',
@@ -149,10 +150,6 @@ export class BlockFeesSubsidyGraphComponent implements OnInit {
     let title: object;
     if (this.data.blockFees.length === 0) {
       title = {
-        textStyle: {
-          color: 'grey',
-          fontSize: 15
-        },
         text: $localize`:@@23555386d8af1ff73f297e89dd4af3f4689fb9dd:Indexing blocks`,
         left: 'center',
         top: 'center'
@@ -162,8 +159,8 @@ export class BlockFeesSubsidyGraphComponent implements OnInit {
     this.chartOptions = {
       title: title,
       color: [
-        '#ff9f00',
-        '#0aab2f',
+        seriesColors.green,
+        seriesColors.amber,
       ],
       animation: false,
       grid: {
@@ -178,19 +175,14 @@ export class BlockFeesSubsidyGraphComponent implements OnInit {
         axisPointer: {
           type: 'line'
         },
-        backgroundColor: 'rgba(17, 19, 31, 1)',
-        borderRadius: 4,
-        shadowColor: 'rgba(0, 0, 0, 0.5)',
         textStyle: {
-          color: 'var(--tooltip-grey)',
           align: 'left',
         },
-        borderColor: 'var(--active-bg)',
         formatter: function (data) {
           if (data.length <= 0) {
             return '';
           }
-          let tooltip = `<b style="color: white; margin-left: 2px">${formatterXAxis(this.locale, this.zoomTimeSpan, parseInt(this.data.timestamp[data[0].dataIndex], 10))}</b><br>`;
+          let tooltip = `<b style="color: var(--ink); margin-left: 2px">${formatterXAxis(this.locale, this.zoomTimeSpan, parseInt(this.data.timestamp[data[0].dataIndex], 10))}</b><br>`;
           for (let i = data.length - 1; i >= 0; i--) {
             const tick = data[i];
             tooltip += `${tick.marker} ${tick.seriesName.split(' ')[0]}: `;
@@ -201,9 +193,9 @@ export class BlockFeesSubsidyGraphComponent implements OnInit {
           if (this.displayMode === 'normal') {tooltip += `<div style="margin-left: 2px">${formatNumber(data.reduce((acc, val) => acc + val.data, 0), this.locale, '1.0-3')} QBT</div>`;}
           else if (this.displayMode === 'fiat') {tooltip += `<div style="margin-left: 2px">${this.fiatCurrencyPipe.transform(data.reduce((acc, val) => acc + val.data, 0), null, 'USD')}</div>`;}
           if (['24h', '3d'].includes(this.zoomTimeSpan)) {
-            tooltip += `<small>` + $localize`At block ${'<b style="color: white; margin-left: 2px">' + data[0].axisValue}` + `</small>`;
+            tooltip += `<small>` + $localize`At block ${'<b style="color: var(--ink); margin-left: 2px">' + data[0].axisValue}` + `</small>`;
           } else {
-            tooltip += `<small>` + $localize`Around block ${'<b style="color: white; margin-left: 2px">' + data[0].axisValue}` + `</small>`;
+            tooltip += `<small>` + $localize`Around block ${'<b style="color: var(--ink); margin-left: 2px">' + data[0].axisValue}` + `</small>`;
           }
           return tooltip;
         }.bind(this)
@@ -223,7 +215,6 @@ export class BlockFeesSubsidyGraphComponent implements OnInit {
           show: true,
           position: 'bottom',
           axisLabel: {
-            color: 'var(--grey)',
             formatter: (val) => {
               return formatterXAxis(this.locale, this.timespan, parseInt(val, 10));
             }
@@ -244,51 +235,21 @@ export class BlockFeesSubsidyGraphComponent implements OnInit {
         data: [
           {
             name: 'Subsidy',
-            inactiveColor: 'var(--grey)',
-            textStyle: {
-              color: 'white',
-            },
-            icon: 'roundRect',
           },
           {
             name: 'Fees',
-            inactiveColor: 'var(--grey)',
-            textStyle: {
-              color: 'white',
-            },
-            icon: 'roundRect',
           },
           {
             name: 'Subsidy (USD)',
-            inactiveColor: 'var(--grey)',
-            textStyle: {
-              color: 'white',
-            },
-            icon: 'roundRect',
           },
           {
             name: 'Fees (USD)',
-            inactiveColor: 'var(--grey)',
-            textStyle: {
-              color: 'white',
-            },
-            icon: 'roundRect',
           },
           {
             name: 'Subsidy (%)',
-            inactiveColor: 'var(--grey)',
-            textStyle: {
-              color: 'white',
-            },
-            icon: 'roundRect',
           },
           {
             name: 'Fees (%)',
-            inactiveColor: 'var(--grey)',
-            textStyle: {
-              color: 'white',
-            },
-            icon: 'roundRect',
           },
         ],
         selected: {
@@ -304,7 +265,6 @@ export class BlockFeesSubsidyGraphComponent implements OnInit {
         {
           type: 'value',
           axisLabel: {
-            color: 'var(--grey)',
             formatter: (val) => {
               return `${val}${this.displayMode === 'percentage' ? '%' : ' QBT'}`;
             }
@@ -315,19 +275,11 @@ export class BlockFeesSubsidyGraphComponent implements OnInit {
               return 100;
             }
           },
-          splitLine: {
-            lineStyle: {
-              type: 'dotted',
-              color: 'var(--transparent-fg)',
-              opacity: 0.25,
-            }
-          },
         },
         {
           type: 'value',
           position: 'right',
           axisLabel: {
-            color: 'var(--grey)',
             formatter: function(val) {
               return this.fiatShortenerPipe.transform(val, null, 'USD');
             }.bind(this)
@@ -402,12 +354,6 @@ export class BlockFeesSubsidyGraphComponent implements OnInit {
         realtime: true,
         left: 20,
         right: 15,
-        selectedDataBackground: {
-          lineStyle: {
-            color: '#fff',
-            opacity: 0.45,
-          },
-        },
       }],
     };
   }
@@ -587,7 +533,7 @@ export class BlockFeesSubsidyGraphComponent implements OnInit {
     const now = new Date();
     // @ts-ignore
     this.chartOptions.grid.bottom = 40;
-    this.chartOptions.backgroundColor = 'var(--active-bg)';
+    this.chartOptions.backgroundColor = 'var(--paper)';
     this.chartInstance.setOption(this.chartOptions);
     download(this.chartInstance.getDataURL({
       pixelRatio: 2,
