@@ -7,6 +7,10 @@ $mobile-breakpoint: 1099px; // tokens.header.mobileBreakpointPx
 $header-height: 64px; // tokens.header.heightPx
 $header-max-width: 1280px; // tokens.header.maxWidthPx
 $subnav-height: 52px; // explorer-owned section bar (qbit.org's sub-nav row); not a vendored token
+// explorer-owned too: with qbit.org's header off, the width under which the
+// section bar alone wraps onto two rows and stops pinning. It fits on one
+// row well below the header's breakpoint, so it doesn't follow it
+$subnav-only-breakpoint: 919px;
 
 // qbit.org's redesign tokens the contract does not carry; the foundation
 // theme defines them on :root, the literals cover its absence
@@ -41,7 +45,7 @@ $ease: cubic-bezier(0.2, 0, 0, 1);
 :host-context(.no-qbit-chrome) {
   --qbit-chrome-pinned: calc(#{$subnav-height} + 1px);
 
-  @media (max-width: $mobile-breakpoint) {
+  @media (max-width: $subnav-only-breakpoint) {
     --qbit-chrome-pinned: 0px;
     --qbit-chrome-above: calc(2 * #{$subnav-height});
   }
@@ -168,7 +172,7 @@ $ease: cubic-bezier(0.2, 0, 0, 1);
   }
 }
 
-// qbit.org's header dropdowns (contract `items` groups): the trigger reads as
+// qbit.org's header dropdowns: the trigger reads as
 // a .qbit-link, the panel hangs centred under it
 .qbit-group {
   position: relative;
@@ -588,14 +592,21 @@ $ease: cubic-bezier(0.2, 0, 0, 1);
     top: 0;
   }
 
+  // below the header's breakpoint the sections are in the hamburger panel.
+  // QBIT_SITE_CHROME=false has no header or hamburger panel, so there this
+  // bar stays
   @media (max-width: $mobile-breakpoint) {
     display: none;
 
-    // QBIT_SITE_CHROME=false has no header or hamburger panel, so this bar
-    // stays, with the search on a row of its own. Nothing pins on these widths
-    // otherwise, and anchors don't leave room for a bar this tall.
     &.qbit-subnav-only {
       display: block;
+    }
+  }
+
+  // and under its own breakpoint it puts the search on a row of its own.
+  // It doesn't pin then: anchors don't leave room for a bar this tall
+  @media (max-width: $subnav-only-breakpoint) {
+    &.qbit-subnav-only {
       position: static;
 
       .qbit-subnav-inner {

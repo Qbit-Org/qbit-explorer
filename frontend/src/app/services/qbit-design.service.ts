@@ -17,8 +17,8 @@ const EXPLORER_CANONICAL_HOST = 'mempool.qbit.org';
 const REFRESH_INTERVAL_MS = 10 * 60 * 1000;
 
 // The published contract's nav.json. Its `links` and `items` describe the
-// header qbit.org had before its redesign: they are checked as part of the
-// contract's shape but not rendered (see QBIT_CHROME_LINKS below).
+// header qbit.org had before its redesign: they are neither rendered nor
+// checked (see QBIT_CHROME_LINKS below), and are typed here as published.
 export interface QbitNavLink {
   label: string;
   href: string;
@@ -78,8 +78,8 @@ const consensus: QbitChromeLink = { label: 'Consensus', href: '/consensus', desc
 const p2mr: QbitChromeLink = { label: 'P2MR spec', href: '/p2mr', description: 'How keys stay hidden until spent.' };
 const rpcDocs: QbitChromeLink = { label: 'RPC docs', href: 'https://docs.qbit.org', newTab: true, description: 'For developers running Qbit Core.' };
 // On qbit.org this opens the Qbit Core installer in place, which only its
-// own pages can do; other sites link to the section that offers it
-const runNode: QbitChromeLink = { label: 'Run a node', href: '/about#get-started', description: 'Install Qbit Core and check every block.' };
+// own pages can do; from here it goes to the home page's section that offers it
+const runNode: QbitChromeLink = { label: 'Run a node', href: '/#get-started', description: 'Install Qbit Core and check every block.' };
 const changelog: QbitChromeLink = { label: 'Changelog', href: '/changelog', description: 'Every Qbit release, newest first.' };
 const metrics: QbitChromeLink = { label: 'Metrics', href: '/metrics', description: 'Live hashrate, supply and blocks.' };
 // this site: rendered as the explorer's own root link (isExplorerHost)
@@ -214,7 +214,7 @@ export class QbitDesignService {
     const inGroup = (link: QbitHeaderLink): boolean =>
       groups.some((group) => group.links.some((groupLink) => groupLink.absoluteHref === link.absoluteHref));
     const social = (label: string, href: string): QbitChromeLink => ({ label, href, newTab: true });
-    // qbit.org's footer columns
+    // qbit.org's footer columns (CHROME_COLUMNS in its nav.ts)
     const columns: { label: string; links: QbitChromeLink[] }[] = [
       { label: 'Docs', links: [architecture, whitepaper, consensus, p2mr, rpcDocs, changelog] },
       { label: 'Network', links: [metrics, explorer, pool] },
@@ -302,7 +302,9 @@ export class QbitDesignService {
       if (!this.isValidNav(published)) {
         return;
       }
-      if (JSON.stringify(published) !== JSON.stringify(this.nav$.value)) {
+      // only the social links are rendered: a contract that differs in
+      // anything else leaves the header and footer as they are
+      if (JSON.stringify(published.social) !== JSON.stringify(this.nav$.value.social)) {
         this.nav$.next(published);
       }
     } catch {
@@ -311,23 +313,12 @@ export class QbitDesignService {
     }
   }
 
+  // Only what is rendered is checked: the version and the social links. The
+  // contract's nav entries and its last announcement bar are not rendered, so
+  // their shape is the contract's own business and may change.
   private isValidNav(nav: any): nav is QbitNav {
     const isString = (value: any): boolean => typeof value === 'string' && value.length > 0;
-    // Schema-only: the published contract is authoritative for content, so a
-    // fetch is rejected (keeping the last-known-good copy) only when it is
-    // structurally unusable, never for editorial choices.
-    const isLink = (link: any): boolean => isString(link?.label) && isString(link?.href)
-      && typeof link?.external === 'boolean' && (link.icon === undefined || isString(link.icon));
-    // any item carrying `links` is a group, as toHeaderNav (and qbit.org)
-    // discriminate, so a link-shaped item with a non-array `links` fails here
-    const isItem = (item: any): boolean => item?.links !== undefined
-      ? Array.isArray(item.links) && isString(item.label) && item.links.length > 0 && item.links.every(isLink)
-      : isLink(item);
-    // banner is not checked: nothing renders it (see QbitNav.banner)
     return nav?.version === 1
-      && Array.isArray(nav.links) && nav.links.length > 0
-      && nav.links.every(isLink)
-      && (nav.items === undefined || (Array.isArray(nav.items) && nav.items.length > 0 && nav.items.every(isItem)))
       && isString(nav.social?.github) && isString(nav.social?.x) && isString(nav.social?.discord);
   }
 }

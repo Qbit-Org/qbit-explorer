@@ -23,10 +23,7 @@ export class MasterPageComponent implements OnInit, OnDestroy {
   qbitOrigin = QBIT_ORIGIN;
   qbitUseLabel = QBIT_USE_LABEL;
   menuOpen = false;
-  /**
-   * Index in `items` of the open qbit.org dropdown, if any. Keyed by index,
-   * not label: contract labels may repeat or hold spaces and quotes.
-   */
+  /** Index in `items` of the open qbit.org dropdown, if any. */
   openNavGroup: number | null = null;
   urlLanguage: string;
   networkPaths: { [network: string]: string };
@@ -47,8 +44,8 @@ export class MasterPageComponent implements OnInit, OnDestroy {
     this.env = this.stateService.env;
     this.connectionState$ = this.stateService.connectionState$;
     this.network$ = merge(of(''), this.stateService.networkChanged$);
-    // a new contract re-renders the header, and the open dropdown's index
-    // would then name whatever item sits there now
+    // a contract with other social links re-renders the header: close any
+    // open dropdown with it
     this.qbitNav$ = this.qbitDesignService.headerNav$.pipe(
       tap(() => { this.openNavGroup = null; }),
     );

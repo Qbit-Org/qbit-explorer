@@ -2,9 +2,10 @@
 /**
  * Sync the vendored qbit.org design contract.
  *
- * The explorer header/footer render from vendored copies of the qbit.org
- * design contract in src/resources/qbit-design/. Those files are machine
- * managed: they are rewritten by this script and must never be hand-edited.
+ * The explorer header/footer take their design tokens, social links and logo
+ * from vendored copies of the qbit.org design contract in
+ * src/resources/qbit-design/. Those files are machine managed: they are
+ * rewritten by this script and must never be hand-edited.
  *
  *   node scripts/sync-qbit-design.mjs          # rewrite vendored files
  *   node scripts/sync-qbit-design.mjs --check  # CI drift gate, exits 1 on drift
@@ -63,36 +64,10 @@ function validateNav(bytes) {
   if (nav.version !== 1) {
     throw new Error(`unsupported nav.json version: ${nav.version}`);
   }
-  if (!Array.isArray(nav.links) || nav.links.length === 0) {
-    throw new Error('nav.json links must be a non-empty array');
-  }
-  const isLink = (link) => isString(link?.label) && isString(link?.href)
-    && typeof link?.external === 'boolean' && (link.icon === undefined || isString(link.icon));
-  for (const link of nav.links) {
-    if (!isLink(link)) {
-      throw new Error(`nav.json link entry is malformed: ${JSON.stringify(link)}`);
-    }
-  }
-  // `items` is additive within version 1: the header's structure, plain
-  // links plus labelled groups. Optional, but well-formed when present.
-  if (nav.items !== undefined) {
-    if (!Array.isArray(nav.items) || nav.items.length === 0) {
-      throw new Error('nav.json items must be a non-empty array when present');
-    }
-    // Any item carrying `links` is a group, as the explorer's mapping (and
-    // qbit.org) discriminate, so a non-array `links` is malformed.
-    for (const item of nav.items) {
-      const ok = item?.links !== undefined
-        ? Array.isArray(item.links) && isString(item.label) && item.links.length > 0 && item.links.every(isLink)
-        : isLink(item);
-      if (!ok) {
-        throw new Error(`nav.json item entry is malformed: ${JSON.stringify(item)}`);
-      }
-    }
-  }
-  // Validation is schema-only: the published contract is the source of truth
-  // for content (which entries exist, including the explorer's own), so the
-  // vendor gate must never refuse an editorial change.
+  // Only what the explorer renders is checked: the social links. The nav
+  // entries (`links`, `items`) and the last announcement bar (`banner`) are
+  // vendored as published but not rendered, so their shape may change
+  // without failing this gate.
   for (const key of ['github', 'x', 'discord']) {
     if (!isString(nav.social?.[key])) {
       throw new Error(`nav.json is missing social.${key}`);

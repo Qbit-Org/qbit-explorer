@@ -217,15 +217,16 @@ The qbit CI/CD workflows are:
   only), so the schema check requires every colour key in both `color` and
   `colorDark`. qbit.org shows no announcement bar any more, and the explorer
   renders none: the contract still carries the last one (`banner`,
-  `header.bannerHeightPx`), which nothing reads and the schema check no
-  longer requires. The contract's nav entries (`links`, `items`) still list
-  the header qbit.org had before its redesign, so the explorer doesn't
-  render them: the header's links and dropdowns, the footer's columns, the
-  tagline and the legal line are a copy of qbit.org's own, kept in step
-  with it by hand (`QBIT_CHROME_LINKS` and `QBIT_CHROME_MENUS` in
-  `frontend/src/app/services/qbit-design.service.ts`, and `global-footer`).
-  Once the contract publishes the redesigned header, render it from the
-  contract again.
+  `header.bannerHeightPx`), which nothing reads and the schema check doesn't
+  require. One stated, temporary exception to trusting the contract: its nav
+  entries (`links`, `items`) still list the header qbit.org had before its
+  redesign, so the explorer neither renders nor checks them. The header's
+  links and dropdowns and the footer's columns are a copy of qbit.org's own,
+  kept in step with it by hand (`QBIT_CHROME_LINKS`, `QBIT_CHROME_MENUS` and
+  the footer columns in `toHeaderNav`, all in
+  `frontend/src/app/services/qbit-design.service.ts`), as are the footer's
+  tagline and legal line (`global-footer`). Once the contract publishes the
+  redesigned header, render and check it from the contract again.
 - `.github/workflows/qbit-regtest.yml` — starts a regtest stack with
   `backend/scripts/qbit-regtest-harness.sh` and runs `npm run smoke:qbit-regtest`
   against it: qbitd from the `v1.0.1` release tarball, checked against a SHA256
@@ -301,9 +302,8 @@ cherry-picks) lives in [`CONTRIBUTING.md`](CONTRIBUTING.md).
   update both stages. A PR that changes any of these pins says so in its
   description, so that the production deployment moves with it.
 - Check every weight/vsize change for the WSF=1 invariant.
-- Qbit mainnet has launched; mainnet wording is no longer launch-gated. The
-  qbit.org's own header and footer are authoritative for public launch
-  messaging.
+- Qbit mainnet has launched; mainnet wording is no longer launch-gated. qbit.org's
+  own header and footer are authoritative for public launch messaging.
 - Treat qbit-electrs as available for integration validation; do not leave docs
   saying it is a future dependency.
 - Preserve upstream mempool behavior unless qbit requires a change.

@@ -374,6 +374,18 @@ a.qbit-card-head:hover {
   .less-padding {
     padding: 20px 20px;
   }
+
+  // beside the difficulty card from 768px: as tall as it, with the fee box
+  // centred in the space under the head
+  @media (min-width: 768px) {
+    .card {
+      height: 100% !important;
+    }
+    .card-body {
+      flex: 1 1 auto;
+      justify-content: center;
+    }
+  }
 }
 
 .retarget-sign {
