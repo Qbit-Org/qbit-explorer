@@ -1,5 +1,8 @@
 .card-header {
   border-bottom: 0;
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: -0.02em;
   font-size: 18px;
   @media (min-width: 465px) {
     font-size: 20px;
@@ -99,8 +102,14 @@
       }
     }
     .card-title {
-      font-size: 1rem;
-      color: var(--title-fg);
+      // stat labels as on the other /mining cards (widget mode only)
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      line-height: 1.5;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
@@ -126,10 +135,10 @@
 td {
   .difference {
     &.positive {
-      color: rgb(66, 183, 71);
+      color: var(--green);
     }
     &.negative {
-      color: rgb(183, 66, 66);
+      color: var(--red);
     }
   }
 }

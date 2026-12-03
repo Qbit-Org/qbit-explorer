@@ -5,6 +5,7 @@ import { OpenGraphService } from '@app/services/opengraph.service';
 @Component({
   selector: 'app-terms-of-service',
   templateUrl: './terms-of-service.component.html',
+  styleUrls: ['./terms-of-service.component.scss'],
   standalone: false,
 })
 export class TermsOfServiceComponent {

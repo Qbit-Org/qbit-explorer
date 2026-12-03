@@ -223,10 +223,12 @@ export class QbitDesignService {
   }
 
   // expose the design tokens as CSS custom properties for the header/footer
-  // stylesheets, so vendored contract values are never duplicated in SCSS
+  // stylesheets, so vendored contract values are never duplicated in SCSS.
+  // qbit.org is dark-only, so the contract's dark palette (colorDark) is the
+  // one published under the --qbit-* names; there is no light/dark switch.
   private applyTokens(): void {
     const properties: [string, string][] = [
-      ...Object.entries(this.tokens.color).map(([name, value]): [string, string] =>
+      ...Object.entries(this.tokens.colorDark).map(([name, value]): [string, string] =>
         [`--qbit-${name.replace(/[A-Z]/g, (c) => '-' + c.toLowerCase())}`, value]),
       ['--qbit-font-sans', this.tokens.font.sans],
       ['--qbit-font-mono', this.tokens.font.mono],

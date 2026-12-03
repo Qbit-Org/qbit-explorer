@@ -1,40 +1,78 @@
 // qbit.org header replica. Colors and fonts arrive as --qbit-* custom
 // properties published by QbitDesignService from the vendored design contract
-// (src/resources/qbit-design/tokens.json). Media queries cannot read custom
-// properties, so the frozen tokens.header constants are mirrored here.
+// (src/resources/qbit-design/tokens.json, its dark palette). Media queries
+// cannot read custom properties, so the frozen tokens.header constants are
+// mirrored here.
 $mobile-breakpoint: 919px; // tokens.header.mobileBreakpointPx
 $header-height: 58px; // tokens.header.heightPx
 $banner-height: 36px; // tokens.header.bannerHeightPx
 $header-max-width: 1280px; // tokens.header.maxWidthPx
-$subnav-height: 44px; // explorer-owned section bar; not a vendored token
+$subnav-height: 52px; // explorer-owned section bar (qbit.org's sub-nav row); not a vendored token
 
-// tier-1 (banner + white bar) is NOT sticky: on qbit.org the whole header
-// scrolls away with the page. Only the explorer subnav pins (see .qbit-subnav).
-// The stacking context (previously a side effect of position:sticky) must
-// stay: page surfaces go up to z-index 99, and the mobile panel (z2) and
-// menu backdrop (z1) only beat them from inside this z-101 context
-.qbit-header {
-  position: relative;
-  // one above the pinned subnav (z-index 100, later in the DOM): the header
-  // scrolls away, so the two only overlap where a nav dropdown hangs into
-  // the subnav, and the dropdown must win there
-  z-index: 101;
+// qbit.org's redesign tokens the contract does not carry; the foundation
+// theme defines them on :root, the literals cover its absence
+$panel: var(--panel, #141a16);
+$ink-2: var(--ink-2, #cdd6d0);
+$soft: var(--soft, #7d8a82);
+$accent-ink: var(--accent-ink, var(--qbit-link));
+$green-wash: var(--green-wash, #152a1c);
+$warn: var(--warn, #ffb45a);
+$shadow-menu: 0 18px 44px #00000080;
+$ease: cubic-bezier(0.2, 0, 0, 1);
+
+// The height of the chrome pinned at the top of the window, for pages that
+// size themselves to the viewport or offset anchored content under it (about,
+// docs): the header row and its hairline, plus the section bar and its
+// hairline from the breakpoint up. Without qbit.org's header only the
+// section bar pins, and below the breakpoint it does not pin at all.
+:host {
+  --qbit-subnav-height: #{$subnav-height};
+  --qbit-chrome-pinned: calc(var(--qbit-header-height, #{$header-height}) + 1px + #{$subnav-height} + 1px);
+
+  @media (max-width: $mobile-breakpoint) {
+    --qbit-chrome-pinned: calc(var(--qbit-header-height, #{$header-height}) + 1px);
+  }
 }
 
+:host-context(.no-qbit-chrome) {
+  --qbit-chrome-pinned: calc(#{$subnav-height} + 1px);
+
+  @media (max-width: $mobile-breakpoint) {
+    --qbit-chrome-pinned: 0px;
+  }
+}
+
+// As on qbit.org, the header row pins to the top of the window and the
+// announcement banner above it scrolls away: the sticky offset is the
+// banner's (fixed) height, negated. The section bar pins right under the row
+// (see .qbit-subnav). Page surfaces go up to z-index 99, and the mobile panel
+// (z2) and menu backdrop (z1) only beat them from inside this z-101 context,
+// which also keeps the nav dropdowns over the section bar
+.qbit-header {
+  position: sticky;
+  position: -webkit-sticky;
+  top: calc(-1 * var(--qbit-banner-height, #{$banner-height}));
+  z-index: 101;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+// one fixed-height line, so the header's sticky offset above always equals it
 .qbit-banner {
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: var(--qbit-banner-height, $banner-height);
-  padding: 0.5rem 1rem;
+  height: var(--qbit-banner-height, $banner-height);
+  padding: 0 1rem;
   overflow: hidden;
   background: var(--qbit-accent);
   text-align: center;
   text-decoration: none;
   font-family: var(--qbit-font-mono);
-  font-size: 0.8rem;
+  font-size: 13px;
   font-weight: 600;
-  line-height: 1.25rem;
+  line-height: 1.6;
+  transition: background-color 0.15s ease;
 
   &,
   &:hover,
@@ -42,6 +80,18 @@ $subnav-height: 44px; // explorer-owned section bar; not a vendored token
   &:visited {
     color: #fff;
     text-decoration: none;
+  }
+
+  &:hover {
+    background: var(--qbit-accent-hover);
+  }
+
+  // the global accent ring would vanish on the accent banner: white, inset
+  // (the banner is the top edge of the page). !important to beat the
+  // global :focus-visible ring's
+  &:focus-visible {
+    outline-color: #fff !important;
+    outline-offset: -4px;
   }
 
   .qbit-banner-text {
@@ -54,15 +104,14 @@ $subnav-height: 44px; // explorer-owned section bar; not a vendored token
 .qbit-bar-wrap {
   position: relative;
   z-index: 2; // above the fixed menu backdrop (z-index 1) within the
-  // header's z-100 stacking context
+  // header's z-101 stacking context
   width: 100%;
   background: var(--qbit-paper);
-  border-bottom: 1px solid rgba(16, 20, 18, 0.08);
+  border-bottom: 1px solid var(--qbit-line);
 }
 
 // exactly three desktop children (logo | nav | socials): space-between alone
-// seats the nav in the free space with equal logo→nav / nav→socials gaps,
-// matching the measured qbit.org row (computed margins all 0)
+// seats the nav in the free space with equal logo→nav / nav→socials gaps
 .qbit-bar {
   display: flex;
   align-items: center;
@@ -104,71 +153,80 @@ $subnav-height: 44px; // explorer-owned section bar; not a vendored token
 .qbit-links {
   display: inline-flex;
   align-items: center;
-  column-gap: 1.75rem;
+  column-gap: 2.4px;
   font-family: var(--qbit-font-mono);
   font-size: 13px;
-
-  @media (max-width: 1099.98px) {
-    column-gap: 1.25rem;
-  }
 
   @media (max-width: $mobile-breakpoint) {
     display: none;
   }
 }
 
+// qbit.org's menu items: 36px mono uppercase, ink; hover and open turn
+// green, the current page's link (and the group holding it) is green and
+// underlined, never colour alone
 .qbit-link {
-  color: rgb(7 17 11 / 74%);
+  display: inline-flex;
+  align-items: center;
+  height: 36px;
+  padding: 0 11.2px;
+  color: var(--qbit-ink);
+  font-family: var(--qbit-font-mono);
+  font-size: 13px;
+  font-weight: 450;
+  letter-spacing: 0.02em;
   text-transform: uppercase;
   text-decoration: none;
   white-space: nowrap;
+  transition: color 0.15s ease;
 
   &:visited {
-    color: rgb(7 17 11 / 74%);
+    color: var(--qbit-ink);
   }
 
   &:hover,
-  &:focus {
-    color: #07110b;
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.32em;
+  &:focus,
+  &[aria-expanded='true'] {
+    color: $accent-ink;
+    text-decoration: none;
   }
 
   &.active,
   &.active:visited,
   &.active:hover,
   &.active:focus {
-    color: var(--qbit-accent);
+    color: $accent-ink;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.32em;
   }
 }
 
 // qbit.org's header dropdowns (contract `items` groups): the trigger reads as
-// a .qbit-link, the panel is left-aligned under it with an icon per link
+// a .qbit-link, the panel hangs centred under it
 .qbit-group {
   position: relative;
 }
 
 .qbit-group-trigger {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.25rem;
-  padding: 0;
+  gap: 3.2px;
+  margin: 0;
   border: 0;
   background: transparent;
-  font: inherit;
+  line-height: normal;
   cursor: pointer;
 }
 
 .qbit-group-chevron {
-  width: 14px;
-  height: 14px;
+  width: 1em;
+  height: 1em;
+  flex: none;
   fill: none;
   stroke: currentColor;
   stroke-width: 2;
   stroke-linecap: round;
   stroke-linejoin: round;
-  transition: transform 150ms ease;
+  transition: transform 0.2s $ease;
 
   &.open {
     transform: rotate(180deg);
@@ -179,9 +237,10 @@ $subnav-height: 44px; // explorer-owned section bar; not a vendored token
 .qbit-group-panel {
   position: absolute;
   top: 100%;
-  left: 0;
+  left: 50%;
   z-index: 3;
-  padding-top: 0.75rem;
+  padding-top: 13px;
+  transform: translateX(-50%);
 
   &[hidden] {
     display: none;
@@ -189,13 +248,13 @@ $subnav-height: 44px; // explorer-owned section bar; not a vendored token
 
   ul {
     display: grid;
-    min-width: 11rem;
+    min-width: 15rem;
     margin: 0;
-    padding: 0.375rem 0;
+    padding: 6.4px;
     list-style: none;
     border: 1px solid var(--qbit-line);
-    background: var(--qbit-paper);
-    box-shadow: 0 18px 44px rgb(7 17 11 / 12%);
+    background: $panel;
+    box-shadow: $shadow-menu;
   }
 }
 
@@ -203,35 +262,55 @@ $subnav-height: 44px; // explorer-owned section bar; not a vendored token
   display: flex;
   align-items: center;
   gap: 0.625rem;
-  padding: 0.5rem 1rem;
+  padding: 8.8px 11.2px;
+  border-left: 2px solid transparent;
   font-family: var(--qbit-font-mono);
-  font-size: 13px;
-  text-transform: uppercase;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.6;
   text-decoration: none;
   white-space: nowrap;
-  color: rgb(7 17 11 / 74%);
+  color: var(--qbit-ink);
+  transition: background-color 0.12s ease, border-color 0.12s ease;
 
   &:visited {
-    color: rgb(7 17 11 / 74%);
+    color: var(--qbit-ink);
+  }
+
+  .qbit-nav-icon {
+    color: var(--qbit-muted);
   }
 
   &:hover,
   &:focus {
-    color: #07110b;
-    background: var(--qbit-surface);
+    color: var(--qbit-ink);
+    background: $green-wash;
+    border-left-color: var(--qbit-accent);
     text-decoration: none;
+
+    .qbit-nav-icon {
+      color: $accent-ink;
+    }
+  }
+
+  &:focus-visible {
+    outline-offset: -2px;
   }
 
   &.active,
   &.active:visited,
   &.active:hover {
-    color: var(--qbit-accent);
+    color: $accent-ink;
+    border-left-color: var(--qbit-accent);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.32em;
   }
 }
 
 .qbit-nav-icon {
-  width: 14px;
-  height: 14px;
+  width: 16px;
+  height: 16px;
   flex: none;
   fill: none;
   stroke: currentColor;
@@ -240,22 +319,23 @@ $subnav-height: 44px; // explorer-owned section bar; not a vendored token
   stroke-linejoin: round;
 }
 
-// mobile: each group is a heading over its indented links
+// mobile: each group is a label over its links
 .qbit-mobile-group {
   display: grid;
-  gap: 0.125rem;
-
-  .qbit-mobile-eyebrow {
-    padding-top: 0.5rem;
-  }
 }
 
 .qbit-mobile-group-link {
   gap: 0.625rem;
-  padding-left: 0.75rem;
+
+  .qbit-nav-icon {
+    color: var(--qbit-muted);
+  }
 }
 
-// qbit theming shared by the subnav search and the mobile panel search
+// qbit theming shared by the subnav search and the mobile panel search: the
+// global field (square hairline, mono) and search button (solid accent), at
+// the brand's heights and on the panel rather than the well, which would
+// sink into the paper chrome
 .qbit-subnav-search,
 .qbit-mobile-search {
   ::ng-deep {
@@ -268,40 +348,25 @@ $subnav-height: 44px; // explorer-owned section bar; not a vendored token
     }
 
     .form-control {
-      background: var(--qbit-paper);
-      color: var(--qbit-ink);
-      border: 1px solid var(--qbit-line);
-      border-radius: 0; // qbit contract: square corners
+      height: 46px;
+      padding: 0 14px;
       text-overflow: ellipsis;
 
-      &::placeholder {
-        color: var(--qbit-muted);
-        opacity: 0.75;
-        text-overflow: ellipsis;
+      &,
+      &:focus {
+        background: $panel;
       }
 
-      &:focus {
-        background: var(--qbit-paper);
-        color: var(--qbit-ink);
-        border-color: var(--qbit-accent);
-        box-shadow: none;
+      &::placeholder {
+        text-overflow: ellipsis;
       }
     }
 
     .btn-purple {
-      background-color: var(--qbit-accent);
-      border-color: var(--qbit-accent);
-      border-radius: 0; // qbit contract: square corners
-      color: #fff;
+      height: 46px;
 
-      &:hover,
-      &:focus,
-      &.focus,
-      &:not(:disabled):not(.disabled):active {
-        background-color: var(--qbit-accent-hover);
-        border-color: var(--qbit-accent-hover);
-        color: #fff;
-        box-shadow: none;
+      &:disabled {
+        opacity: 0.4;
       }
     }
   }
@@ -310,28 +375,26 @@ $subnav-height: 44px; // explorer-owned section bar; not a vendored token
 .qbit-social {
   display: inline-flex;
   align-items: center;
-  column-gap: 0.35rem;
+  column-gap: 5.6px;
 
   a {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 3rem;
-    min-width: 2.7rem;
+    display: inline-grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
     color: var(--qbit-ink);
-    opacity: 0.8;
     text-decoration: none;
+    transition: color 0.15s ease;
 
     &:hover,
     &:focus {
-      color: var(--qbit-ink);
-      opacity: 1;
+      color: $accent-ink;
     }
   }
 
   svg {
-    height: 1.35rem;
-    width: 1.35rem;
+    height: 22px;
+    width: 22px;
     fill: currentColor;
   }
 
@@ -340,38 +403,63 @@ $subnav-height: 44px; // explorer-owned section bar; not a vendored token
   }
 }
 
+// the brand's square burger: a 40px hairline box, two strokes that turn
+// into a cross while the menu is open
 .qbit-hamburger {
   display: none;
+  position: relative;
+  flex: none;
   margin-left: auto;
-  height: 2.75rem;
-  width: 2.75rem;
-  padding: 0.65rem;
-  border: 0;
+  height: 40px;
+  width: 40px;
+  padding: 0;
+  border: 1px solid var(--qbit-line);
+  border-radius: 0;
   background: transparent;
   color: var(--qbit-ink);
   cursor: pointer;
-  align-items: center;
-  justify-content: center;
 
   span {
-    display: block;
-    height: 2px;
-    width: 16px;
-    border-radius: 999px;
+    position: absolute;
+    left: 11px;
+    right: 11px;
+    height: 1.5px;
     background: currentColor;
+    transition: transform 0.2s $ease, opacity 0.2s $ease;
 
-    + span {
-      margin-top: 0.12rem;
+    &:nth-child(1) {
+      top: 13px;
+    }
+
+    &:nth-child(2) {
+      top: 19px;
+    }
+
+    &:nth-child(3) {
+      top: 25px;
     }
   }
 
-  &:focus-visible {
-    outline: 2px solid var(--qbit-accent);
-    outline-offset: 2px;
+  &[aria-expanded='true'] span {
+    &:nth-child(1) {
+      transform: translateY(6px) rotate(45deg);
+    }
+
+    &:nth-child(2) {
+      opacity: 0;
+    }
+
+    &:nth-child(3) {
+      transform: translateY(-6px) rotate(-45deg);
+    }
+  }
+
+  &:hover {
+    color: $accent-ink;
   }
 
   @media (max-width: $mobile-breakpoint) {
-    display: inline-grid;
+    display: block;
   }
 }
 
@@ -381,41 +469,43 @@ $subnav-height: 44px; // explorer-owned section bar; not a vendored token
   @media (max-width: $mobile-breakpoint) {
     &.open {
       display: grid;
-      gap: 0.9rem;
+      gap: 0.5rem;
       position: absolute;
       top: 100%;
       left: 0;
       right: 0;
       // 100dvh minus banner + bar: the worst case is the page at scroll 0
-      // with both fully in view above the panel's anchor (the non-sticky
-      // header only ever sits higher up once scrolled, freeing more room),
-      // so the open panel never extends past the viewport bottom
+      // with both fully in view above the panel's anchor (once scrolled the
+      // banner is gone and the pinned row sits at the top, freeing more
+      // room), so the open panel never extends past the viewport bottom
       max-height: calc(100dvh - var(--qbit-banner-height, $banner-height) - var(--qbit-header-height, $header-height));
       overflow-y: auto;
       overscroll-behavior: contain; // panel scroll must not chain to the body
       background: var(--qbit-paper);
-      border-top: 1px solid rgb(16 20 18 / 8%);
-      box-shadow: 0 18px 44px rgb(7 17 11 / 12%);
-      padding: 0.9rem max(1.25rem, calc((100% - #{$header-max-width}) / 2 + 1.25rem)) 0.2rem max(1.25rem, calc((100% - #{$header-max-width}) / 2 + 1.25rem));
+      border-top: 1px solid var(--qbit-line);
+      border-bottom: 1px solid var(--qbit-line);
+      box-shadow: $shadow-menu;
+      padding: 1rem max(1.25rem, calc((100% - #{$header-max-width}) / 2 + 1.25rem)) 1.5rem max(1.25rem, calc((100% - #{$header-max-width}) / 2 + 1.25rem));
     }
   }
 }
 
 .qbit-mobile-links {
   display: grid;
-  gap: 0.125rem;
 }
 
+// qbit.org's mobile menu rows: mono 15px over a bottom hairline
 .qbit-mobile-link {
   display: flex;
   align-items: center;
-  min-height: 2.6rem;
+  padding: 12px 0;
   border-bottom: 1px solid var(--qbit-line);
   font-family: var(--qbit-font-mono);
-  font-weight: 600;
-  text-transform: uppercase;
+  font-size: 15px;
+  line-height: 1.6;
   text-decoration: none;
   color: var(--qbit-ink);
+  transition: color 0.15s ease;
 
   &:visited {
     color: var(--qbit-ink);
@@ -423,74 +513,78 @@ $subnav-height: 44px; // explorer-owned section bar; not a vendored token
 
   &:hover,
   &:focus {
-    color: var(--qbit-accent);
+    color: $accent-ink;
     text-decoration: none;
+
+    .qbit-nav-icon {
+      color: $accent-ink;
+    }
+  }
+
+  &:focus-visible {
+    outline-offset: -2px;
   }
 
   &.active,
   &.active:visited {
-    color: var(--qbit-accent);
+    color: $accent-ink;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.32em;
   }
 }
 
 .qbit-mobile-explorer {
   display: grid;
-  gap: 0.125rem;
-
-  // subordinate the section rows to the qbit site links above them, echoing
-  // the desktop hierarchy (tier-1 ink, sections muted); active keeps accent
-  .qbit-mobile-link {
-    font-size: 13px;
-    color: var(--qbit-muted);
-
-    &:visited {
-      color: var(--qbit-muted);
-    }
-
-    &:hover,
-    &:focus {
-      color: var(--qbit-accent);
-    }
-
-    &.active,
-    &.active:visited {
-      color: var(--qbit-accent);
-    }
-  }
 }
 
+// qbit.org's panel and mobile menu labels
 .qbit-mobile-eyebrow {
-  padding-bottom: 0.25rem;
+  padding: 19.2px 0 3.2px;
   font-family: var(--qbit-font-mono);
   font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  line-height: 1.6;
   text-transform: uppercase;
-  color: var(--qbit-muted);
+  color: $soft;
 }
 
+// the network switch as the brand's segmented control: one hairline box,
+// the pressed segment accent-soft with green text
 .qbit-mobile-networks {
   display: flex;
   flex-wrap: wrap;
-  column-gap: 1.1rem;
-  row-gap: 0.45rem;
-  align-items: center;
+  align-items: stretch;
+  justify-self: start;
+  margin-top: 1rem;
+  border: 1px solid var(--qbit-line);
+  background: $panel;
   font-family: var(--qbit-font-mono);
   font-size: 13px;
+  font-weight: 600;
 
   a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 34px;
+    padding: 0 12.8px;
     color: var(--qbit-muted);
-    text-transform: uppercase;
     text-decoration: none;
+    transition: color 0.15s ease, background-color 0.15s ease;
 
     &:hover,
     &:focus {
       color: var(--qbit-ink);
     }
 
+    &:focus-visible {
+      outline-offset: -2px;
+    }
+
     &.active {
-      color: var(--qbit-accent);
-      font-weight: 600;
+      background: var(--accent-soft, rgb(26 181 83 / 20%));
+      color: $accent-ink;
     }
   }
 }
@@ -498,24 +592,31 @@ $subnav-height: 44px; // explorer-owned section bar; not a vendored token
 .qbit-mobile-social {
   display: inline-flex;
   justify-content: flex-start;
+  margin-left: -9px; // the icon boxes' inset: the first glyph sits on the rail
 
   @media (max-width: $mobile-breakpoint) {
     display: inline-flex;
   }
 }
 
-// explorer section nav: slim second tier styled from the same design tokens;
-// the ONLY pinned chrome (tier-1 scrolls away like qbit.org), so it must
-// paint over passing content. Below the mobile breakpoint the sections live
-// in the hamburger panel instead (.qbit-mobile-explorer), unless
-// QBIT_SITE_CHROME is off and there is no such panel
+// explorer section bar: qbit.org's sub-nav row, pinned under the pinned
+// header row (or at the top without it), so it must paint over passing
+// content. Below the mobile breakpoint the sections live in the hamburger
+// panel instead (.qbit-mobile-explorer), unless QBIT_SITE_CHROME is off and
+// there is no such panel
 .qbit-subnav {
   position: sticky;
   position: -webkit-sticky;
-  top: 0;
+  top: calc(var(--qbit-header-height, #{$header-height}) + 1px);
   z-index: 100;
   background: var(--qbit-paper);
   border-bottom: 1px solid var(--qbit-line);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  &.qbit-subnav-only {
+    top: 0;
+  }
 
   @media (max-width: $mobile-breakpoint) {
     display: none;
@@ -547,15 +648,14 @@ $subnav-height: 44px; // explorer-owned section bar; not a vendored token
 .qbit-subnav-inner {
   display: flex;
   align-items: center;
-  // 0.6rem seats the right cluster (badge | network | search); the links
-  // strip is fenced off from it by the badge's auto margin instead
-  column-gap: 0.6rem;
+  // seats the right cluster (badge | network | search); the links strip is
+  // fenced off from it by the badge's auto margin instead
+  column-gap: 0.5rem;
   min-height: $subnav-height;
   max-width: var(--qbit-header-max-width, $header-max-width);
   margin: 0 auto;
-  // symmetric 1.25rem: the first label shares the logo's left rail; the solid
-  // search button lands on the optical right rail (tier-1's icon buttons get
-  // a ~12px discount from their internal padding, a solid block gets none)
+  // symmetric 1.25rem: the first label's text shares the logo's left rail
+  // (the links' own 10.4px inset is pulled back by the strip's margin)
   padding: 0 1.25rem;
 }
 
@@ -563,11 +663,11 @@ $subnav-height: 44px; // explorer-owned section bar; not a vendored token
   display: flex;
   align-items: stretch;
   align-self: stretch;
-  column-gap: 1.5rem;
   min-width: 0;
-  // narrow desktop windows: keep the single 44px row and let the strip pan;
-  // the search sits outside this scroll container so its suggestion dropdown
-  // is never clipped by it
+  margin-left: -10.4px;
+  // narrow desktop windows: keep the single row and let the strip pan; the
+  // search sits outside this scroll container so its suggestion dropdown is
+  // never clipped by it
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scrollbar-width: none;
@@ -577,21 +677,21 @@ $subnav-height: 44px; // explorer-owned section bar; not a vendored token
   }
 }
 
+// qbit.org's sub-nav links: mono 13px/600 muted; hover a 2px hairline
+// underline, the current section ink over a 2px accent underline
 .qbit-subnav-link {
   display: inline-flex;
   align-items: center;
   flex-shrink: 0;
-  // matching transparent top border keeps the label optically centered
-  border-top: 2px solid transparent;
+  padding: 2px 10.4px 0;
   border-bottom: 2px solid transparent;
   font-family: var(--qbit-font-mono);
   font-size: 13px;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+  font-weight: 600;
   text-decoration: none;
   white-space: nowrap;
   color: var(--qbit-muted);
-  transition: color 150ms ease, border-color 150ms ease;
+  transition: color 0.15s ease, border-color 0.15s ease;
 
   &:visited {
     color: var(--qbit-muted);
@@ -600,13 +700,13 @@ $subnav-height: 44px; // explorer-owned section bar; not a vendored token
   &:hover,
   &:focus {
     color: var(--qbit-ink);
+    border-bottom-color: var(--qbit-line);
     text-decoration: none;
   }
 
   &:focus-visible {
-    // same accent ring as the hamburger; inset so the pannable strip
-    // (overflow-x: auto) never clips it
-    outline: 2px solid var(--qbit-accent);
+    // the global ring, inset so the pannable strip (overflow-x: auto)
+    // never clips it
     outline-offset: -2px;
   }
 
@@ -614,52 +714,85 @@ $subnav-height: 44px; // explorer-owned section bar; not a vendored token
   &.active:visited,
   &.active:hover,
   &.active:focus {
-    color: var(--qbit-accent);
+    color: var(--qbit-ink);
     border-bottom-color: var(--qbit-accent);
   }
 }
 
-// tier-1 carries no connection signal anymore (pure replica, no logo
-// dimming): this badge is the sole offline/reconnecting indicator. The span
-// always renders (empty while connected) so its auto margin reliably
-// right-aligns the badge | network | search cluster in the 44px row
+// the sole offline/reconnecting indicator on desktop, as the brand's warn
+// tag. The span always renders (empty while connected) so its auto margin
+// reliably right-aligns the badge | network | search cluster
 .connection-badge {
   display: inline-flex;
   align-items: center;
   margin-left: auto;
   white-space: nowrap;
-
-  .badge {
-    font-size: 9px;
-  }
 }
 
-// network selector, compacted to sit in the 44px section bar; ≤919px the
-// whole subnav is hidden and the mobile panel's networks group takes over
+// the brand's tag, in its warn colours: hairline box, mono uppercase
+.connection-badge .badge,
+.qbit-mobile-connection .badge {
+  padding: 3.2px 8px;
+  border: 1px solid rgb(255 180 90 / 40%);
+  border-radius: 0;
+  background: var(--warn-wash, rgb(255 180 90 / 14%));
+  color: $warn;
+  font-family: var(--qbit-font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.6;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+// network selector: a square hairline control at the search field's small
+// height; below the breakpoint the whole subnav is hidden and the mobile panel's networks
+// switch takes over
 .qbit-network-dropdown {
   flex-shrink: 0;
 
-  .dropdown-toggle {
-    width: 56px;
+  .dropdown-toggle-split {
+    width: 52px;
     height: 34px; // matches the subnav search input
-    background: var(--qbit-paper);
+    padding: 0;
+    background: $panel;
     border: 1px solid var(--qbit-line);
     border-radius: 0; // qbit contract: square corners
     color: var(--qbit-ink);
+    transition: border-color 0.15s ease, color 0.15s ease;
 
     &:hover,
     &:focus,
+    &[aria-expanded='true'],
     &:not(:disabled):not(.disabled):active {
-      background: var(--qbit-surface);
+      background: $panel;
       border-color: var(--qbit-accent);
-      color: var(--qbit-ink);
+      color: $accent-ink;
       box-shadow: none;
     }
+  }
+
+  // the global menu panel and rows (green-wash hover with its 2px accent
+  // bar); the current network keeps the bar, on the pressed accent-soft
+  .dropdown-menu {
+    margin-top: 9px; // flush under the section bar's hairline
+    padding: 6.4px;
   }
 
   .dropdown-item {
     display: flex;
     align-items: center;
+    padding: 6.4px 11.2px;
+    font-family: var(--qbit-font-mono);
+    font-size: 14px;
+    font-weight: 600;
+
+    &.active,
+    &:active {
+      background: var(--accent-soft, rgb(26 181 83 / 20%));
+      box-shadow: inset 2px 0 0 var(--qbit-accent);
+      color: $accent-ink;
+    }
   }
 }
 
@@ -668,41 +801,37 @@ $subnav-height: 44px; // explorer-owned section bar; not a vendored token
   min-width: 160px;
   max-width: 400px; // fits the full placeholder at 13px
 
-  // compact the embedded search form to fit the 44px section bar
+  // the brand's small field and button (34px, mono 13px) in the section bar
   ::ng-deep {
     .form-control {
       height: 34px;
+      padding: 0 10px;
       font-size: 13px;
-      border-radius: 0; // qbit contract: square corners
     }
 
     .btn-purple {
       height: 34px;
       padding-top: 0.25rem;
       padding-bottom: 0.25rem;
-      border-radius: 0; // qbit contract: square corners
     }
 
     // the suggestion panel is a fixed 410px — wider than this compact form —
     // and the form hugs the container's right edge, so hang the panel from
-    // the input's right edge to keep it on-screen; 40px = 34px input + 6px,
-    // flush under the subnav's bottom hairline
+    // the input's right edge to keep it on-screen, flush under the section
+    // bar's hairline: (52px bar - 34px input) / 2 + 1px below the input
     .dropdown-menu {
-      top: 40px;
+      top: calc(100% + 10px);
       left: auto;
       right: 0;
       margin-top: 0;
-      border-radius: 0; // qbit contract: square corners
     }
   }
 }
 
 @media (min-width: ($mobile-breakpoint + 1px)) and (max-width: 1199.98px) {
-  .qbit-subnav-links {
-    column-gap: 1rem;
-  }
-
   .qbit-subnav-link {
+    padding-left: 8px;
+    padding-right: 8px;
     font-size: 12px;
   }
 
@@ -718,11 +847,16 @@ $subnav-height: 44px; // explorer-owned section bar; not a vendored token
     display: block;
     position: fixed;
     inset: 0;
-    z-index: 1; // under .qbit-bar-wrap (z-index 2) in the root stacking context
+    z-index: 1; // under .qbit-bar-wrap (z-index 2) in the header's context
     border: 0;
     padding: 0;
-    background: rgb(255 255 255 / 55%);
+    background: rgb(7 17 11 / 55%);
     cursor: default;
+  }
+
+  // it fills the viewport: inset the global ring, which would sit off-screen
+  &:focus-visible {
+    outline-offset: -2px;
   }
 }
 
@@ -734,8 +868,7 @@ main {
 // mobile-only stand-in for the subnav's connection badge (the subnav is
 // hidden below the breakpoint); exists in the DOM only while disconnected
 // fixed bottom toast: out of document flow (so it can never add scroll slack
-// or shift the chrome mid-outage) and visible at any scroll depth, unlike the
-// header region it used to sit under
+// or shift the chrome mid-outage) and visible at any scroll depth
 .qbit-mobile-connection {
   display: none;
 
@@ -747,32 +880,32 @@ main {
     right: 0;
     bottom: 0;
     z-index: 99;
-    padding: 0.25rem 0;
-    background: var(--qbit-surface);
+    padding: 0.375rem 0;
+    background: var(--qbit-paper);
     border-top: 1px solid var(--qbit-line);
-
-    .badge {
-      font-size: 9px;
-    }
   }
 }
 
 // empty sidenav to push the footer down the screen. Height subtracts ALL the
-// in-flow chrome above it (the non-sticky banner + bar still occupy document
-// flow even though they scroll away) so short pages never get forced scroll
-// slack; top pins below whatever is sticky (nothing on mobile, the 44px
-// section bar on desktop)
+// in-flow chrome above it (the banner scrolls away but still occupies
+// document flow) so short pages never get forced scroll slack; top pins
+// below whatever is pinned
 .empty-sidenav {
   z-index: 1;
   background-color: transparent;
   width: 0px;
-  height: calc(100vh - #{$banner-height} - #{$header-height});
+  height: calc(100vh - var(--qbit-banner-height, #{$banner-height}) - var(--qbit-chrome-pinned));
   position: sticky;
-  top: 0;
+  top: var(--qbit-chrome-pinned);
   padding-bottom: 20px;
+}
 
-  @media (min-width: ($mobile-breakpoint + 1px)) {
-    height: calc(100vh - #{$banner-height} - #{$header-height} - #{$subnav-height});
-    top: #{$subnav-height};
+// without qbit.org's header only the section bar is in flow above it: one
+// row on desktop, the links row over the search row below the breakpoint
+:host-context(.no-qbit-chrome) .empty-sidenav {
+  height: calc(100vh - #{$subnav-height} - 1px);
+
+  @media (max-width: $mobile-breakpoint) {
+    height: calc(100vh - 2 * #{$subnav-height});
   }
 }

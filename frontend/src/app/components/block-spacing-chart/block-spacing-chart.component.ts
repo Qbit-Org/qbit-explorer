@@ -4,6 +4,7 @@ import { of, Subscription } from 'rxjs';
 import { catchError } from 'rxjs/operators';
 import { ApiService } from '@app/services/api.service';
 import { BlockSpacingResponse } from '@interfaces/node-api.interface';
+import { chartVars, seriesColors } from '@app/shared/chart-theme';
 
 @Component({
   selector: 'app-block-spacing-chart',
@@ -68,10 +69,6 @@ export class BlockSpacingChartComponent implements OnInit, OnDestroy {
         containLabel: true,
       },
       title: data.length === 0 ? {
-        textStyle: {
-          color: 'grey',
-          fontSize: 15,
-        },
         text: $localize`No data to display yet. Try again later.`,
         left: 'center',
         top: 'center',
@@ -82,21 +79,16 @@ export class BlockSpacingChartComponent implements OnInit, OnDestroy {
         axisPointer: {
           type: 'line',
         },
-        backgroundColor: 'rgba(17, 19, 31, 1)',
-        borderRadius: 4,
-        shadowColor: 'rgba(0, 0, 0, 0.5)',
         textStyle: {
-          color: 'var(--tooltip-grey)',
           align: 'left',
         },
-        borderColor: '#000',
         formatter: (ticks: any): string => {
           const tick = ticks[0];
           const date = new Date(tick.data.value[0]).toLocaleTimeString(this.locale, { month: 'short', day: 'numeric', hour: 'numeric', minute: 'numeric' });
           return `
-            <b style="color: white;">${$localize`:@@block.height:Height`} ${tick.data.height}</b><br>
+            <b style="color: var(--ink);">${$localize`:@@block.height:Height`} ${tick.data.height}</b><br>
             ${date}<br>
-            <b style="color: white;">${tick.data.value[1]} s</b>
+            <b style="color: var(--ink);">${tick.data.value[1]} s</b>
           `;
         },
       },
@@ -104,28 +96,14 @@ export class BlockSpacingChartComponent implements OnInit, OnDestroy {
         type: 'time',
         splitNumber: 4,
         axisLabel: {
-          color: 'var(--transparent-fg)',
           hideOverlap: true,
-        },
-        axisLine: {
-          lineStyle: {
-            color: 'var(--transparent-fg)',
-          },
         },
       },
       yAxis: data.length === 0 ? undefined : {
         type: 'value',
         splitNumber: 3,
         axisLabel: {
-          color: 'var(--transparent-fg)',
           formatter: (value: number): string => `${Math.round(value)}s`,
-        },
-        splitLine: {
-          lineStyle: {
-            type: 'dotted',
-            color: 'var(--transparent-fg)',
-            opacity: 0.25,
-          },
         },
       },
       series: data.length === 0 ? undefined : [
@@ -136,7 +114,7 @@ export class BlockSpacingChartComponent implements OnInit, OnDestroy {
           data: data,
           lineStyle: {
             width: 2,
-            color: '#2486eb',
+            color: seriesColors.greenLine,
           },
           markLine: {
             silent: true,
@@ -144,13 +122,13 @@ export class BlockSpacingChartComponent implements OnInit, OnDestroy {
             animation: false,
             lineStyle: {
               type: 'dashed',
-              color: '#FFB300',
+              color: seriesColors.amber,
               width: 1,
-              opacity: 0.75,
+              opacity: 1,
             },
             label: {
               position: 'insideEndTop',
-              color: 'var(--transparent-fg)',
+              color: chartVars.text,
               fontSize: 10,
               formatter: (): string => `${$localize`:@@difficulty-box.target:target`} ${response.targetSpacing}s`,
             },

@@ -62,7 +62,9 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
   <meta name="msapplication-TileColor" content="#000000">
   <meta name="msapplication-config" content="/resources/favicons/browserconfig.xml">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#101412">
+  <!-- dark-only site: the browser's own scrollbars and form controls too -->
+  <meta name="color-scheme" content="dark">
   <meta name="application-name" content="qbit Explorer">
   <!-- END FAVICONS -->
 
@@ -74,7 +76,8 @@
        generate-config.js from the vendored design contract
        (src/resources/qbit-design/{tokens,nav}.json) via the --pb-* :root
        style and the banner span; the literals below are FALLBACKS for that
-       injection failing and mirror the contract at commit time.
+       injection failing and mirror the contract's dark palette (colorDark;
+       the site is dark-only) at commit time.
        Font: 'Geist Mono' is declared in styles.scss with font-display: swap,
        so until its woff2 arrives the fallback mono stack below renders. The
        banner is a fixed-min-height single centered nowrap line, so the swap
@@ -90,7 +93,7 @@
       display: flex;
       flex-direction: column;
       overflow: hidden;
-      background: var(--pb-paper, #fff); /* color.paper */
+      background: var(--pb-paper, #101412); /* colorDark.paper */
     }
     /* mirrors master-page .qbit-banner */
     .no-qbit-chrome #qbit-preboot .qbit-preboot-banner,
@@ -104,10 +107,10 @@
       min-height: var(--pb-banner-h, 36px); /* header.bannerHeightPx */
       padding: 0.5rem 1rem;
       overflow: hidden;
-      background: var(--pb-accent, #1ab553); /* color.accent */
+      background: var(--pb-accent, #1ab553); /* colorDark.accent */
       color: #fff;
       font-family: var(--pb-mono, 'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace); /* font.mono */
-      font-size: 0.8rem;
+      font-size: 13px;
       font-weight: 600;
       line-height: 1.25rem;
       text-align: center;
@@ -120,8 +123,8 @@
     }
     /* mirrors master-page .qbit-bar-wrap / .qbit-bar */
     #qbit-preboot .qbit-preboot-bar-wrap {
-      background: var(--pb-paper, #fff); /* color.paper */
-      border-bottom: 1px solid rgba(16, 20, 18, 0.08); /* color.ink at 8% */
+      background: var(--pb-paper, #101412); /* colorDark.paper */
+      border-bottom: 1px solid var(--pb-line, #2c3530); /* colorDark.line */
     }
     #qbit-preboot .qbit-preboot-bar {
       display: flex;
@@ -141,7 +144,7 @@
        annotated breakpoint is rewritten from tokens.json by
        generate-config.js; 640px is qbit.org's own root-font step, not a
        contract token */
-    @media (max-width: 879px) /* header.mobileBreakpointPx */ {
+    @media (max-width: 919px) /* header.mobileBreakpointPx */ {
       #qbit-preboot .qbit-preboot-bar img {
         height: 28px;
       }
@@ -160,8 +163,8 @@
     #qbit-preboot .qbit-preboot-spinner {
       width: 28px;
       height: 28px;
-      border: 2px solid var(--pb-line, #dce7e0); /* color.line */
-      border-top-color: var(--pb-accent, #1ab553); /* color.accent */
+      border: 2px solid var(--pb-line, #2c3530); /* colorDark.line */
+      border-top-color: var(--pb-accent, #1ab553); /* colorDark.accent */
       border-radius: 50%;
       animation: qbit-preboot-spin 0.9s linear infinite;
     }
@@ -177,9 +180,9 @@
 </head>
 
 <body>
-  <!-- Pre-bootstrap skeleton: tier-1 qbit chrome (accent banner + white
-       header bar with the logo) over a paper-white page, so full-document
-       navigations from/to qbit.org never flash the explorer's dark theme.
+  <!-- Pre-bootstrap skeleton: tier-1 qbit chrome (accent banner + dark
+       paper header bar with the logo) over the dark paper page, so
+       full-document navigations from/to qbit.org never flash a white page.
        Removal mechanism: main.ts bootstraps AppComponent (selector
        <app-root>) on DOMContentLoaded, and Angular empties the host
        element's existing children when it renders into it — everything in

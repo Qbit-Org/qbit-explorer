@@ -23,8 +23,8 @@
     stroke-linejoin: round;
 
     &.minute {
-      fill:#80C2E1;
-      stroke:#80C2E1;
+      fill: var(--ink);
+      stroke: var(--ink);
       stroke-width: 2px;
     }
 
@@ -38,7 +38,7 @@
   .tick {
     transform-origin: center;
     fill: none;
-    stroke: white;
+    stroke: var(--ink);
     stroke-width: 2px;
     stroke-linecap: butt;
 
@@ -59,11 +59,14 @@
 
   .dial-segment {
     fill: none;
-    stroke: white;
+    stroke: var(--ink);
     stroke-width: 2px;
   }
 
   .dial-gradient-img {
     transform-origin: center;
+    // the dial image is mempool purple (#8f5ff6); this lands it on the brand
+    // green (#1ab553 → rgb(28,182,82)) without touching the binary asset
+    filter: hue-rotate(231deg) saturate(0.8) brightness(1.22);
   }
 }

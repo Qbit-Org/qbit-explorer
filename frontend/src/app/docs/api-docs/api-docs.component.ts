@@ -68,7 +68,7 @@ export class ApiDocsComponent implements OnInit, AfterViewInit {
       if( fragment ) {
         this.openEndpointContainer( fragment );
         if (document.getElementById( fragment )) {
-          const vOffset = ( window.innerWidth <= 992 ) ? 100 : 60;
+          const vOffset = this.anchorOffset();
           window.scrollTo({
             top: document.getElementById( fragment ).offsetTop - vOffset
           });
@@ -138,9 +138,25 @@ export class ApiDocsComponent implements OnInit, AfterViewInit {
     this.desktopDocsNavPosition = ( window.pageYOffset > 115 ) ? 'fixed' : 'relative';
   }
 
+  // where an anchored endpoint lands: under the chrome pinned at the top of
+  // the window (qbit.org's header row, whose banner scrolls away, and the
+  // explorer section bar where it pins), with the gap the page always left
+  private anchorOffset(): number {
+    let pinned = 0;
+    const headerRow = document.querySelector('.qbit-header .qbit-bar-wrap') as HTMLElement | null;
+    if (headerRow) {
+      pinned += headerRow.offsetHeight;
+    }
+    const subnav = document.querySelector('.qbit-subnav') as HTMLElement | null;
+    if (subnav && window.getComputedStyle(subnav).position === 'sticky') {
+      pinned += subnav.offsetHeight;
+    }
+    return pinned + (( window.innerWidth <= 992 ) ? 40 : 16);
+  }
+
   anchorLinkClick( e ) {
     const targetId = e.fragment;
-    const vOffset = ( window.innerWidth <= 992 ) ? 100 : 60;
+    const vOffset = this.anchorOffset();
     window.scrollTo({
       top: document.getElementById( targetId ).offsetTop - vOffset
     });

@@ -1,30 +1,54 @@
+// the global dropdown panel (panel bg, hairline, menu shadow, square) and
+// rows (green-wash hover with a 2px accent bar); group labels as the brand's
+// panel labels, rows in its mono
 .card-title {
-  color: var(--title-fg);
-  font-size: 10px;
-  margin-bottom: 4px;
-  font-size: 1rem;
-
-  margin-left: 10px;
+  margin: 0;
+  padding: 8.8px 11.2px 5.6px;
+  font-family: var(--qbit-font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  line-height: 1.6;
+  text-transform: uppercase;
+  color: var(--soft, #7d8a82);
 }
 
 .danger {
-  color: var(--red);
+  color: var(--danger, #ff7a6b);
 }
 
 .dropdown-menu {
   position: absolute;
-  top: 42px;
+  top: calc(100% + 4px);
   left: 0px;
-  box-shadow: 0.125rem 0.125rem 0.25rem rgba(0,0,0,0.075);
   width: 100%;
+  margin: 0;
+  padding: 6.4px;
+}
+
+.dropdown-item {
+  padding: 6.4px 11.2px;
+  font-family: var(--qbit-font-mono);
+  font-size: 14px;
+
+  &:focus-visible {
+    outline-offset: -2px;
+  }
+
+  // the matched part of a suggestion
+  ::ng-deep .ngb-highlight {
+    color: var(--accent-ink, var(--qbit-link));
+    font-weight: 600;
+  }
 }
 
 .inactive {
-  opacity: 0.2;
+  opacity: 0.4;
 }
 
 .active {
-  background-color: var(--active-bg);
+  background: var(--green-wash, #152a1c);
+  box-shadow: inset 2px 0 0 var(--qbit-accent);
 }
 
 .pool-logo {

@@ -7,6 +7,7 @@ import { RelativeUrlPipe } from '@app/shared/pipes/relative-url/relative-url.pip
 import { StateService } from '@app/services/state.service';
 import { Address } from '@interfaces/electrs.interface';
 import { formatNumber } from '@angular/common';
+import { chartVars, seriesColors } from '@app/shared/chart-theme';
 
 @Component({
   selector: 'app-addresses-treemap',
@@ -49,7 +50,8 @@ export class AddressesTreemap implements OnChanges {
     const dataItems = data.map(address => ({
       ...address,
       itemStyle: {
-        color: lerpColor('#1E88E5', '#D81B60', address.stats.tx_count / maxTxs),
+        // activity scale: green for few transactions, orange for the most
+        color: lerpColor(seriesColors.green, seriesColors.orange, address.stats.tx_count / maxTxs),
       }
     }));
     this.chartOptions = {
@@ -73,13 +75,6 @@ export class AddressesTreemap implements OnChanges {
           progressive: 100,
           tooltip: {
             show: true,
-            backgroundColor: 'rgba(17, 19, 31, 1)',
-            borderRadius: 4,
-            shadowColor: 'rgba(0, 0, 0, 0.5)',
-            textStyle: {
-              color: '#b1b1b1',
-            },
-            borderColor: '#000',
             formatter: (value): string => {
               if (!value.data.address) {
                 return '';
@@ -88,7 +83,7 @@ export class AddressesTreemap implements OnChanges {
                 <table style="table-layout: fixed;">
                   <tbody>
                     <tr>
-                      <td colspan="2"><b style="color: white; margin-left: 2px">${value.data.address}</b></td>
+                      <td colspan="2"><b style="color: var(--ink); margin-left: 2px">${value.data.address}</b></td>
                     </tr>
                     <tr>
                       <td>Received</td>
@@ -112,7 +107,7 @@ export class AddressesTreemap implements OnChanges {
             }
           },
           itemStyle: {
-            borderColor: 'black',
+            borderColor: chartVars.paper,
             borderWidth: 1,
           },
           breadcrumb: {
