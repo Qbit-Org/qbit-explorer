@@ -37,10 +37,10 @@
     padding: 0px 1px;
     opacity: 0;
     cursor: pointer;
-    color: white;
+    color: var(--ink);
     background: none;
     border: none;
-    border-radius: 0.35em;
+    border-radius: 0;
     pointer-events: all;
     align-self: normal;
   }
@@ -54,8 +54,12 @@
     }
 
     h5 {
-      font-size: 0.8rem;
-      color: white;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
       margin: 0;
       margin-top: 0.5em;
     }
@@ -71,10 +75,11 @@
 
   .filter-tag {
     font-size: 0.9em;
-    background: #181b2daf;
+    background: color-mix(in srgb, var(--paper) 69%, transparent);
     border: solid 1px var(--primary);
-    color: white;
-    border-radius: 0.2rem;
+    color: var(--ink);
+    font-family: var(--font-mono);
+    border-radius: 0;
     padding: 0.2em 0.5em;
     transition: background-color 300ms;
     margin-right: 0.25em;
@@ -82,6 +87,7 @@
 
     &.selected {
       background-color: var(--primary);
+      color: var(--on-accent);
     }
   }
 
@@ -109,18 +115,19 @@
   }
 
   .mode-toggle {
+    font-family: var(--font-mono);
     padding: 0.2em 0.5em;
     pointer-events: all;
     line-height: 1.5;
-    background: #181b2daf;
+    background: color-mix(in srgb, var(--paper) 69%, transparent);
 
     &:first-child {
-      border-top-left-radius: 0.2rem;
-      border-bottom-left-radius: 0.2rem;
+      border-top-left-radius: 0;
+      border-bottom-left-radius: 0;
     }
     &:last-child {
-      border-top-right-radius: 0.2rem;
-      border-bottom-right-radius: 0.2rem;
+      border-top-right-radius: 0;
+      border-bottom-right-radius: 0;
     }
 
     &.blue {
@@ -142,9 +149,9 @@
       }
     }
     &.yellow {
-      border: solid 1px #bf7815;
+      border: solid 1px var(--btc);
       &.active {
-        background: #bf7815;
+        background: var(--btc);
       }
     }
   }
@@ -156,7 +163,7 @@
 
       &:hover {
         opacity: 1;
-        background: #181b2d7f;
+        background: color-mix(in srgb, var(--paper) 50%, transparent);
       }
     }
 
@@ -166,7 +173,7 @@
         background: none;
 
         &:hover {
-          background: #181b2d7f;
+          background: color-mix(in srgb, var(--paper) 50%, transparent);
         }
       }
     }
@@ -178,14 +185,14 @@
       background: none;
 
       &:hover {
-        background: #181b2d7f;
+        background: color-mix(in srgb, var(--paper) 50%, transparent);
       }
     }
   }
 
   &.menu-open {
     pointer-events: all;
-    background: #181b2d7f;
+    background: color-mix(in srgb, var(--paper) 50%, transparent);
   }
 
   &.small {

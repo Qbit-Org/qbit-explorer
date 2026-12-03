@@ -82,51 +82,72 @@ export const contrastMempoolFeeColors = [
   'ffb700',
  ];
 
+// Categorical palette for charts with many series (pool ranking and
+// dominance; the mempool fee bands use mempoolBandColors below): qbit.org
+// hues first (green, Bitcoin orange, slate, amber), then 13 hues in three
+// tones (base, light, dark), so neighbouring pools stay apart. No mempool
+// blue/purple accents.
 export const chartColors = [
-  '#A81524',
-  '#D81B60',
-  '#8E24AA',
-  '#5E35B1',
-  '#3949AB',
-  '#1E88E5',
-  '#039BE5',
-  '#00ACC1',
-  '#00897B',
-  '#43A047',
-  '#7CB342',
-  '#C0CA33',
-  '#FDD835',
-  '#FFB300',
-  '#FB8C00',
-  '#F4511E',
-  '#6D4C41',
-  '#757575',
-  '#546E7A',
-  '#b71c1c',
-  '#880E4F',
-  '#4A148C',
-  '#311B92',
-  '#1A237E',
-  '#0D47A1',
-  '#01579B',
-  '#006064',
-  '#004D40',
-  '#1B5E20',
-  '#33691E',
-  '#827717',
-  '#F57F17',
-  '#FF6F00',
-  '#E65100',
-  '#BF360C',
-  '#3E2723',
-  '#212121',
-  '#263238',
-  '#801313',
+  '#1ab553',
+  '#f7931a',
+  '#94a3b8',
+  '#c9821a',
+  '#2bb3a3',
+  '#ff7a6b',
+  '#4f8ff0',
+  '#a3c43a',
+  '#e3608f',
+  '#fcd34d',
+  '#b08968',
+  '#6fd3e0',
+  '#7d8a82',
+  '#3ddc7a',
+  '#ffad4d',
+  '#cbd5e1',
+  '#e0a84a',
+  '#6ee0d2',
+  '#ffaa9e',
+  '#93c5fd',
+  '#c8e07a',
+  '#f29bbb',
+  '#fde68a',
+  '#d4b896',
+  '#a5ecf4',
+  '#a7b3ab',
+  '#0f813b',
+  '#b8650a',
+  '#64748b',
+  '#8f5a0f',
+  '#187a70',
+  '#c2463a',
+  '#2c64b8',
+  '#6f8a1f',
+  '#a83a63',
+  '#c9a227',
+  '#7a5c3e',
+  '#2f97a5',
+  '#4b5650',
 ];
-export const originalChartColors = chartColors.slice(1);
+// pools take the same palette from its first (brand) colour
+export const originalChartColors = chartColors.slice();
 
+// Ordered ramp for the mempool fee bands (one colour per feeLevels band, low
+// to high fee rate): deep green through the brand green, lime, yellow, orange
+// and red to pink, like the block fee-rate percentile ramp. Interpolated in
+// OKLab; it moves fastest through the common low bands (yellow at 12, orange
+// at 40, red at 90 sat/vB) and every step is at least 3.7:1 against the dark
+// page. Theme-independent, as upstream's band palette was.
+export const mempoolBandColors = [
+  '#0f813b', '#139243', '#16a34b', '#1ab553', '#57be4e', '#7cc747', '#9ccf3e', '#bed143',
+  '#ded248', '#fcd34d', '#fcc342', '#fbb336', '#f9a32a', '#f7931a', '#f08628', '#e87931',
+  '#e16c37', '#d95f3c', '#d1513f', '#d4544e', '#d7575c', '#da596a', '#dd5c76', '#e05e83',
+  '#e3608f', '#e66a96', '#e9759d', '#eb7ea5', '#ee88ac', '#f092b4', '#f29bbb', '#f4a4c1',
+  '#f5acc7', '#f7b5cc', '#f8bed2', '#f9c6d8', '#facfde', '#fad7e4', '#fbe0ea',
+];
+
+// the unknown pool is neutral grey; the pool charts leave it out of the palette
 export const poolsColor = {
-  'unknown': '#FDD835',
+  'unknown': '#7d8a82',
 };
 
 export const feeLevels = [0, 1, 2, 3, 4, 5, 6, 8, 10, 12, 15, 20, 30, 40, 50, 60, 70, 80, 90, 100, 125, 150, 175, 200,

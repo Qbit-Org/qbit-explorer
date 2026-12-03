@@ -4,7 +4,7 @@
   justify-content: space-around;
   height: 76px;
   .shared-block {
-    color: var(--transparent-fg);
+    color: var(--muted);
     font-size: 12px;
   }
   .item {
@@ -26,6 +26,8 @@
   }
   .card-text {
     font-size: 22px;
+    font-weight: 400;
+    letter-spacing: -0.02em;
     margin-top: -9px;
     position: relative;
   }
@@ -91,16 +93,20 @@
 }
 
 .card {
-  background-color: var(--bg);
   height: 100%;
 }
 
+// qbit.org stat labels: mono, uppercase, muted; tracked less than the
+// eyebrow so the longest ("Average block time", 134px) fits its 140px
+// column on one line, and free to wrap at a space rather than be cut off
 .card-title {
-  color: var(--title-fg);
-  font-size: 1rem;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  overflow-wrap: break-word;
 }
 
 .progress {

@@ -202,6 +202,14 @@
 }
 
 .icon-symbol {
-  color: rgba(255, 255, 255, 0.4);
+  color: var(--soft);
   margin-left: 5px;
+}
+/* qbit.org detail tables: muted labels, mono tabular values */
+.box .table tr td:first-child {
+  color: var(--muted);
+}
+.box .table tr td:nth-child(2) {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
 }

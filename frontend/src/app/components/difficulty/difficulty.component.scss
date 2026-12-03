@@ -8,9 +8,9 @@
   display: flex;
   flex-direction: row;
   justify-content: space-around;
-  height: 50.5px;
+  min-height: 50.5px;
   .shared-block {
-    color: var(--transparent-fg);
+    color: var(--muted);
     font-size: 12px;
   }
   .item {
@@ -30,7 +30,9 @@
     }
   }
   .card-text {
-    font-size: 18px;
+    font-size: 20px;
+    font-weight: 400;
+    letter-spacing: -0.02em;
     margin: auto;
     position: relative;
     margin-bottom: 0.2rem;
@@ -38,6 +40,18 @@
       font-size: 20px;
       margin-bottom: 0;
     }
+  }
+
+  // stat labels under the figures
+  .item > .symbol {
+    margin-top: 4px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    white-space: normal;
+    color: var(--muted);
   }
 
   // per-lane difficulty layout: every item carries its own lane, so none of
@@ -48,6 +62,7 @@
     }
     .lane-change {
       font-size: 13px;
+      letter-spacing: 0;
       white-space: nowrap;
     }
   }
@@ -106,12 +121,11 @@
 }
 
 .card {
-  background-color: var(--bg);
   height: 100%;
 }
 
 .card-title {
-  color: var(--title-fg);
+  color: var(--muted);
   font-size: 1rem;
 }
 
@@ -129,14 +143,8 @@
 
 .main-title {
   position: relative;
-  color: var(--fg);
-  opacity: var(--opacity);
-  margin-top: -13px;
-  font-size: 10px;
-  text-transform: uppercase;
-  font-weight: 500;
-  text-align: center;
-  padding-bottom: 3px;
+  line-height: 1.5;
+  text-align: start;
 }
 
 .card-wrapper {
@@ -163,4 +171,5 @@
 .symbol {
   font-size: 13px;
   white-space: nowrap;
+  color: var(--muted);
 }

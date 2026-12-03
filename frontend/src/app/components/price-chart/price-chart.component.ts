@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, Inject, Input, LOCALE_ID, OnInit } from '@angular/core';
-import { echarts, EChartsOption } from '@app/graphs/echarts';
+import { EChartsOption } from '@app/graphs/echarts';
 import { Observable } from 'rxjs';
 import { filter, map, share, startWith, switchMap, tap } from 'rxjs/operators';
 import { ApiService } from '@app/services/api.service';
@@ -14,6 +14,7 @@ import { FiatShortenerPipe } from '@app/shared/pipes/fiat-shortener.pipe';
 import { FiatCurrencyPipe } from '@app/shared/pipes/fiat-currency.pipe';
 import { StateService } from '@app/services/state.service';
 import { expectedBlocksForTimespan as getExpectedBlocksForTimespan } from '@app/shared/block-target.utils';
+import { seriesColors } from '@app/shared/chart-theme';
 
 @Component({
   selector: 'app-price-chart',
@@ -137,10 +138,6 @@ export class PriceChartComponent implements OnInit {
     let title: object;
     if (data.priceData.length === 0) {
       title = {
-        textStyle: {
-          color: 'grey',
-          fontSize: 15
-        },
         text: $localize`:@@23555386d8af1ff73f297e89dd4af3f4689fb9dd:Indexing blocks`,
         left: 'center',
         top: 'center'
@@ -150,10 +147,7 @@ export class PriceChartComponent implements OnInit {
     this.chartOptions = {
       title: title,
       color: [
-        new echarts.graphic.LinearGradient(0, 0, 0, 1, [
-          { offset: 0, color: '#C0CA33' },
-          { offset: 1, color: '#1B5E20' },
-        ]),
+        seriesColors.greenLine,
       ],
       animation: false,
       grid: {
@@ -169,19 +163,14 @@ export class PriceChartComponent implements OnInit {
         axisPointer: {
           type: 'line'
         },
-        backgroundColor: 'rgba(17, 19, 31, 1)',
-        borderRadius: 4,
-        shadowColor: 'rgba(0, 0, 0, 0.5)',
         textStyle: {
-          color: 'var(--tooltip-grey)',
           align: 'left',
         },
-        borderColor: '#000',
         formatter: function (data) {
           if (data.length <= 0) {
             return '';
           }
-          let tooltip = `<b style="color: white; margin-left: 2px">
+          let tooltip = `<b style="color: var(--ink); margin-left: 2px">
             ${formatterXAxis(this.locale, this.currentTimespan, parseInt(data[0].axisValue, 10))}</b><br>`;
 
           for (const tick of data) {
@@ -217,17 +206,9 @@ export class PriceChartComponent implements OnInit {
           type: 'value',
           min: 'dataMin',
           axisLabel: {
-            color: 'rgb(110, 112, 121)',
             formatter: function(val) {
               return this.fiatShortenerPipe.transform(val, null, this.currency);
             }.bind(this)
-          },
-          splitLine: {
-            lineStyle: {
-              type: 'dotted',
-              color: 'var(--transparent-fg)',
-              opacity: 0.25,
-            }
           },
         },
       ],
@@ -262,15 +243,6 @@ export class PriceChartComponent implements OnInit {
         realtime: true,
         left: 20,
         right: 15,
-        selectedDataBackground: {
-          lineStyle: {
-            color: '#fff',
-            opacity: 0.45,
-          },
-          areaStyle: {
-            opacity: 0,
-          }
-        },
       }],
     };
   }
@@ -289,7 +261,7 @@ export class PriceChartComponent implements OnInit {
     const now = new Date();
     // @ts-ignore
     this.chartOptions.grid.bottom = 40;
-    this.chartOptions.backgroundColor = 'var(--active-bg)';
+    this.chartOptions.backgroundColor = 'var(--paper)';
     this.chartInstance.setOption(this.chartOptions);
     download(this.chartInstance.getDataURL({
       pixelRatio: 2,

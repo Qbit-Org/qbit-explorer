@@ -18,7 +18,7 @@
   <base href="/">
 
   <!-- Warm up the connection for full-document navigations back to qbit.org
-       (logo/banner/nav links leave for the Next.js site). No crossorigin
+       (logo/nav links leave for the Next.js site). No crossorigin
        variant: nothing on this page fetches CORS resources (fonts/XHR) from
        qbit.org, and document navigations use the plain connection pool.
        QBIT_SITE_CHROME=false removes those links, so this page then never
@@ -62,23 +62,21 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
   <meta name="msapplication-TileColor" content="#000000">
   <meta name="msapplication-config" content="/resources/favicons/browserconfig.xml">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#101412">
+  <!-- dark-only site: the browser's own scrollbars and form controls too -->
+  <meta name="color-scheme" content="dark">
   <meta name="application-name" content="qbit Explorer">
   <!-- END FAVICONS -->
 
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
   <!-- Pre-bootstrap qbit chrome (skeleton markup lives inside <app-root>
-       below). Contract-bound values (accent/line colors, banner/bar heights,
-       rail max-width, mono stack, banner text) are injected at build time by
-       generate-config.js from the vendored design contract
-       (src/resources/qbit-design/{tokens,nav}.json) via the --pb-* :root
-       style and the banner span; the literals below are FALLBACKS for that
-       injection failing and mirror the contract at commit time.
-       Font: 'Geist Mono' is declared in styles.scss with font-display: swap,
-       so until its woff2 arrives the fallback mono stack below renders. The
-       banner is a fixed-min-height single centered nowrap line, so the swap
-       only re-flows glyph widths and cannot shift the chrome geometry. -->
+       below). Contract-bound values (accent/line colors, bar height, rail
+       max-width) are injected at build time by generate-config.js from the
+       vendored design contract (src/resources/qbit-design/tokens.json) via
+       the --pb-* :root style; the literals below are FALLBACKS for that
+       injection failing and mirror the contract's dark palette (colorDark;
+       the site is dark-only) at commit time. -->
   <style>
     #qbit-preboot {
       position: fixed;
@@ -90,46 +88,23 @@
       display: flex;
       flex-direction: column;
       overflow: hidden;
-      background: var(--pb-paper, #fff); /* color.paper */
+      background: var(--pb-paper, #101412); /* colorDark.paper */
     }
-    /* mirrors master-page .qbit-banner */
-    .no-qbit-chrome #qbit-preboot .qbit-preboot-banner,
     .no-qbit-chrome #qbit-preboot .qbit-preboot-bar-wrap {
       display: none;
     }
-    #qbit-preboot .qbit-preboot-banner {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      min-height: var(--pb-banner-h, 36px); /* header.bannerHeightPx */
-      padding: 0.5rem 1rem;
-      overflow: hidden;
-      background: var(--pb-accent, #1ab553); /* color.accent */
-      color: #fff;
-      font-family: var(--pb-mono, 'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace); /* font.mono */
-      font-size: 0.8rem;
-      font-weight: 600;
-      line-height: 1.25rem;
-      text-align: center;
-    }
-    #qbit-preboot .qbit-preboot-banner span {
-      max-width: 100%;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
     /* mirrors master-page .qbit-bar-wrap / .qbit-bar */
     #qbit-preboot .qbit-preboot-bar-wrap {
-      background: var(--pb-paper, #fff); /* color.paper */
-      border-bottom: 1px solid rgba(16, 20, 18, 0.08); /* color.ink at 8% */
+      background: var(--pb-paper, #101412); /* colorDark.paper */
+      border-bottom: 1px solid var(--pb-line, #2c3530); /* colorDark.line */
     }
     #qbit-preboot .qbit-preboot-bar {
       display: flex;
       align-items: center;
-      min-height: var(--pb-bar-h, 58px); /* header.heightPx */
+      min-height: var(--pb-bar-h, 64px); /* header.heightPx */
       max-width: var(--pb-maxw, 1280px); /* header.maxWidthPx */
       margin: 0 auto;
-      padding: 0.5rem 0.5rem 0.5rem 1.25rem; /* shared rail inset */
+      padding: 0.5rem 1.25rem; /* shared rail inset */
     }
     #qbit-preboot .qbit-preboot-bar img {
       display: block;
@@ -141,7 +116,7 @@
        annotated breakpoint is rewritten from tokens.json by
        generate-config.js; 640px is qbit.org's own root-font step, not a
        contract token */
-    @media (max-width: 879px) /* header.mobileBreakpointPx */ {
+    @media (max-width: 1099px) /* header.mobileBreakpointPx */ {
       #qbit-preboot .qbit-preboot-bar img {
         height: 28px;
       }
@@ -160,8 +135,8 @@
     #qbit-preboot .qbit-preboot-spinner {
       width: 28px;
       height: 28px;
-      border: 2px solid var(--pb-line, #dce7e0); /* color.line */
-      border-top-color: var(--pb-accent, #1ab553); /* color.accent */
+      border: 2px solid var(--pb-line, #2c3530); /* colorDark.line */
+      border-top-color: var(--pb-accent, #1ab553); /* colorDark.accent */
       border-radius: 50%;
       animation: qbit-preboot-spin 0.9s linear infinite;
     }
@@ -177,25 +152,19 @@
 </head>
 
 <body>
-  <!-- Pre-bootstrap skeleton: tier-1 qbit chrome (accent banner + white
-       header bar with the logo) over a paper-white page, so full-document
-       navigations from/to qbit.org never flash the explorer's dark theme.
+  <!-- Pre-bootstrap skeleton: tier-1 qbit chrome (the dark paper header
+       bar with the logo) over the dark paper page, so
+       full-document navigations from/to qbit.org never flash a white page.
        Removal mechanism: main.ts bootstraps AppComponent (selector
        <app-root>) on DOMContentLoaded, and Angular empties the host
        element's existing children when it renders into it — everything in
        here disappears in the same frame the real header paints, no explicit
-       teardown hook needed. Geometry mirrors master-page's
-       .qbit-banner/.qbit-bar so the handoff does not jump. Deliberately
-       non-interactive and without nav links: links would shift as fonts and
-       runtime nav config settle — banner + logo alone read as "same site". -->
+       teardown hook needed. Geometry mirrors master-page's .qbit-bar so the
+       handoff does not jump. Deliberately non-interactive and without nav
+       links: links would shift as fonts and runtime nav config settle; the
+       logo alone reads as "same site". -->
   <app-root>
     <div id="qbit-preboot" aria-hidden="true">
-      <div class="qbit-preboot-banner">
-        <!-- fallback only: generate-config.js re-injects this from the
-             vendored src/resources/qbit-design/nav.json banner.text on every
-             build, so it cannot drift from the contract -->
-        <span class="qbit-preboot-banner-text">Qbit Wallet is live &mdash; add it to Chrome</span>
-      </div>
       <div class="qbit-preboot-bar-wrap">
         <div class="qbit-preboot-bar">
           <img src="/resources/qbit-design/logo-full.svg" alt="" width="74" height="32">

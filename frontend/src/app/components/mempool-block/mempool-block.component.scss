@@ -13,6 +13,8 @@
 .table {
   tr td {
     &:last-child{
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
       text-align: right;
       @media (min-width: 992px) {
         text-align: left;

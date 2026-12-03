@@ -34,14 +34,14 @@ app-cadence-lane-badge.cadence-lane {
 }
 
 .timestamp-info {
-  color: #fff;
+  color: var(--ink);
   position: relative;
   z-index: 11;
   font-size: 14px;
   margin-left: 4px;
   transition: color 0.15s ease-in-out;
   &:hover {
-    color: var(--info);
+    color: var(--accent-ink);
   }
 }
 
@@ -51,7 +51,7 @@ app-cadence-lane-badge.cadence-lane {
   display: inline-block;
   margin-top: 4px;
   padding: .25em .4em;
-  border-radius: .25rem;
+  border-radius: 0;
 }
 
 .on-pool-container {
@@ -86,7 +86,8 @@ app-cadence-lane-badge.cadence-lane {
 
 .block-size {
   font-size: 16px;
-  font-weight: bold;
+  font-weight: 600;
+  letter-spacing: -0.02em;
 }
 
 .blocks-container {
@@ -97,35 +98,43 @@ app-cadence-lane-badge.cadence-lane {
   left: var(--block-offset);
 }
 
+// figures on the cube face: mono, tabular, ink
 .block-body {
   text-align: center;
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
 }
 
 .time-difference {
   font-size: 13px;
 }
 
+// the figures start below the cadence lane badge in the top corner
 .fees {
   font-size: 12px;
-  margin-top: 10px;
-  margin-bottom: 2px;
+  margin-top: 20px;
+  margin-bottom: 1px;
 }
 
 .fee-span {
-  font-size: 11px;
-  margin-bottom: 5px;
+  font-size: 10px;
+  margin-bottom: 3px;
   color: var(--yellow);
 }
 
 .transaction-count {
   font-size: 10px;
-  margin-top: 3px;
-  margin-bottom: 4px;
+  margin-top: 1px;
+  margin-bottom: 2px;
 }
 
 .block-height {
   position: absolute;
-  font-size: 16px;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 15px;
+  font-weight: 500;
   bottom: 160px;
   width: 100%;
   left: -12px;
@@ -144,7 +153,7 @@ app-cadence-lane-badge.cadence-lane {
   position:absolute;
   top: calc(-0.192 * var(--block-size));
   left: calc(-0.16 * var(--block-size));
-  background-color: #232838;
+  background-color: var(--line);
   transform:skew(40deg);
   transform-origin:top;
 }
@@ -156,7 +165,7 @@ app-cadence-lane-badge.cadence-lane {
   position: absolute;
   top: calc(-0.096 * var(--block-size));
   left: calc(-0.16 * var(--block-size));
-  background-color: #191c27;
+  background-color: var(--line-soft);
 
   transform: skewY(50deg);
   transform-origin: top;
@@ -181,7 +190,7 @@ app-cadence-lane-badge.cadence-lane {
   position:absolute;
   top: calc(-0.096 * var(--block-size));
   left: calc(-0.08 * var(--block-size));
-  background-color: #232838;
+  background-color: var(--line);
   transform:skew(40deg);
   transform-origin:top;
 }
@@ -193,7 +202,7 @@ app-cadence-lane-badge.cadence-lane {
   position: absolute;
   top: calc(-0.048 * var(--block-size));
   left: calc(-0.08 * var(--block-size));
-  background-color: #191c27;
+  background-color: var(--line-soft);
 
   transform: skewY(50deg);
   transform-origin: top;
@@ -228,7 +237,7 @@ app-cadence-lane-badge.cadence-lane {
   height: 0;
   border-left: calc(var(--block-size) * 0.2) solid transparent;
   border-right: calc(var(--block-size) * 0.2) solid transparent;
-  border-bottom: calc(var(--block-size) * 0.2) solid var(--fg);
+  border-bottom: calc(var(--block-size) * 0.2) solid var(--accent);
 }
 
 .flashing {
@@ -255,7 +264,7 @@ app-cadence-lane-badge.cadence-lane {
   position: relative;
   top: 19px;
   z-index: 101;
-  color: #FFF;
+  color: var(--ink);
   overflow: hidden;
   text-overflow: ellipsis;
   max-width: 145px;
@@ -293,9 +302,8 @@ app-cadence-lane-badge.cadence-lane {
   width: calc(0.6 * var(--block-size));
   height: calc(0.25 * var(--block-size));
   border-left: solid calc(0.3 * var(--block-size)) transparent;
-  border-bottom: solid calc(0.3 * var(--block-size)) white;
+  border-bottom: solid calc(0.3 * var(--block-size)) var(--ink);
   border-right: solid calc(0.3 * var(--block-size)) transparent;
   transform: translate(calc(0.2 * var(--block-size)), calc(1.1 * var(--block-size)));
-  border-radius: 2px;
   z-index: -1;
 }

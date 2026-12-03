@@ -1,6 +1,7 @@
 <div *ngIf="showTitle" class="main-title" i18n="dashboard.difficulty">Difficulty</div>
 <div class="card-wrapper">
   <div class="card">
+    <ng-content></ng-content>
     <div class="card-body more-padding">
       <div class="difficulty-adjustment-container" [class.lanes]="!!diff.lanes" *ngIf="(isLoadingWebSocket$ | async) === false && (difficulty$ | async) as diff; else loadingDifficulty">
         <ng-container *ngIf="diff.lanes; else legacyDifficultyItem">
