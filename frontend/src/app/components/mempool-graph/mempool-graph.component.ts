@@ -7,8 +7,9 @@ import { OptimizedMempoolStats } from '@interfaces/node-api.interface';
 import { StateService } from '@app/services/state.service';
 import { StorageService } from '@app/services/storage.service';
 import { EChartsOption } from '@app/graphs/echarts';
-import { feeLevels, chartColors } from '@app/app.constants';
+import { feeLevels, mempoolBandColors } from '@app/app.constants';
 import { download, formatterXAxis, formatterXAxisLabel } from '@app/shared/graphs.utils';
+import { chartVars, STACKED_AREA_OPACITY } from '@app/shared/chart-theme';
 
 @Component({
   selector: 'app-mempool-graph',
@@ -49,7 +50,7 @@ export class MempoolGraphComponent implements OnInit, OnChanges {
   feeLimitIndex: number;
   maxFeeIndex: number;
   feeLevelsOrdered = [];
-  chartColorsOrdered = chartColors;
+  chartColorsOrdered = mempoolBandColors;
   inverted: boolean;
   chartInstance: any = undefined;
   weightMode: boolean = false;
@@ -165,14 +166,14 @@ export class MempoolGraphComponent implements OnInit, OnChanges {
           emphasis: {
             focus: 'none',
             areaStyle: {
-              opacity: 0.85,
+              opacity: 1,
             },
           },
           markLine: {
             silent: true,
             symbol: 'none',
             lineStyle: {
-              color: '#fff',
+              color: chartVars.ref,
               opacity: 1,
               width: this.inverted ? 2 : 0,
             },
@@ -180,20 +181,19 @@ export class MempoolGraphComponent implements OnInit, OnChanges {
               yAxis: '1000000',
               label: {
                 show: false,
-                color: '#ffffff',
               }
             }],
           },
           areaStyle: {
             color: this.chartColorsOrdered[index],
-            opacity: 1,
+            opacity: STACKED_AREA_OPACITY,
           },
           data: value
         });
       }
     }
     if (this.showCount) {
-      newColors.push('white');
+      newColors.push(chartVars.ink);
       seriesGraph.push({
         zlevel: 1,
         yAxisIndex: 1,
@@ -344,7 +344,7 @@ export class MempoolGraphComponent implements OnInit, OnChanges {
                   <tbody>
                     <tr class="item">
                       <td class="indicator-container">
-                        <span class="indicator" style="background-color: white"></span>
+                        <span class="indicator" style="background-color: var(--ink)"></span>
                         <span>
                           ${titleCount}
                         </span>
@@ -391,15 +391,6 @@ export class MempoolGraphComponent implements OnInit, OnChanges {
         brushSelect: false,
         realtime: true,
         bottom: 0,
-        selectedDataBackground: {
-          lineStyle: {
-            color: '#fff',
-            opacity: 0.45,
-          },
-          areaStyle: {
-            opacity: 0,
-          }
-        }
       }],
       animation: false,
       grid: {
@@ -434,13 +425,6 @@ export class MempoolGraphComponent implements OnInit, OnChanges {
           fontSize: 11,
           formatter: (value: number) => (`${this.vbytesPipe.transform(value, 2, 'vB', 'MvB', true)}`),
         },
-        splitLine: {
-          lineStyle: {
-            type: 'dotted',
-            color: 'var(--transparent-fg)',
-            opacity: 0.25,
-          }
-        }
       }, this.showCount ? {
         type: 'value',
         position: 'right',
@@ -492,7 +476,7 @@ export class MempoolGraphComponent implements OnInit, OnChanges {
         }
       }
     }
-    this.chartColorsOrdered =  chartColors.slice(0, this.feeLevelsOrdered.length);
+    this.chartColorsOrdered =  mempoolBandColors.slice(0, this.feeLevelsOrdered.length);
   }
 
   isMobile() {
@@ -505,7 +489,7 @@ export class MempoolGraphComponent implements OnInit, OnChanges {
     const now = new Date();
     // @ts-ignore
     this.mempoolVsizeFeesOptions.grid.height = prevHeight + 20;
-    this.mempoolVsizeFeesOptions.backgroundColor = 'var(--active-bg)';
+    this.mempoolVsizeFeesOptions.backgroundColor = 'var(--paper)';
     this.chartInstance.setOption(this.mempoolVsizeFeesOptions);
     download(this.chartInstance.getDataURL({
       pixelRatio: 2,

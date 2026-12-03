@@ -1,6 +1,6 @@
 <div class="addresses-treemap-container">
   <div *ngIf="addresses" style="height: 300px">
-    <div *browserOnly echarts [initOpts]="chartInitOptions" [options]="chartOptions" (chartInit)="onChartInit($event)">
+    <div *browserOnly echarts theme="qbit-chart" [initOpts]="chartInitOptions" [options]="chartOptions" (chartInit)="onChartInit($event)">
     </div>
   </div>
 

@@ -1,3 +1,33 @@
+// qbit.org's page title (display 500, tight tracking), and the global tabs
+// (mono muted labels over one hairline, the current tab ink over a 2px accent
+// underline) at the brand's 44px, uppercase like qbit.org's menu labels
+h2 {
+  margin: 2.5rem 0 1.75rem;
+  font-family: var(--qbit-font-display);
+  font-size: clamp(36px, 25.6px + 2.4vw, 54.4px);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.035em;
+  color: var(--qbit-ink);
+}
+
+.nav-tabs {
+  gap: 2.4px;
+
+  .nav-link {
+    display: inline-flex;
+    align-items: center;
+    height: 44px;
+    padding: 0 11.2px;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+
+    &:focus-visible {
+      outline-offset: -2px;
+    }
+  }
+}
+
 #main-tab-content {
   text-align: left;
   padding-top: 1rem;

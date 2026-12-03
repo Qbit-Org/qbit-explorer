@@ -1,13 +1,32 @@
+// the brand's warning notice: square, a warn hairline over the warn wash,
+// mono text in the warn ink
 .alert-danger {
-  color: #fff;
-  background-color: #b71c1c;
-  border-color: #b71c1c;
+  color: var(--warn, #ffb45a);
+  background-color: var(--warn-wash, rgb(255 180 90 / 14%));
+  border: 1px solid rgb(255 180 90 / 40%);
+  border-radius: 0;
   padding: 0.5rem 1.25rem;
   margin: 0px 10px 0px 10px;
+  font-family: var(--qbit-font-mono);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.6;
 
   display: flex;
   justify-content: center;
   align-items: flex-start;
+
+  a {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.16em;
+
+    &:hover,
+    &:focus {
+      color: var(--qbit-ink);
+    }
+  }
 }
 
 .message-container {
@@ -18,8 +37,21 @@
 
 .close {
   display: flex;
-  color: #fff;
+  color: var(--warn, #ffb45a);
+  text-shadow: none;
+  opacity: 0.8;
   align-items: center;
+
+  &:hover,
+  &:focus {
+    color: var(--qbit-ink);
+    opacity: 1;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--qbit-accent);
+    outline-offset: 2px;
+  }
 }
 
 button {
@@ -29,5 +61,5 @@ button {
 
 span {
   position: relative;
-  top: -2px;
+  top: -1px;
 }

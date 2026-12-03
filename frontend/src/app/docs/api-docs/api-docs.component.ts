@@ -33,6 +33,12 @@ export class ApiDocsComponent implements OnInit, AfterViewInit {
   baseNetworkUrl = '';
   @Input() whichTab: string;
   desktopDocsNavPosition = 'relative';
+  // for updateDocsNavPosition: the desktop nav's offset from its parent's top
+  // while it sits in the page, and where it pins, with the window width that
+  // was measured at
+  private docsNavOffset: number | null = null;
+  private docsNavPinnedTop = 0;
+  private docsNavPinnedForWidth: number | null = null;
   faq: any[];
   restDocs: any[];
   wsDocs: any;
@@ -57,7 +63,7 @@ export class ApiDocsComponent implements OnInit, AfterViewInit {
     if (this.faqTemplates) {
       this.faqTemplates.forEach((x) => this.dict[x.type] = x.template);
     }
-    this.desktopDocsNavPosition = ( window.pageYOffset > 115 ) ? 'fixed' : 'relative';
+    this.updateDocsNavPosition();
     this.mobileViewport = window.innerWidth <= 992;
   }
 
@@ -68,7 +74,7 @@ export class ApiDocsComponent implements OnInit, AfterViewInit {
       if( fragment ) {
         this.openEndpointContainer( fragment );
         if (document.getElementById( fragment )) {
-          const vOffset = ( window.innerWidth <= 992 ) ? 100 : 60;
+          const vOffset = this.anchorOffset();
           window.scrollTo({
             top: document.getElementById( fragment ).offsetTop - vOffset
           });
@@ -135,12 +141,69 @@ export class ApiDocsComponent implements OnInit, AfterViewInit {
   }
 
   onDocScroll() {
-    this.desktopDocsNavPosition = ( window.pageYOffset > 115 ) ? 'fixed' : 'relative';
+    // the scroll itself runs change detection, and ngAfterContentChecked
+    // places the nav
+  }
+
+  // The desktop nav scrolls with the page until it reaches its pinned place
+  // under the chrome (#doc-nav-desktop.fixed in the stylesheet: 1.5rem below
+  // the pinned chrome, less the nav's own 15px negative margin), and stays
+  // there from then on. Its own place is read from its parent, which stays
+  // in the page's flow while the nav is pinned, so a change in what is above
+  // it (the testnet notice going, a tab's content arriving) moves the point
+  // with it. This runs on every change detection, so the chrome's height is
+  // measured once for each window width.
+  private updateDocsNavPosition(): void {
+    if (!this.stateService.isBrowser) {
+      return;
+    }
+    const nav = document.getElementById('doc-nav-desktop');
+    const parent = nav?.parentElement;
+    if (!nav || !parent) {
+      return;
+    }
+    const parentTop = parent.getBoundingClientRect().top;
+    if (this.desktopDocsNavPosition === 'relative') {
+      // hidden below the mobile width: there is no place to read
+      if (!nav.offsetParent) {
+        return;
+      }
+      this.docsNavOffset = nav.getBoundingClientRect().top - parentTop;
+    }
+    if (this.docsNavOffset === null) {
+      return;
+    }
+    if (this.docsNavPinnedForWidth !== window.innerWidth) {
+      this.docsNavPinnedTop = this.pinnedChrome() + 24 - 15;
+      this.docsNavPinnedForWidth = window.innerWidth;
+    }
+    this.desktopDocsNavPosition = (parentTop + this.docsNavOffset < this.docsNavPinnedTop) ? 'fixed' : 'relative';
+  }
+
+  // the height of the chrome pinned at the top of the window: qbit.org's
+  // header row, and the explorer section bar where it pins
+  private pinnedChrome(): number {
+    let pinned = 0;
+    const headerRow = document.querySelector('.qbit-header .qbit-bar-wrap') as HTMLElement | null;
+    if (headerRow) {
+      pinned += headerRow.offsetHeight;
+    }
+    const subnav = document.querySelector('.qbit-subnav') as HTMLElement | null;
+    if (subnav && window.getComputedStyle(subnav).position === 'sticky') {
+      pinned += subnav.offsetHeight;
+    }
+    return pinned;
+  }
+
+  // where an anchored endpoint lands: under the pinned chrome, with the gap
+  // the page always left
+  private anchorOffset(): number {
+    return this.pinnedChrome() + (( window.innerWidth <= 992 ) ? 40 : 16);
   }
 
   anchorLinkClick( e ) {
     const targetId = e.fragment;
-    const vOffset = ( window.innerWidth <= 992 ) ? 100 : 60;
+    const vOffset = this.anchorOffset();
     window.scrollTo({
       top: document.getElementById( targetId ).offsetTop - vOffset
     });

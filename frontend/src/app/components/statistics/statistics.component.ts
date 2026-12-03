@@ -11,7 +11,7 @@ import { ApiService } from '@app/services/api.service';
 import { StateService } from '@app/services/state.service';
 import { SeoService } from '@app/services/seo.service';
 import { StorageService } from '@app/services/storage.service';
-import { feeLevels, chartColors } from '@app/app.constants';
+import { feeLevels, mempoolBandColors } from '@app/app.constants';
 import { MempoolGraphComponent } from '@components/mempool-graph/mempool-graph.component';
 import { IncomingTransactionsGraphComponent } from '@components/incoming-transactions-graph/incoming-transactions-graph.component';
 
@@ -29,7 +29,7 @@ export class StatisticsComponent implements OnInit {
 
   isLoading = true;
   feeLevels = feeLevels;
-  chartColors = chartColors;
+  chartColors = mempoolBandColors;
   filterSize = 100000;
   filterFeeIndex = 0;
   showCount = false;
@@ -173,10 +173,10 @@ export class StatisticsComponent implements OnInit {
 
   setFeeLevelDropdownData() {
     let _feeLevels = feeLevels;
-    let _chartColors = chartColors;
+    let _chartColors = mempoolBandColors;
     if (!this.inverted) {
       _feeLevels = [...feeLevels].reverse();
-      _chartColors = [...chartColors].reverse();
+      _chartColors = [...mempoolBandColors].reverse();
     }
     _feeLevels.forEach((fee, i) => {
       let range;

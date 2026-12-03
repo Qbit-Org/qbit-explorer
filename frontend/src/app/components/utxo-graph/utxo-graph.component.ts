@@ -9,9 +9,10 @@ import { renderSats } from '@app/shared/common.utils';
 import { colorToHex, hexToColor, mix } from '@components/block-overview-graph/utils';
 import { TimeService } from '@app/services/time.service';
 
-const newColorHex = '1BF4AF';
-const oldColorHex = '3C39F4';
-const pendingColorHex = 'eba814';
+// qbit.org chart series: new outputs green, aging to slate; pending orange
+const newColorHex = '2fc368';
+const oldColorHex = '94a3b8';
+const pendingColorHex = 'ffb45a';
 const newColor = hexToColor(newColorHex);
 const oldColor = hexToColor(oldColorHex);
 
@@ -287,7 +288,7 @@ export class UtxoGraphComponent implements OnChanges, OnDestroy {
               style: {
                 text: valueStr,
                 fontSize: labelFontSize,
-                fill: '#fff',
+                fill: 'var(--paper)',
                 align: 'center',
                 verticalAlign: 'middle',
               },
@@ -302,19 +303,19 @@ export class UtxoGraphComponent implements OnChanges, OnDestroy {
         },
       }],
       tooltip: {
-        backgroundColor: 'rgba(17, 19, 31, 1)',
-        borderRadius: 4,
-        shadowColor: 'rgba(0, 0, 0, 0.5)',
+        backgroundColor: 'color-mix(in srgb, var(--panel) 95%, transparent)',
+        borderRadius: 0,
+        shadowColor: 'rgba(0, 0, 0, 0.3)',
         textStyle: {
           color: 'var(--tooltip-grey)',
           align: 'left',
         },
-        borderColor: '#000',
+        borderColor: 'var(--line)',
         formatter: (params: any): string => {
           const utxo = params.data[1] as Utxo;
           const valueStr = renderSats(utxo.value, this.stateService.network);
           return `
-          <b style="color: white;">${utxo.txid.slice(0, 6)}...${utxo.txid.slice(-6)}:${utxo.vout}</b>
+          <b style="color: var(--ink);">${utxo.txid.slice(0, 6)}...${utxo.txid.slice(-6)}:${utxo.vout}</b>
           <br>
           ${valueStr}
           <br>

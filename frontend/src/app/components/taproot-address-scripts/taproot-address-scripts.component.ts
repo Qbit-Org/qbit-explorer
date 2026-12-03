@@ -7,6 +7,7 @@ import { computeLeafHash, taggedHash, addressToScriptPubKey } from '@app/shared/
 import { StateService } from '@app/services/state.service';
 import { AsmStylerPipe } from '@app/shared/pipes/asm-styler/asm-styler.pipe';
 import { RelativeUrlPipe } from '@app/shared/pipes/relative-url/relative-url.pipe';
+import { CHART_FONT } from '@app/shared/chart-theme';
 
 interface TaprootTree {
   name: string; // the TapBranch hash or TapLeaf script hash
@@ -205,10 +206,10 @@ export class TaprootAddressScriptsComponent implements OnChanges {
     const basePillStyle = {
       align: 'center',
       padding: [3, 6],
-      borderRadius: 10,
+      borderRadius: 0,
       fontSize: 10,
       fontWeight: 'bold',
-      fontFamily: 'system-ui',
+      fontFamily: CHART_FONT,
     };
 
     if (depth === 0) {
@@ -220,7 +221,7 @@ export class TaprootAddressScriptsComponent implements OnChanges {
           pill: {
             ...basePillStyle,
             backgroundColor: 'var(--primary)',
-            color: '#fff',
+            color: 'var(--on-accent)',
           },
         },
       };
@@ -248,7 +249,7 @@ export class TaprootAddressScriptsComponent implements OnChanges {
               pill: {
                 ...basePillStyle,
                 backgroundColor: 'var(--tertiary)',
-                color: '#fff',
+                color: 'var(--on-accent)',
               },
             },
           };
@@ -271,8 +272,8 @@ export class TaprootAddressScriptsComponent implements OnChanges {
           rich: {
             pill: {
               ...basePillStyle,
-              backgroundColor: '#ffc107',
-              color: '#212529'
+              backgroundColor: 'var(--warn)',
+              color: 'var(--paper)'
             }
           }
         };
@@ -292,7 +293,7 @@ export class TaprootAddressScriptsComponent implements OnChanges {
             pill: {
               ...basePillStyle,
               backgroundColor: this.isNUMS ? 'var(--grey)' : 'var(--tertiary)',
-              color: '#fff',
+              color: 'var(--on-accent)',
             },
           },
         };
@@ -321,14 +322,14 @@ export class TaprootAddressScriptsComponent implements OnChanges {
     this.chartOptions = {
       tooltip: {
         show: true,
-        backgroundColor: 'rgba(17, 19, 31, 1)',
-        borderRadius: 4,
-        shadowColor: 'rgba(0, 0, 0, 0.5)',
+        backgroundColor: 'color-mix(in srgb, var(--panel) 95%, transparent)',
+        borderRadius: 0,
+        shadowColor: 'rgba(0, 0, 0, 0.3)',
         confine: true,
         textStyle: {
-          color: '#b1b1b1',
+          color: 'var(--tooltip-grey)',
         },
-        borderColor: '#000',
+        borderColor: 'var(--line)',
         formatter: (params: any) => {
           const node: TaprootTree = params.data;
           if (!node.tooltip) {
@@ -338,8 +339,8 @@ export class TaprootAddressScriptsComponent implements OnChanges {
           let rows = node.tooltip.map(
             (item) =>
               `<tr>
-                  <td style="color: #fff; padding-right: 5px; width: 30%">${item.label}</td>
-                  <td style="color: ${item.label === 'Internal Key' && this.isNUMS ? '#ffdddd' : '#b1b1b1'}; text-align: right">${item.content}</td>
+                  <td style="color: var(--ink); padding-right: 5px; width: 30%">${item.label}</td>
+                  <td style="color: ${item.label === 'Internal Key' && this.isNUMS ? 'color-mix(in srgb, var(--danger) 30%, var(--ink))' : 'var(--tooltip-grey)'}; text-align: right">${item.content}</td>
                 </tr>`
           ).join('');
 
@@ -347,8 +348,8 @@ export class TaprootAddressScriptsComponent implements OnChanges {
             const [txid, vinIndex] = node.value.script.vinId.split(':');
             rows += `
               <tr>
-                <td style="color: #fff; padding-right: 5px; width: 30%">Last used in tx</td>
-                <td style="color: #b1b1b1; text-align: right">
+                <td style="color: var(--ink); padding-right: 5px; width: 30%">Last used in tx</td>
+                <td style="color: var(--tooltip-grey); text-align: right">
                   <a href="${this.relativeUrlPipe.transform('/tx/' + txid)}?mode=details#vin=${vinIndex}">${txid.slice(0, 10) + '…' + txid.slice(-10)}</a>
                 </td>
               </tr>`;
@@ -358,13 +359,13 @@ export class TaprootAddressScriptsComponent implements OnChanges {
           if (node.value?.script?.asm) {
             const asm = this.asmStylerPipe.transform(node.value.script.asm, 300);
             asmContent = `
-              <div style="margin-top: 10px; border-top: 1px solid #333; padding-top: 5px; word-break: break-all; white-space: normal; font-family: monospace; font-size: 12px;">
+              <div style="margin-top: 10px; border-top: 1px solid var(--line); padding-top: 5px; word-break: break-all; white-space: normal; font-family: var(--font-mono); font-size: 12px;">
                 <td>${asm} ${node.value.script.asm.length > 300 ? '...' : ''}</td>
               </div>`;
           } else if (node.value?.script?.type === 'inner_simplicityscript') {
             const hex = node.value.script.hex.slice(0, 300);
             asmContent = `
-              <div style="margin-top: 10px; border-top: 1px solid #333; padding-top: 5px; word-break: break-all; white-space: normal; font-family: monospace; font-size: 12px;">
+              <div style="margin-top: 10px; border-top: 1px solid var(--line); padding-top: 5px; word-break: break-all; white-space: normal; font-family: var(--font-mono); font-size: 12px;">
                 <td>Simplicity script: ${hex} ${node.value.script.hex.length > 300 ? '...' : ''}</td>
               </div>`;
           }
@@ -381,7 +382,7 @@ export class TaprootAddressScriptsComponent implements OnChanges {
               upperBoundHtml = `2<sup style="font-size: 0.85em;">${remaining}</sup>`;
             }
             hiddenScriptsMessage = `
-              <div style="margin-top: 8px; color: #888; font-size: 11px; line-height: 1.3; font-style: italic; border-top: 1px solid #333; padding-top: 6px; word-break: break-word; white-space: normal">
+              <div style="margin-top: 8px; color: var(--soft); font-size: 11px; line-height: 1.3; font-style: italic; border-top: 1px solid var(--line); padding-top: 6px; word-break: break-word; white-space: normal">
                 This node might commit to ${upperBoundHtml === '1' ? 'exactly 1 script' : `at most ${upperBoundHtml} scripts`}.
               </div>`;
           }
@@ -411,10 +412,10 @@ export class TaprootAddressScriptsComponent implements OnChanges {
         emphasis: {
           focus: 'ancestor',
           itemStyle: {
-            color: '#ccc',
+            color: 'var(--ink-2)',
           },
           lineStyle: {
-            color: '#ccc',
+            color: 'var(--ink-2)',
           }
         },
         orient: 'TB',
