@@ -4,7 +4,7 @@ import { Observable, merge, of } from 'rxjs';
 import { tap } from 'rxjs/operators';
 import { LanguageService } from '@app/services/language.service';
 import { NavigationService } from '@app/services/navigation.service';
-import { QbitDesignService, QbitHeaderNav, QBIT_NAV_ICON_PATHS, QBIT_ORIGIN } from '@app/services/qbit-design.service';
+import { QbitDesignService, QbitHeaderNav, QBIT_NAV_ICON_PATHS, QBIT_ORIGIN, QBIT_USE_LABEL } from '@app/services/qbit-design.service';
 
 @Component({
   selector: 'app-master-page',
@@ -21,6 +21,7 @@ export class MasterPageComponent implements OnInit, OnDestroy {
   connectionState$: Observable<number>;
   qbitNav$: Observable<QbitHeaderNav>;
   qbitOrigin = QBIT_ORIGIN;
+  qbitUseLabel = QBIT_USE_LABEL;
   menuOpen = false;
   /**
    * Index in `items` of the open qbit.org dropdown, if any. Keyed by index,

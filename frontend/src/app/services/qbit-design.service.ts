@@ -41,7 +41,11 @@ export interface QbitNavSocial {
 
 export interface QbitNav {
   version: number;
-  banner: { text: string; href: string };
+  /**
+   * qbit.org's announcement bar, which it no longer shows. The contract still
+   * carries the last one; nothing here reads it, and it may go.
+   */
+  banner?: { text: string; href: string };
   links: QbitNavLink[];
   /**
    * Additive (still version 1): the header's structure, plain links plus
@@ -67,13 +71,27 @@ export interface QbitFooterGroup {
 }
 
 export interface QbitHeaderNav {
-  banner: { text: string; href: string };
   links: QbitHeaderLink[];
-  /** What the header renders: the contract's `items`, else `links` as plain items. */
+  /**
+   * What the header row renders: the contract's `items` (else `links` as
+   * plain items), the links ahead of the dropdowns as on qbit.org.
+   */
   items: QbitHeaderItem[];
+  /**
+   * The mobile menu's first group, under QBIT_USE_LABEL: the row's links,
+   * bar any a dropdown holds as well, which the menu lists once, in that
+   * dropdown's group.
+   */
+  mobileLinks: QbitHeaderLink[];
   footerGroups: QbitFooterGroup[];
   social: QbitNavSocial;
 }
+
+/**
+ * qbit.org's label for the header's own links, in the mobile menu and as a
+ * footer column. The contract doesn't carry it, so it is kept in sync by hand.
+ */
+export const QBIT_USE_LABEL = 'Use Qbit';
 
 /**
  * qbit.org's dropdown glyphs (24px outline paths, drawn with currentColor),
@@ -151,54 +169,73 @@ export class QbitDesignService {
       isExplorerRoot: this.isExplorerHost(link.href),
     });
     const links = nav.links.map(toHeaderLink);
-    const items: QbitHeaderItem[] = nav.items
-      ? nav.items.map((item) => {
-        if ('links' in item) {
-          const groupLinks = item.links.map(toHeaderLink);
-          return {
-            kind: 'group' as const,
-            label: item.label,
-            links: groupLinks,
-            // the group holding this site's own entry is the active one
-            active: groupLinks.some((link) => link.isExplorerRoot),
-          };
-        }
-        return { kind: 'link' as const, link: toHeaderLink(item) };
-      })
-      : links.map((link) => ({ kind: 'link' as const, link }));
+    const contractItems: (QbitHeaderLink | { label: string; links: QbitHeaderLink[] })[] = nav.items
+      ? nav.items.map((item) => 'links' in item ? { label: item.label, links: item.links.map(toHeaderLink) } : toHeaderLink(item))
+      : links;
+    const rowLinks = contractItems.filter((item): item is QbitHeaderLink => !('links' in item));
+    const groups = contractItems.filter((item): item is { label: string; links: QbitHeaderLink[] } => 'links' in item);
+    // qbit.org's row: its links, then its dropdowns. The contract lists them
+    // in the earlier header's order, so each kind keeps its own order here
+    const items: QbitHeaderItem[] = [
+      ...rowLinks.map((link) => ({ kind: 'link' as const, link })),
+      ...groups.map((group) => ({
+        kind: 'group' as const,
+        label: group.label,
+        links: group.links,
+        // the group holding this site's own entry is the active one, unless
+        // the row shows that entry itself: then the link alone is marked
+        active: group.links.some((link) => link.isExplorerRoot) && !rowLinks.some((link) => link.isExplorerRoot),
+      })),
+    ];
+    const inGroup = (link: QbitHeaderLink): boolean =>
+      groups.some((group) => group.links.some((groupLink) => groupLink.absoluteHref === link.absoluteHref));
     return {
-      banner: { text: nav.banner.text, href: this.resolveHref(nav.banner.href) },
       links,
       items,
-      footerGroups: this.toFooterGroups(items, toHeaderLink),
+      mobileLinks: rowLinks.filter((link) => !inGroup(link)),
+      footerGroups: this.toFooterGroups(rowLinks, groups, nav.social, toHeaderLink),
       social: nav.social,
     };
   }
 
-  // qbit.org's footer columns, built the way its SiteFooter does: the header's
-  // single links, bar Home, gather under Explore, its dropdowns keep their own
-  // labels, and the footer-only pages join the column they belong to. The
-  // contract doesn't carry those pages, so they are kept in sync by hand.
-  private toFooterGroups(items: QbitHeaderItem[], toHeaderLink: (link: QbitNavLink) => QbitHeaderLink): QbitFooterGroup[] {
-    const singleLinks: QbitHeaderLink[] = [];
-    const groups: QbitFooterGroup[] = [];
-    for (const item of items) {
-      if (item.kind === 'group') {
-        groups.push({ label: item.label, links: [...item.links] });
-      } else if (item.link.absoluteHref !== this.resolveHref('/')) {
-        singleLinks.push(item.link);
-      }
+  // qbit.org's footer columns: its dropdowns under their own labels (Docs
+  // also takes the RPC docs and the changelog), the header's own links, bar
+  // Home, under QBIT_USE_LABEL, and Community: the social links and Press.
+  // The contract doesn't carry the footer-only pages, the column labels or
+  // the order, so those are kept in sync by hand. qbit.org's "Run a node"
+  // entry opens its installer in place, which only its own pages can do, so
+  // it is left out here.
+  private toFooterGroups(
+    rowLinks: QbitHeaderLink[],
+    groups: { label: string; links: QbitHeaderLink[] }[],
+    social: QbitNavSocial,
+    toHeaderLink: (link: QbitNavLink) => QbitHeaderLink,
+  ): QbitFooterGroup[] {
+    const external = (label: string, href: string): QbitHeaderLink => ({ ...toHeaderLink({ label, href, external: true }), newTab: true });
+    const columns: QbitFooterGroup[] = groups.map((group) => ({ label: group.label, links: [...group.links] }));
+    let docs = columns.find((column) => column.label === 'Docs');
+    if (!docs) {
+      docs = { label: 'Docs', links: [] };
+      columns.unshift(docs);
     }
-    const resources = {
-      label: 'Resources',
-      links: [
-        toHeaderLink({ label: 'Changelog', href: '/changelog', external: false }),
-        toHeaderLink({ label: 'Press', href: '/press', external: false }),
-      ],
-    };
-    const rpcDocs = { ...toHeaderLink({ label: 'RPC Docs', href: 'https://docs.qbit.org', external: true }), newTab: true };
-    (groups.find((group) => group.label === 'Docs') ?? resources).links.push(rpcDocs);
-    return [{ label: 'Explore', links: singleLinks }, ...groups, resources];
+    docs.links.push(
+      external('RPC Docs', 'https://docs.qbit.org'),
+      toHeaderLink({ label: 'Changelog', href: '/changelog', external: false }),
+    );
+    const home = this.resolveHref('/');
+    return [
+      ...columns,
+      { label: QBIT_USE_LABEL, links: rowLinks.filter((link) => link.absoluteHref !== home) },
+      {
+        label: 'Community',
+        links: [
+          external('X', social.x),
+          external('Discord', social.discord),
+          external('GitHub', social.github),
+          toHeaderLink({ label: 'Press', href: '/press', external: false }),
+        ],
+      },
+    ];
   }
 
   // The contract entry pointing at this site's root (canonically
@@ -233,7 +270,6 @@ export class QbitDesignService {
       ['--qbit-font-sans', this.tokens.font.sans],
       ['--qbit-font-mono', this.tokens.font.mono],
       ['--qbit-font-display', this.tokens.font.display],
-      ['--qbit-banner-height', `${this.tokens.header.bannerHeightPx}px`],
       ['--qbit-header-height', `${this.tokens.header.heightPx}px`],
       ['--qbit-header-max-width', `${this.tokens.header.maxWidthPx}px`],
     ];
@@ -292,8 +328,8 @@ export class QbitDesignService {
     const isItem = (item: any): boolean => item?.links !== undefined
       ? Array.isArray(item.links) && isString(item.label) && item.links.length > 0 && item.links.every(isLink)
       : isLink(item);
+    // banner is not checked: nothing renders it (see QbitNav.banner)
     return nav?.version === 1
-      && isString(nav.banner?.text) && isString(nav.banner?.href)
       && Array.isArray(nav.links) && nav.links.length > 0
       && nav.links.every(isLink)
       && (nav.items === undefined || (Array.isArray(nav.items) && nav.items.length > 0 && nav.items.every(isItem)))

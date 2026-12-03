@@ -57,9 +57,12 @@
 <footer class="footer qbit-footer" *ngIf="env.QBIT_SITE_CHROME && (qbitNav$ | async) as qbitNav">
   <div class="qbit-footer-inner">
 
-    <a class="qbit-footer-logo" [href]="qbitOrigin" aria-label="Qbit home">
-      <img src="/resources/qbit-design/logo-full.svg" width="92" height="40" alt="" aria-hidden="true">
-    </a>
+    <div class="qbit-footer-brand">
+      <a class="qbit-footer-logo" [href]="qbitOrigin" aria-label="Qbit home">
+        <img src="/resources/qbit-design/logo-full.svg" width="78" height="34" alt="" aria-hidden="true">
+      </a>
+      <p class="qbit-footer-tag">Quantum-safe money, secured by Bitcoin miners.</p>
+    </div>
 
     <nav class="qbit-footer-links" aria-label="Footer navigation">
       <div class="qbit-site-footer-group" *ngFor="let group of qbitNav.footerGroups">
@@ -74,10 +77,7 @@
     </nav>
 
     <div class="qbit-footer-legal">
-      <div class="qbit-footer-notice">
-        <p class="qbit-footer-copyright">&copy; 2026 Qbit Core contributors <span aria-hidden="true">&bull;</span><a href="mailto:contact@qbit.org">contact&#64;qbit.org</a></p>
-        <p class="qbit-footer-license">Qbit is released under the <a href="https://opensource.org/license/mit" target="_blank" rel="noreferrer">MIT License</a>.</p>
-      </div>
+      <p class="qbit-footer-notice">Qbit is open source under the <a href="https://opensource.org/license/mit" target="_blank" rel="noreferrer">MIT License</a>. &copy; Qbit Core contributors &middot; <a href="mailto:contact@qbit.org">contact&#64;qbit.org</a></p>
       <div class="qbit-footer-social" role="navigation" aria-label="Social links">
         <a [href]="qbitNav.social.github" aria-label="qbit on GitHub">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297C5.37.297 0 5.67 0 12.297c0 5.304 3.438 9.8 8.205 11.385.6.111.82-.26.82-.577 0-.286-.011-1.233-.016-2.235-3.338.726-4.042-1.416-4.042-1.416-.546-1.387-1.334-1.756-1.334-1.756-1.09-.745.083-.729.083-.729 1.205.085 1.839 1.238 1.839 1.238 1.071 1.834 2.809 1.304 3.495.997.108-.776.419-1.305.762-1.605-2.665-.303-5.467-1.333-5.467-5.932 0-1.31.469-2.381 1.236-3.221-.124-.303-.536-1.523.117-3.176 0 0 1.008-.323 3.301 1.23a11.5 11.5 0 0 1 6.002 0c2.291-1.553 3.297-1.23 3.297-1.23.655 1.653.243 2.873.119 3.176.77.84 1.235 1.911 1.235 3.221 0 4.61-2.807 5.625-5.48 5.922.43.371.814 1.102.814 2.222 0 1.606-.015 2.899-.015 3.294 0 .32.216.694.825.576C20.565 22.092 24 17.598 24 12.297c0-6.627-5.373-12-12-12Z"/></svg>

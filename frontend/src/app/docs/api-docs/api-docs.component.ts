@@ -33,6 +33,10 @@ export class ApiDocsComponent implements OnInit, AfterViewInit {
   baseNetworkUrl = '';
   @Input() whichTab: string;
   desktopDocsNavPosition = 'relative';
+  // the scroll offset past which the desktop nav is pinned, and the window
+  // width it was measured at (updateDocsNavPosition)
+  private docsNavPinsAt: number | null = null;
+  private docsNavPinsForWidth: number | null = null;
   faq: any[];
   restDocs: any[];
   wsDocs: any;
@@ -57,7 +61,7 @@ export class ApiDocsComponent implements OnInit, AfterViewInit {
     if (this.faqTemplates) {
       this.faqTemplates.forEach((x) => this.dict[x.type] = x.template);
     }
-    this.desktopDocsNavPosition = ( window.pageYOffset > 115 ) ? 'fixed' : 'relative';
+    this.updateDocsNavPosition();
     this.mobileViewport = window.innerWidth <= 992;
   }
 
@@ -135,13 +139,31 @@ export class ApiDocsComponent implements OnInit, AfterViewInit {
   }
 
   onDocScroll() {
-    this.desktopDocsNavPosition = ( window.pageYOffset > 115 ) ? 'fixed' : 'relative';
+    // the scroll itself runs change detection, and ngAfterContentChecked
+    // places the nav
   }
 
-  // where an anchored endpoint lands: under the chrome pinned at the top of
-  // the window (qbit.org's header row, whose banner scrolls away, and the
-  // explorer section bar where it pins), with the gap the page always left
-  private anchorOffset(): number {
+  // The desktop nav scrolls with the page until it reaches its pinned place
+  // under the chrome (#doc-nav-desktop.fixed in the stylesheet: 1.5rem below
+  // the pinned chrome, less the nav's own 15px negative margin), and stays
+  // there from then on. Where that happens is measured while the nav sits in
+  // its own place, once for each window width, since this runs on every
+  // change detection.
+  private updateDocsNavPosition(): void {
+    if (this.desktopDocsNavPosition === 'relative' && this.docsNavPinsForWidth !== window.innerWidth) {
+      const nav = document.getElementById('doc-nav-desktop');
+      if (nav?.offsetParent) {
+        const navTop = nav.getBoundingClientRect().top + window.pageYOffset;
+        this.docsNavPinsAt = navTop - (this.pinnedChrome() + 24 - 15);
+        this.docsNavPinsForWidth = window.innerWidth;
+      }
+    }
+    this.desktopDocsNavPosition = (this.docsNavPinsAt !== null && window.pageYOffset > this.docsNavPinsAt) ? 'fixed' : 'relative';
+  }
+
+  // the height of the chrome pinned at the top of the window: qbit.org's
+  // header row, and the explorer section bar where it pins
+  private pinnedChrome(): number {
     let pinned = 0;
     const headerRow = document.querySelector('.qbit-header .qbit-bar-wrap') as HTMLElement | null;
     if (headerRow) {
@@ -151,7 +173,13 @@ export class ApiDocsComponent implements OnInit, AfterViewInit {
     if (subnav && window.getComputedStyle(subnav).position === 'sticky') {
       pinned += subnav.offsetHeight;
     }
-    return pinned + (( window.innerWidth <= 992 ) ? 40 : 16);
+    return pinned;
+  }
+
+  // where an anchored endpoint lands: under the pinned chrome, with the gap
+  // the page always left
+  private anchorOffset(): number {
+    return this.pinnedChrome() + (( window.innerWidth <= 992 ) ? 40 : 16);
   }
 
   anchorLinkClick( e ) {

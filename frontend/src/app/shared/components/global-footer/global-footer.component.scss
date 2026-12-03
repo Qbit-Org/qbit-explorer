@@ -207,11 +207,14 @@ $mark: #18201b; // qbit.org's dark --chrome-mark, a step above paper
   gap: 36px 24px;
 }
 
+// the brand column: the logo over qbit.org's tagline
+.qbit-footer-brand {
+  align-self: start;
+}
+
 .qbit-footer-logo {
   display: inline-flex;
   align-items: center;
-  justify-self: start;
-  align-self: start;
   text-decoration: none;
 
   img {
@@ -219,6 +222,13 @@ $mark: #18201b; // qbit.org's dark --chrome-mark, a step above paper
     height: 34px;
     width: auto;
   }
+}
+
+.qbit-footer-tag {
+  margin: 14.4px 0 0;
+  color: var(--qbit-muted);
+  // where the line doesn't fit the column: two even lines, not a last word alone
+  text-wrap: balance;
 }
 
 .qbit-footer-links {
@@ -292,6 +302,7 @@ $mark: #18201b; // qbit.org's dark --chrome-mark, a step above paper
 }
 
 .qbit-footer-notice {
+  margin: 0;
   font-size: 14px;
   color: var(--qbit-muted);
 
@@ -308,19 +319,6 @@ $mark: #18201b; // qbit.org's dark --chrome-mark, a step above paper
   a:focus {
     color: $accent-ink;
   }
-}
-
-.qbit-footer-copyright {
-  margin: 0;
-
-  span {
-    padding: 0 0.5rem;
-    color: $soft;
-  }
-}
-
-.qbit-footer-license {
-  margin: 4px 0 0;
 }
 
 .qbit-footer-social {
@@ -364,7 +362,7 @@ $mark: #18201b; // qbit.org's dark --chrome-mark, a step above paper
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .qbit-footer-logo,
+  .qbit-footer-brand,
   .qbit-footer-links {
     grid-column: 1 / -1;
   }

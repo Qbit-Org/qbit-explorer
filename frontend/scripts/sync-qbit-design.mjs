@@ -49,7 +49,9 @@ function validateTokens(bytes) {
       throw new Error(`tokens.json is missing font.${key}`);
     }
   }
-  for (const key of ['heightPx', 'bannerHeightPx', 'mobileBreakpointPx', 'maxWidthPx']) {
+  // not bannerHeightPx: qbit.org shows no announcement bar any more and the
+  // explorer renders none, so the contract may drop the bar's fields
+  for (const key of ['heightPx', 'mobileBreakpointPx', 'maxWidthPx']) {
     if (!isFiniteNumber(tokens.header?.[key])) {
       throw new Error(`tokens.json is missing header.${key}`);
     }
@@ -60,9 +62,6 @@ function validateNav(bytes) {
   const nav = JSON.parse(new TextDecoder().decode(bytes));
   if (nav.version !== 1) {
     throw new Error(`unsupported nav.json version: ${nav.version}`);
-  }
-  if (!isString(nav.banner?.text) || !isString(nav.banner?.href)) {
-    throw new Error('nav.json is missing banner.text/banner.href');
   }
   if (!Array.isArray(nav.links) || nav.links.length === 0) {
     throw new Error('nav.json links must be a non-empty array');
@@ -214,7 +213,6 @@ async function verifyScssMirrors() {
   const mirrors = [
     { scssPath: headerScss, variable: '$mobile-breakpoint', tokenKey: 'mobileBreakpointPx' },
     { scssPath: headerScss, variable: '$header-height', tokenKey: 'heightPx' },
-    { scssPath: headerScss, variable: '$banner-height', tokenKey: 'bannerHeightPx' },
     { scssPath: headerScss, variable: '$header-max-width', tokenKey: 'maxWidthPx' },
     { scssPath: footerScss, variable: '$mobile-breakpoint', tokenKey: 'mobileBreakpointPx' },
   ];

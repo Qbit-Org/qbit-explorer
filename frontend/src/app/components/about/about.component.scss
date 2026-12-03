@@ -2,12 +2,12 @@
 // mono accents. Colors and fonts arrive as --qbit-* custom properties
 // published by QbitDesignService from the vendored design contract.
 
-// fills the viewport minus the in-flow chrome so the page never shows the
-// app shell's background as a void. Chrome = the banner plus whatever pins
-// (--qbit-chrome-pinned, set by the master page from the contract's header
-// height): the same accounting as master-page's .empty-sidenav
+// fills the viewport minus the chrome so the page never shows the app
+// shell's background as a void. Chrome = whatever pins (--qbit-chrome-pinned,
+// set by the master page from the contract's header height): the same
+// accounting as master-page's .empty-sidenav
 .qbit-about {
-  min-height: calc(100vh - var(--qbit-banner-height, 36px) - var(--qbit-chrome-pinned, 0px));
+  min-height: calc(100vh - var(--qbit-chrome-pinned, 0px));
   // cancel the app shell's global main { margin-top: 24px }: on this page
   // the head band starts right under the section bar's hairline
   margin-top: -24px;

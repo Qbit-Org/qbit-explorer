@@ -8,13 +8,22 @@ describe('qbit.org header and footer', () => {
     cy.visit('/regtest/');
     cy.wait('@contract');
     cy.get('.qbit-header').should('exist');
-    cy.get('.qbit-site-footer-group h2').then(($labels) => {
-      expect($labels.toArray().map((label) => label.textContent)).to.deep.equal(['Explore', 'Docs', 'Stats', 'Resources']);
+    // qbit.org shows no announcement bar above its header
+    cy.get('.qbit-banner').should('not.exist');
+    // the row: the contract's links, then its dropdowns
+    cy.get('.qbit-links > *').then(($items) => {
+      const isGroup = $items.toArray().map((item) => item.classList.contains('qbit-group'));
+      expect(isGroup.indexOf(true)).to.be.greaterThan(0);
+      expect(isGroup.slice(isGroup.indexOf(true))).to.not.include(false);
     });
-    footerLinks('Explore').should('not.include', 'Home').and('include', 'Wallet');
-    footerLinks('Docs').should('include', 'RPC Docs');
+    cy.get('.qbit-footer-tag').should('have.text', 'Quantum-safe money, secured by Bitcoin miners.');
+    cy.get('.qbit-site-footer-group h2').then(($labels) => {
+      expect($labels.toArray().map((label) => label.textContent)).to.deep.equal(['Docs', 'Stats', 'Use Qbit', 'Community']);
+    });
+    footerLinks('Docs').should('include', 'RPC Docs').and('include', 'Changelog');
     footerLinks('Stats').should('include', 'Mempool');
-    footerLinks('Resources').should('deep.equal', ['Changelog', 'Press']);
+    footerLinks('Use Qbit').should('not.include', 'Home').and('include', 'Wallet');
+    footerLinks('Community').should('deep.equal', ['X', 'Discord', 'GitHub', 'Press']);
     cy.contains('.qbit-site-footer-group a', 'Changelog').should('have.attr', 'href', 'https://qbit.org/changelog');
     cy.contains('.qbit-site-footer-group a', 'RPC Docs').should('have.attr', 'target', '_blank');
     cy.get('link[rel="preconnect"][href="https://qbit.org"]').should('exist');

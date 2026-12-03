@@ -463,7 +463,7 @@ mempool.space services and replication (`MEMPOOL_SERVICES_*`,
 | `REGTEST_ENABLED` | `false` | Serve regtest |
 | `TESTNET_ENABLED`, `SIGNET_ENABLED` | `false` | Upstream Bitcoin networks; leave off |
 | `ROOT_NETWORK` | (empty) | Network served at `/`; empty means mainnet |
-| `QBIT_SITE_CHROME` | `true` | Shows qbit.org's header, banner and footer. Set it to `false` to remove them; the frontend then doesn't contact qbit.org |
+| `QBIT_SITE_CHROME` | `true` | Shows qbit.org's header and footer. Set it to `false` to remove them; the frontend then doesn't contact qbit.org |
 | `MAINNET_EXPLORER_URL` | `https://mempool.qbit.org` | Mainnet link shown when this instance doesn't serve mainnet; set it empty to hide the link |
 | `TESTNET4_EXPLORER_URL` | `https://mempool-testnet.qbit.org` | The same for testnet4 |
 | `BLOCK_WEIGHT_UNITS` | `2000000` | qbit maximum block weight |

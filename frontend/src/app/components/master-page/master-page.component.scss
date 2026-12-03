@@ -5,7 +5,6 @@
 // mirrored here.
 $mobile-breakpoint: 919px; // tokens.header.mobileBreakpointPx
 $header-height: 58px; // tokens.header.heightPx
-$banner-height: 36px; // tokens.header.bannerHeightPx
 $header-max-width: 1280px; // tokens.header.maxWidthPx
 $subnav-height: 52px; // explorer-owned section bar (qbit.org's sub-nav row); not a vendored token
 
@@ -42,63 +41,18 @@ $ease: cubic-bezier(0.2, 0, 0, 1);
   }
 }
 
-// As on qbit.org, the header row pins to the top of the window and the
-// announcement banner above it scrolls away: the sticky offset is the
-// banner's (fixed) height, negated. The section bar pins right under the row
-// (see .qbit-subnav). Page surfaces go up to z-index 99, and the mobile panel
-// (z2) and menu backdrop (z1) only beat them from inside this z-101 context,
-// which also keeps the nav dropdowns over the section bar
+// As on qbit.org, the header row pins to the top of the window; nothing sits
+// above it. The section bar pins right under the row (see .qbit-subnav). Page
+// surfaces go up to z-index 99, and the mobile panel (z2) and menu backdrop
+// (z1) only beat them from inside this z-101 context, which also keeps the
+// nav dropdowns over the section bar
 .qbit-header {
   position: sticky;
   position: -webkit-sticky;
-  top: calc(-1 * var(--qbit-banner-height, #{$banner-height}));
+  top: 0;
   z-index: 101;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-}
-
-// one fixed-height line, so the header's sticky offset above always equals it
-.qbit-banner {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: var(--qbit-banner-height, $banner-height);
-  padding: 0 1rem;
-  overflow: hidden;
-  background: var(--qbit-accent);
-  text-align: center;
-  text-decoration: none;
-  font-family: var(--qbit-font-mono);
-  font-size: 13px;
-  font-weight: 600;
-  line-height: 1.6;
-  transition: background-color 0.15s ease;
-
-  &,
-  &:hover,
-  &:focus,
-  &:visited {
-    color: #fff;
-    text-decoration: none;
-  }
-
-  &:hover {
-    background: var(--qbit-accent-hover);
-  }
-
-  // the global accent ring would vanish on the accent banner: white, inset
-  // (the banner is the top edge of the page). !important to beat the
-  // global :focus-visible ring's
-  &:focus-visible {
-    outline-color: #fff !important;
-    outline-offset: -4px;
-  }
-
-  .qbit-banner-text {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
 }
 
 .qbit-bar-wrap {
@@ -110,24 +64,29 @@ $ease: cubic-bezier(0.2, 0, 0, 1);
   border-bottom: 1px solid var(--qbit-line);
 }
 
-// exactly three desktop children (logo | nav | socials): space-between alone
-// seats the nav in the free space with equal logo→nav / nav→socials gaps
+// qbit.org's row: three columns, the logo, the menu and the end, with the two
+// outer ones equal, so the menu sits at the row's centre whatever the logo
+// and the end measure. A 1fr column doesn't shrink below its content: where
+// the end needs more than its half, the menu gives way to the left only as
+// far as it must. Below the breakpoint the menu is hidden and its column
+// empty. The inline padding is the section bar's, so the logo and the first
+// section label share a rail
 .qbit-bar {
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  justify-content: space-between;
-  flex-wrap: nowrap;
-  column-gap: 1rem;
+  column-gap: 24px;
   min-height: var(--qbit-header-height, $header-height);
   max-width: var(--qbit-header-max-width, $header-max-width);
   margin: 0 auto;
-  padding: 0.5rem 0.5rem 0.5rem 1.25rem;
+  padding: 0.5rem 1.25rem;
 }
 
 .qbit-logo {
+  grid-column: 1;
+  justify-self: start;
   display: flex;
   align-items: center;
-  flex-shrink: 0;
   text-decoration: none;
 
   img {
@@ -151,6 +110,7 @@ $ease: cubic-bezier(0.2, 0, 0, 1);
 }
 
 .qbit-links {
+  grid-column: 2;
   display: inline-flex;
   align-items: center;
   column-gap: 2.4px;
@@ -372,6 +332,15 @@ $ease: cubic-bezier(0.2, 0, 0, 1);
   }
 }
 
+// the end of the row, its last column: the social links and the burger
+.qbit-end {
+  grid-column: 3;
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  column-gap: 5.6px;
+}
+
 .qbit-social {
   display: inline-flex;
   align-items: center;
@@ -409,7 +378,6 @@ $ease: cubic-bezier(0.2, 0, 0, 1);
   display: none;
   position: relative;
   flex: none;
-  margin-left: auto;
   height: 40px;
   width: 40px;
   padding: 0;
@@ -474,11 +442,9 @@ $ease: cubic-bezier(0.2, 0, 0, 1);
       top: 100%;
       left: 0;
       right: 0;
-      // 100dvh minus banner + bar: the worst case is the page at scroll 0
-      // with both fully in view above the panel's anchor (once scrolled the
-      // banner is gone and the pinned row sits at the top, freeing more
-      // room), so the open panel never extends past the viewport bottom
-      max-height: calc(100dvh - var(--qbit-banner-height, $banner-height) - var(--qbit-header-height, $header-height));
+      // what the window has left under the pinned row, so the open panel
+      // never extends past the viewport bottom
+      max-height: calc(100dvh - var(--qbit-header-height, $header-height) - 1px);
       overflow-y: auto;
       overscroll-behavior: contain; // panel scroll must not chain to the body
       background: var(--qbit-paper);
@@ -886,15 +852,14 @@ main {
   }
 }
 
-// empty sidenav to push the footer down the screen. Height subtracts ALL the
-// in-flow chrome above it (the banner scrolls away but still occupies
-// document flow) so short pages never get forced scroll slack; top pins
-// below whatever is pinned
+// empty sidenav to push the footer down the screen. Height subtracts the
+// chrome above it, all of which is pinned, so short pages never get forced
+// scroll slack; top pins below it
 .empty-sidenav {
   z-index: 1;
   background-color: transparent;
   width: 0px;
-  height: calc(100vh - var(--qbit-banner-height, #{$banner-height}) - var(--qbit-chrome-pinned));
+  height: calc(100vh - var(--qbit-chrome-pinned));
   position: sticky;
   top: var(--qbit-chrome-pinned);
   padding-bottom: 20px;
