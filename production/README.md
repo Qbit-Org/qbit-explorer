@@ -269,10 +269,10 @@ account.
 
 `nginx-mempool.conf` needs no changes. It proxies the API and WebSocket to the
 backend on `127.0.0.1:8999`, the port every template uses. Its `/qbit-design/`
-location fetches the qbit.org design contract (navigation and design tokens)
-over HTTPS. If the host cannot reach qbit.org, the frontend keeps the
-copy bundled at build time. With `QBIT_SITE_CHROME` set to `false` (see below),
-the frontend doesn't use this location, and you can remove it.
+location fetches the qbit.org design contract over HTTPS. If the host cannot
+reach qbit.org, the frontend keeps the copy bundled at build time. With
+`QBIT_SITE_CHROME` set to `false` (see below), the frontend doesn't use this
+location, and you can remove it.
 
 The backend address is in `$mempool_backend`, near the top of
 `nginx-mempool.conf`. The `resolver 127.0.0.11` line next to it is for the
@@ -293,8 +293,8 @@ Run `sudo nginx -t` before reloading nginx.
 
 ## Frontend customization
 
-By default every instance shows qbit.org's header and footer, and the
-navigation follows what qbit.org publishes. To remove them, set
+By default every instance shows qbit.org's header and footer, and their
+social links follow what qbit.org publishes. To remove them, set
 `QBIT_SITE_CHROME` to `false` in `mempool-frontend-config.json`. The explorer's
 own section bar and sub-footer stay, and the frontend doesn't contact qbit.org.
 

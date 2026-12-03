@@ -13,7 +13,7 @@
           <ng-container *ngFor="let item of qbitNav.items; let i = index">
             <ng-container *ngIf="item.kind === 'link'">
               <a *ngIf="item.link.isExplorerRoot" class="qbit-link active" [routerLink]="['/' | relativeUrl]" (click)="explorerNavClick()">{{ item.link.label }}</a>
-              <a *ngIf="!item.link.isExplorerRoot" class="qbit-link" [href]="item.link.absoluteHref">{{ item.link.label }}</a>
+              <a *ngIf="!item.link.isExplorerRoot" class="qbit-link" [href]="item.link.absoluteHref" [attr.target]="item.link.newTab ? '_blank' : null" [attr.rel]="item.link.newTab ? 'noreferrer' : null">{{ item.link.label }}</a>
             </ng-container>
             <!-- qbit.org's dropdowns: a disclosure button over a list of links.
                  A mouse hovering opens it and leaving closes it; a click or
@@ -29,16 +29,23 @@
                 <svg class="qbit-group-chevron" [class.open]="openNavGroup === i" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
               </button>
               <div class="qbit-group-panel" [id]="'qbit-nav-' + i" [hidden]="openNavGroup !== i">
-                <ul>
-                  <li *ngFor="let link of item.links">
-                    <a *ngIf="link.isExplorerRoot" class="qbit-group-link active" [routerLink]="['/' | relativeUrl]" (click)="explorerNavClick()">
-                      <ng-container *ngTemplateOutlet="navIcon; context: { $implicit: link.icon }"></ng-container>{{ link.label }}
-                    </a>
-                    <a *ngIf="!link.isExplorerRoot" class="qbit-group-link" [href]="link.absoluteHref" (click)="closeNavGroup()">
-                      <ng-container *ngTemplateOutlet="navIcon; context: { $implicit: link.icon }"></ng-container>{{ link.label }}
-                    </a>
-                  </li>
-                </ul>
+                <div class="qbit-group-card">
+                  <ng-container *ngFor="let section of item.sections">
+                    <p class="qbit-group-label">{{ section.label }}</p>
+                    <ul>
+                      <li *ngFor="let link of section.links">
+                        <a *ngIf="link.isExplorerRoot" class="qbit-group-link active" [routerLink]="['/' | relativeUrl]" (click)="explorerNavClick()">
+                          <span class="qbit-group-title">{{ link.label }}</span>
+                          <span *ngIf="link.description" class="qbit-group-text">{{ link.description }}</span>
+                        </a>
+                        <a *ngIf="!link.isExplorerRoot" class="qbit-group-link" [href]="link.absoluteHref" [attr.target]="link.newTab ? '_blank' : null" [attr.rel]="link.newTab ? 'noreferrer' : null" (click)="closeNavGroup()">
+                          <span class="qbit-group-title">{{ link.label }}</span>
+                          <span *ngIf="link.description" class="qbit-group-text">{{ link.description }}</span>
+                        </a>
+                      </li>
+                    </ul>
+                  </ng-container>
+                </div>
               </div>
             </div>
           </ng-container>
@@ -79,19 +86,15 @@
             <span class="qbit-mobile-eyebrow" aria-hidden="true">{{ qbitUseLabel }}</span>
             <ng-container *ngFor="let link of qbitNav.mobileLinks">
               <a *ngIf="link.isExplorerRoot" class="qbit-mobile-link active" [routerLink]="['/' | relativeUrl]" (click)="explorerNavClick()">{{ link.label }}</a>
-              <a *ngIf="!link.isExplorerRoot" class="qbit-mobile-link" [href]="link.absoluteHref" (click)="closeMenu()">{{ link.label }}</a>
+              <a *ngIf="!link.isExplorerRoot" class="qbit-mobile-link" [href]="link.absoluteHref" [attr.target]="link.newTab ? '_blank' : null" [attr.rel]="link.newTab ? 'noreferrer' : null" (click)="closeMenu()">{{ link.label }}</a>
             </ng-container>
           </div>
           <ng-container *ngFor="let item of qbitNav.items">
             <div *ngIf="item.kind === 'group'" class="qbit-mobile-group" role="group" [attr.aria-label]="item.label">
               <span class="qbit-mobile-eyebrow" aria-hidden="true">{{ item.label }}</span>
               <ng-container *ngFor="let link of item.links">
-                <a *ngIf="link.isExplorerRoot" class="qbit-mobile-link qbit-mobile-group-link active" [routerLink]="['/' | relativeUrl]" (click)="explorerNavClick()">
-                  <ng-container *ngTemplateOutlet="navIcon; context: { $implicit: link.icon }"></ng-container>{{ link.label }}
-                </a>
-                <a *ngIf="!link.isExplorerRoot" class="qbit-mobile-link qbit-mobile-group-link" [href]="link.absoluteHref" (click)="closeMenu()">
-                  <ng-container *ngTemplateOutlet="navIcon; context: { $implicit: link.icon }"></ng-container>{{ link.label }}
-                </a>
+                <a *ngIf="link.isExplorerRoot" class="qbit-mobile-link active" [routerLink]="['/' | relativeUrl]" (click)="explorerNavClick()">{{ link.label }}</a>
+                <a *ngIf="!link.isExplorerRoot" class="qbit-mobile-link" [href]="link.absoluteHref" [attr.target]="link.newTab ? '_blank' : null" [attr.rel]="link.newTab ? 'noreferrer' : null" (click)="closeMenu()">{{ link.label }}</a>
               </ng-container>
             </div>
           </ng-container>
@@ -142,8 +145,9 @@
      desktop, and below the breakpoint it stays visible and scrolls with the
      page.
      --qbit-chrome-pinned is the pinned height in each case. Never merge any
-     of it into the qbit-links row, which must stay identical to the vendored
-     qbit.org nav contract. btn-* ids are the
+     of it into the qbit-links row, which must stay qbit.org's own menu
+     (QBIT_CHROME_LINKS and QBIT_CHROME_MENUS in qbit-design.service.ts).
+     btn-* ids are the
      cypress handles from the old header icon nav. The right cluster sits
      outside the pannable links strip so the network menu and the search's
      suggestion dropdown are never clipped by that scroll container -->
@@ -209,9 +213,3 @@
 </div>
 
 </ng-container>
-
-<ng-template #navIcon let-icon>
-  <svg *ngIf="navIconPaths[icon]" class="qbit-nav-icon" viewBox="0 0 24 24" aria-hidden="true">
-    <path *ngFor="let d of navIconPaths[icon]" [attr.d]="d"/>
-  </svg>
-</ng-template>

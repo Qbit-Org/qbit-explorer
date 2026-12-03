@@ -4,7 +4,7 @@ import { Observable, merge, of } from 'rxjs';
 import { tap } from 'rxjs/operators';
 import { LanguageService } from '@app/services/language.service';
 import { NavigationService } from '@app/services/navigation.service';
-import { QbitDesignService, QbitHeaderNav, QBIT_NAV_ICON_PATHS, QBIT_ORIGIN, QBIT_USE_LABEL } from '@app/services/qbit-design.service';
+import { QbitDesignService, QbitHeaderNav, QBIT_ORIGIN, QBIT_USE_LABEL } from '@app/services/qbit-design.service';
 
 @Component({
   selector: 'app-master-page',
@@ -28,7 +28,6 @@ export class MasterPageComponent implements OnInit, OnDestroy {
    * not label: contract labels may repeat or hold spaces and quotes.
    */
   openNavGroup: number | null = null;
-  readonly navIconPaths = QBIT_NAV_ICON_PATHS;
   urlLanguage: string;
   networkPaths: { [network: string]: string };
   networkPaths$: Observable<Record<string, string>>;

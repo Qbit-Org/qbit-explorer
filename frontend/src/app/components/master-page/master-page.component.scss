@@ -205,40 +205,52 @@ $ease: cubic-bezier(0.2, 0, 0, 1);
   &[hidden] {
     display: none;
   }
+}
+
+// qbit.org's panel: a 336px card of labelled sections
+.qbit-group-card {
+  width: 336px;
+  padding: 6.4px;
+  border: 1px solid var(--qbit-line);
+  background: $panel;
+  box-shadow: $shadow-menu;
 
   ul {
     display: grid;
-    min-width: 15rem;
     margin: 0;
-    padding: 6.4px;
+    padding: 0;
     list-style: none;
-    border: 1px solid var(--qbit-line);
-    background: $panel;
-    box-shadow: $shadow-menu;
   }
 }
 
+// a section's label, as the mobile menu's group labels
+.qbit-group-label {
+  margin: 0;
+  padding: 8.8px 11.2px 5.6px;
+  font-family: var(--qbit-font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  line-height: 1.6;
+  text-transform: uppercase;
+  color: $soft;
+}
+
+// a row: the link's label in mono over its description in sans
 .qbit-group-link {
-  display: flex;
-  align-items: center;
-  gap: 0.625rem;
+  display: grid;
+  gap: 0.8px;
   padding: 8.8px 11.2px;
   border-left: 2px solid transparent;
-  font-family: var(--qbit-font-mono);
-  font-size: 14px;
-  font-weight: 600;
+  font-family: var(--qbit-font-sans);
+  font-size: 16px;
   line-height: 1.6;
   text-decoration: none;
-  white-space: nowrap;
   color: var(--qbit-ink);
   transition: background-color 0.12s ease, border-color 0.12s ease;
 
   &:visited {
     color: var(--qbit-ink);
-  }
-
-  .qbit-nav-icon {
-    color: var(--qbit-muted);
   }
 
   &:hover,
@@ -247,49 +259,39 @@ $ease: cubic-bezier(0.2, 0, 0, 1);
     background: $green-wash;
     border-left-color: var(--qbit-accent);
     text-decoration: none;
-
-    .qbit-nav-icon {
-      color: $accent-ink;
-    }
   }
 
   &:focus-visible {
     outline-offset: -2px;
   }
 
-  &.active,
-  &.active:visited,
-  &.active:hover {
-    color: $accent-ink;
+  // the current site's entry: the accent rule and an underlined label
+  &.active {
     border-left-color: var(--qbit-accent);
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.32em;
+
+    .qbit-group-title {
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.32em;
+    }
   }
 }
 
-.qbit-nav-icon {
-  width: 16px;
-  height: 16px;
-  flex: none;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+.qbit-group-title {
+  font-family: var(--qbit-font-mono);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--qbit-ink);
+}
+
+.qbit-group-text {
+  font-size: 14px;
+  color: var(--qbit-muted);
 }
 
 // mobile: each group is a label over its links
 .qbit-mobile-group {
   display: grid;
-}
-
-.qbit-mobile-group-link {
-  gap: 0.625rem;
-
-  .qbit-nav-icon {
-    color: var(--qbit-muted);
-  }
 }
 
 // qbit theming shared by the subnav search and the mobile panel search: the
@@ -481,10 +483,6 @@ $ease: cubic-bezier(0.2, 0, 0, 1);
   &:focus {
     color: $accent-ink;
     text-decoration: none;
-
-    .qbit-nav-icon {
-      color: $accent-ink;
-    }
   }
 
   &:focus-visible {
