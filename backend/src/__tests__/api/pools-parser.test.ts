@@ -351,6 +351,31 @@ const REDROCK_AUXPOW_MINER = {
   ],
 };
 
+// Neopool's only qbit block so far. Its parent header builds on Bitcoin block
+// 980433 but lost the race for height 980434, so the parent hash is not a
+// block on Bitcoin's chain. The parent coinbase pays one P2PKH output and has
+// no 546-sat marker.
+const NEOPOOL_AUXPOW_MINER = {
+  definitionId: 17,
+  databaseId: 21,
+  name: 'Neopool',
+  slug: 'neopool',
+  link: 'https://neopool.com/',
+  height: 221777,
+  blockHash: 'cb5f2f6933e0fa5723fbd7e29db26951c0052e6b82922398b86d8ca9ec51ac27',
+  qbitCoinbaseRaw: '0351620300',
+  qbitAddress: SHARED_AUXPOW_QBIT_ADDRESS,
+  parentBlockHash: '00000000000000000003d885e8d17731349cb9e6ddec120c614027b160184e85',
+  parentCoinbaseRaw:
+    '03d2f50e184d696e6564206279204e454f504f4f4c18008303def243d1fabe6d' +
+    '6d311d12876c9d6e1185657564a5a72c205a2fa86e502a00f8fcebf10a839670' +
+    '6e10000000000000000000088305e189ffe0620000',
+  parentAddresses: ['1Dvymou2TmcKN1gwEmUFVaRbZmYcaCYi1b'],
+  registeredParentAddresses: ['1Dvymou2TmcKN1gwEmUFVaRbZmYcaCYi1b'],
+  parentTags: ['Mined by NEOPOOL'],
+  parentOutputScripts: ['76a9148dd6f25cc2be6d7c9252373d946daea6e0a9516088ac'],
+};
+
 const CORNSWAP_MINER = {
   definitionId: 12,
   databaseId: 16,
@@ -555,6 +580,13 @@ const AUXPOW_PARENT_MINERS = [
     header: buildAuxPowHeader(
       REDROCK_AUXPOW_MINER.parentCoinbaseRaw,
       REDROCK_AUXPOW_MINER.parentOutputScripts
+    ),
+  },
+  {
+    ...NEOPOOL_AUXPOW_MINER,
+    header: buildAuxPowHeader(
+      NEOPOOL_AUXPOW_MINER.parentCoinbaseRaw,
+      NEOPOOL_AUXPOW_MINER.parentOutputScripts
     ),
   },
 ];
@@ -1428,7 +1460,7 @@ describe('PoolsParser qbit non-empty pool migration', () => {
       );
     }
     // stale pools purged, keeping Unknown (0) and the vendored ids
-    expect(mockDeleteStalePools).toHaveBeenCalledWith([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16], 0, 'qbit-testsha');
+    expect(mockDeleteStalePools).toHaveBeenCalledWith([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17], 0, 'qbit-testsha');
     // Unknown blocks re-matched from height 0, not the Bitcoin heights
     expect(mockDbQuery).toHaveBeenCalledWith(expect.stringContaining('FROM blocks'), [0, 0]);
     // both the legacy /PRISM Pool/ block and a /Qbit Pool/ block
@@ -1491,8 +1523,8 @@ describe('PoolsParser qbit non-empty pool migration', () => {
 
     await poolsParser.migratePoolsJson('qbit-testsha');
 
-    expect(mockInsertNewMiningPool).toHaveBeenCalledTimes(16);
-    expect(mockDeleteStalePools).toHaveBeenCalledWith([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16], 0, 'qbit-testsha');
+    expect(mockInsertNewMiningPool).toHaveBeenCalledTimes(17);
+    expect(mockDeleteStalePools).toHaveBeenCalledWith([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17], 0, 'qbit-testsha');
   });
 
   test('re-indexes Unknown blocks even when pool definitions are already current', async () => {
@@ -1622,7 +1654,7 @@ describe('PoolsParser qbit non-empty pool migration', () => {
     expect(mockUpdateMiningPoolLink).toHaveBeenCalledWith(5, QBIT_POOL.link);
     expect(mockUpdateMiningPoolTags).toHaveBeenCalledTimes(1);
     expect(mockUpdateMiningPoolTags).toHaveBeenCalledWith(5, QBIT_POOL.addresses, QBIT_POOL.tags, [], [], 'any');
-    expect(mockDeleteStalePools).toHaveBeenCalledWith([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16], 0, 'qbit-testsha');
+    expect(mockDeleteStalePools).toHaveBeenCalledWith([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17], 0, 'qbit-testsha');
     // the tag change re-indexes the pool's own blocks, then Unknown is re-matched
     expect(mockDbQuery).toHaveBeenCalledWith(expect.stringContaining('FROM blocks'), [5, 0]);
     expect(mockDbQuery).toHaveBeenCalledWith(expect.stringContaining('FROM blocks'), [0, 0]);
@@ -1878,7 +1910,7 @@ describe('PoolsParser qbit non-empty pool migration', () => {
 
     // Prism is renamed/retagged instead of inserted; all other definitions
     // are inserted, and the non-matching legacy block falls back to Unknown.
-    expect(mockInsertNewMiningPool).toHaveBeenCalledTimes(15);
+    expect(mockInsertNewMiningPool).toHaveBeenCalledTimes(16);
     expect(mockInsertNewMiningPool).toHaveBeenCalledWith(
       expect.objectContaining({ id: 2, name: 'Luxor' }),
       'luxor'

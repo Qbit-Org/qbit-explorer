@@ -136,6 +136,15 @@
       "link": "https://switchpoolprofit.com",
       "addresses": [],
       "tags": ["/SPP switchpoolprofit/"]
+    },
+    {
+      "id": 17,
+      "name": "Neopool",
+      "link": "https://neopool.com/",
+      "addresses": [],
+      "tags": [],
+      "parentAddresses": ["1Dvymou2TmcKN1gwEmUFVaRbZmYcaCYi1b"],
+      "parentTags": ["Mined by NEOPOOL"]
     }
   ]
 }
