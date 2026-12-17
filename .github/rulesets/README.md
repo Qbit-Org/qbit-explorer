@@ -181,7 +181,7 @@ gh api -X PATCH "$repo" -F allow_merge_commit=true --silent &&
 
 GitHub matches required checks by name. Five of them end with the Node version
 from the `node` matrix in `ci.yml` and `backend-integration.yml`, such as
-`Backend (dev) - node 26.13.1`, so a pull request that changes that version
+`Backend (dev) - node 26.15.1`, so a pull request that changes that version
 renames them. Its checks then report under names that no ruleset requires,
 and the old names never report, so it can't merge until the ruleset changes.
 A ruleset needs every check it lists, and no run reports both names, so don't
