@@ -1,6 +1,6 @@
 // Two-tier footer, mirroring the two-tier header:
 //  1. .qbit-subfooter  — explorer-owned band (explorer links, selectors,
-//     version line) on the explorer's 1280px header rail.
+//     version line) on the explorer's header rail.
 //  2. .qbit-footer     — pristine replica of qbit.org's SiteFooter on
 //     qbit.org's own 1152px content wrap. Zero explorer content.
 // Colors and fonts arrive as --qbit-* custom properties published by
@@ -38,7 +38,7 @@ $mark: #18201b; // qbit.org's dark --chrome-mark, a step above paper
   // same rail as .qbit-bar / .qbit-subnav-inner so the sub-footer columns
   // line up with the header chrome (the qbit.org footer below deliberately
   // does NOT share this rail)
-  max-width: var(--qbit-header-max-width, 1280px);
+  max-width: var(--qbit-header-max-width, 1152px);
   margin: 0 auto;
   padding: 2.25rem 1.25rem 1.5rem;
   display: grid;
@@ -196,7 +196,7 @@ $mark: #18201b; // qbit.org's dark --chrome-mark, a step above paper
 }
 
 // qbit.org's 1152px content wrap with its 20px gutter (32px from 720px) —
-// deliberately NOT the header's 1280px rail. The brand column and the four
+// deliberately NOT the header's rail. The brand column and the four
 // link columns share one grid, as on qbit.org
 .qbit-footer-inner {
   max-width: calc(1152px + 2 * 32px);
