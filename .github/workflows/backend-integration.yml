@@ -17,7 +17,7 @@ jobs:
     if: "(github.event_name == 'pull_request' && !contains(github.event.pull_request.labels.*.name, 'ops') && !contains(github.head_ref, 'ops/')) || github.event_name == 'push'"
     strategy:
       matrix:
-        node: ["26.13.1"]
+        node: ["26.15.1"]
       fail-fast: false
     # Self-hosted runners, key backend-integration-backend-integration (AGENTS.md,
     # "CI runners")
@@ -37,7 +37,12 @@ jobs:
       # instead of the "backend" project the directory name implies
       COMPOSE_PROJECT_NAME: mempool-integration-${{ github.run_id }}-${{ github.run_attempt }}-${{ strategy.job-index }}
 
-    name: Backend Integration Tests - node ${{ matrix.node }}
+    # The name is an expression on purpose. GitHub adds the matrix values to a
+    # matrix job's name, as "Backend Integration Tests (26.15.1)", unless the
+    # name has an expression in it, and the rulesets require this check by
+    # the name without the version (.github/rulesets/README.md, "Rename a
+    # required check").
+    name: ${{ matrix.node && 'Backend Integration Tests' }}
 
     steps:
       # On self-hosted runners a job sees every core of a machine that other
