@@ -85,7 +85,7 @@
     "domino": "^2.1.9",
     "echarts": "~6.1.0",
     "express": "^5.3.0",
-    "http-proxy-middleware": "~2.0.6",
+    "http-proxy-middleware": "~3.0.0",
     "ngx-echarts": "~20.0.2",
     "ngx-infinite-scroll": "^20.0.0",
     "qrcode": "1.5.1",
