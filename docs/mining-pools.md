@@ -27,6 +27,7 @@ pool.
 | 14 | Himpool | https://himpool.com/ | Tag: `Himpool` | qbit block `000000000000000009606f0601274738864c4861837f260387acf6ba4edc3dc2` (height 18307, permissionless lane); coinbase transaction `362e19e8191cdee1c2b47712686e3ec4d226a4758b3f8bfc9acb57c2c0be7b9a` ends with the exact seven-byte ASCII marker `Himpool` and pays the pool's official Qbit address `qb1z0sq5a2d9grg7hd4g8tagzsk8ylmn7jd0hwdaefxu7pu3runqsdgs70eant` |
 | 15 | F2Pool | https://www.f2pool.com | Address: `qb1zpyh3ygrlnrdzk5nrz0wh9usmeex2tfanq89p5yyvqj3pj4tuzlgs4hc5uh`; tag: `七彩神仙鱼`; parent address: `1AfCc4F9c4VTYSE31PUe2kUEKs6ZxiDjxm`; parent tags: `/F2Pool/`, `🐟` | eight AuxPoW blocks at heights 19624–19678 repeat all three fingerprints; the child and parent tags are canonical F2Pool identifiers in the upstream pool registry. The recurring 546-sat parent marker address is deliberately excluded |
 | 16 | SwitchPoolProfit | https://switchpoolprofit.com | Tag: `/SPP switchpoolprofit/` | qbit block `0000000000000002d76289cddd220f75a5d9045ed24d550f131132e0eac1b81b` (height 176779, permissionless lane); coinbase transaction `abab81d49513f9d2dc68dfb26a801a10ec02dc57b3df81fde27c3ee8dcb93704` ends with a 27-byte push of the ASCII marker `/SPP switchpoolprofit/solo/`. Operator-reported; the logo is supplied by the operator |
+| 17 | Neopool | https://neopool.com/ | Parent address: `1Dvymou2TmcKN1gwEmUFVaRbZmYcaCYi1b`; parent tag: `Mined by NEOPOOL` | qbit block `cb5f2f6933e0fa5723fbd7e29db26951c0052e6b82922398b86d8ca9ec51ac27` (height 221777, AuxPoW lane, 2026-12-16); its embedded parent coinbase carries `Mined by NEOPOOL` and pays its whole 3.14958181 BTC reward to the registered address, with no 546-sat marker output. The parent work `00000000000000000003d885e8d17731349cb9e6ddec120c614027b160184e85` builds on Bitcoin block 980433 but is not on Bitcoin's chain: F2Pool found height 980434. The registered address has no history on Bitcoin, and neither the tag nor the address is in the upstream pool registry, whose Neopool entry has the tag `/Neopool/` and the address `1HCAb2h89bUinm6QZrAPpfbk4ySBrT2V4w`, last seen at Bitcoin height 859300 in 2024. The name, link and `neopool` slug follow that entry on the strength of the name in the tag alone. A 2026-12-16 scan of all 119,250 blocks then attributed to Unknown found this to be the pool's only qbit block. The shared qbit payout address is deliberately excluded |
 
 ### Himpool PPLNS and solo lanes
 
@@ -158,8 +159,8 @@ permissionless, so adding Cornswap does not change the AuxPoW census.
 
 Pool logos resolve from each pool's generated slug. The frontend asset sync
 downloads `luxor.svg`, `antpool.svg`, `whitepool.svg`, `cloverpool.svg`,
-`binancepool.svg`, `ultimuspool.svg`, `secpool.svg`, and `poolin.svg` from
-`mempool/mining-pool-logos`; F2Pool similarly resolves to the upstream
+`binancepool.svg`, `ultimuspool.svg`, `secpool.svg`, `poolin.svg`, and
+`neopool.svg` from `mempool/mining-pool-logos`; F2Pool similarly resolves to the upstream
 `f2pool.svg`. The qbit-specific `qbitpool.svg` is the Qbit mark. Because the upstream logo set has no LuckyPool.IO
 entry, `luckypoolio.svg` is vendored from the pool's official
 `safari-pinned-tab.svg`, using the mask color declared by its site so the mark
