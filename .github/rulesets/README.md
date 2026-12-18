@@ -179,28 +179,35 @@ gh api -X PATCH "$repo" -F allow_merge_commit=true --silent &&
 
 ## Rename a required check
 
-GitHub matches required checks by name. Five of them end with the Node version
-from the `node` matrix in `ci.yml` and `backend-integration.yml`, such as
-`Backend (dev) - node 26.15.1`, so a pull request that changes that version
-renames them. Its checks then report under names that no ruleset requires,
-and the old names never report, so it can't merge until the ruleset changes.
-A ruleset needs every check it lists, and no run reports both names, so don't
-list the new names next to the old ones. Swap them, in this order:
+GitHub matches required checks by name. A pull request that renames one
+reports it under a name that no ruleset requires, and the old name never
+reports, so it can't merge until the ruleset changes. A ruleset needs every
+check it lists, and no run reports both names, so don't list the new name
+next to the old one. Swap them, in this order:
 
-1. The pull request changes the names in both files. Wait until its last push
-   has passed every check under the new names.
-2. Rename the checks in the `1.x.x-integration` ruleset on GitHub, then merge
+1. The pull request changes the name in the workflow that reports it and in
+   both ruleset files. Wait until its last push has passed every check under
+   the new name.
+2. Rename the check in the `1.x.x-integration` ruleset on GitHub, then merge
    the pull request straight away. Applying the pull request's
    `1.x.x-integration.json` does that, if the file has no other change that
    isn't ready to apply. Other open pull requests into `1.x.x` wait for the
-   new names until their next push, which runs their checks again with the
+   new name until their next push, which runs their checks again with the
    new workflows.
-3. Rename them in `main-protection` when the pull request that brings the
-   change to `main` has passed under the new names, then merge it. Not
-   before: `main`'s workflows still report the old names until then, so an
+3. Rename it in `main-protection` when the pull request that brings the
+   change to `main` has passed under the new name, then merge it. Not
+   before: `main`'s workflows still report the old name until then, so an
    earlier rename blocks every pull request into `main`, Dependabot's
    security updates included. In the meantime, the check below reports
    `main-protection` as different from the file on `1.x.x`; that's expected.
+
+The Node jobs in `ci.yml` and `backend-integration.yml` are named without the
+version in their `node` matrix, such as `Backend (dev)`, so a pull request
+that changes the version renames nothing. GitHub adds a matrix job's matrix
+values to its name, as `Backend Integration Tests (26.15.1)`, unless the name
+has an expression in it, so each of these names has one; keep it. If the
+matrix gets a second version, put the version back in the names, as
+`- node <version>`: a required check can't tell two jobs of one name apart.
 
 Don't remove a required check to get a pull request through. Nothing checks
 what it checked while it's gone.
